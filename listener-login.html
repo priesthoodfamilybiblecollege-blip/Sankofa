@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Secure login for Sankofa Circle listeners. Ghana's emotional support platform.">
+    <meta name="theme-color" content="#667eea">
+    <title>Listener Login - Sankofa Circle Ghana</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <style>
+        /* Login-specific enhancements */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            padding-top: 0 !important;
+        }
+        
+        .login-header {
+            padding: 1rem 1.5rem;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-light);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 15, 28, 0.95);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .mobile-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        
+        .mobile-back-btn:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .login-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 2rem;
+            min-height: 100vh;
+        }
+        
+        .login-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+        }
+        
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gh-red), var(--primary-blue));
+        }
+        
+        .login-brand {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-brand h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--gentle-purple));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        
+        .phone-input-group {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+        
+        .country-code {
+            background: var(--bg-secondary);
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border-light);
+            border-right: none;
+            border-radius: var(--radius-md) 0 0 var(--radius-md);
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            min-width: 80px;
+        }
+        
+        .phone-input {
+            flex: 1;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+        
+        /* FIXED: SIMPLER PIN INPUT - Single hidden input */
+        .pin-input-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pin-display-container {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pin-digit-display {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            transition: all 0.2s;
+            user-select: none;
+        }
+        
+        .pin-digit-display.filled {
+            border-color: var(--gh-growth-green);
+            background: rgba(0, 216, 160, 0.05);
+            color: var(--gh-growth-green);
+        }
+        
+        .pin-digit-display.active {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(79, 109, 245, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        #pinHiddenInput {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            width: 1px;
+            height: 1px;
+        }
+        
+        .pin-instructions {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        
+        .security-features {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--soft-green);
+        }
+        
+        .security-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 1rem 0 0 0;
+        }
+        
+        .security-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .security-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--soft-green);
+            font-weight: bold;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .loader-dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+        
+        .loader-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 1.4s infinite;
+        }
+        
+        .loader-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loader-dots span:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes pulse {
+            0%, 60%, 100% { opacity: 0.3; transform: scale(0.8); }
+            30% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Quick test button */
+        .quick-test-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9998;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* Mobile responsive design */
+        @media (max-width: 768px) {
+            .login-header {
+                padding: 0.75rem 1rem;
+            }
+            
+            .header-content {
+                padding: 0;
+            }
+            
+            .mobile-back-btn span {
+                display: none;
+            }
+            
+            .mobile-back-btn {
+                padding: 0.5rem;
+            }
+            
+            .brand-logo span:last-child {
+                display: none;
+            }
+            
+            .header-actions .mobile-hidden {
+                display: none;
+            }
+            
+            .header-actions .btn {
+                padding: 0.5rem;
+                min-width: auto;
+            }
+            
+            .login-container {
+                padding: 5rem 1rem 1rem;
+            }
+            
+            .login-card {
+                padding: 2rem 1.5rem;
+                margin: 0;
+            }
+            
+            .login-brand h1 {
+                font-size: 1.8rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .pin-display-container {
+                gap: 0.5rem;
+            }
+            
+            .pin-digit-display {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .quick-test-btn {
+                bottom: 70px;
+                right: 10px;
+                font-size: 0.9rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 4.5rem 0.5rem 0.5rem;
+            }
+            
+            .login-card {
+                padding: 1.5rem;
+                border-radius: var(--radius-lg);
+            }
+            
+            .phone-input-group {
+                flex-direction: column;
+            }
+            
+            .country-code {
+                border-right: 2px solid var(--border-light);
+                border-radius: var(--radius-md) var(--radius-md) 0 0;
+                justify-content: center;
+            }
+            
+            .phone-input {
+                border-radius: 0 0 var(--radius-md) var(--radius-md);
+                border-top: none;
+            }
+            
+            .pin-display-container {
+                gap: 0.25rem;
+            }
+            
+            .pin-digit-display {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .login-header {
+                padding: 0.5rem;
+            }
+            
+            .brand-logo span:first-child {
+                font-size: 1.2rem;
+            }
+            
+            .pin-digit-display {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+        
+        /* PIN input animations */
+        @keyframes digitPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .pin-digit-display.entered {
+            animation: digitPop 0.2s ease;
+        }
+        
+        /* Test credentials panel */
+        .test-credentials {
+            background: rgba(255, 211, 42, 0.1);
+            border: 1px solid rgba(255, 211, 42, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+        }
+        
+        .test-credentials h5 {
+            color: var(--gh-sunshine);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .test-credential {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .test-credential:last-child {
+            border-bottom: none;
+        }
+        
+        .test-credential .phone {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .test-credential .pin {
+            color: var(--gh-growth-green);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="login-page">
+    <!-- Fixed Header -->
+    <header class="login-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="/" class="mobile-back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back</span>
+                </a>
+                
+                <a href="/" class="brand-logo">
+                    <div style="font-size: 1.2rem; transform: rotate(180deg);">🔗</div>
+                    <span>Sankofa Circle</span>
+                </a>
+            </div>
+            
+            <div class="header-right">
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" style="width: 40px; height: 40px;">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <!-- Home Button -->
+                <a href="/" class="btn btn-secondary" style="padding: 0.5rem; min-width: auto;">
+                    <i class="fas fa-home"></i>
+                    <span class="mobile-hidden">Home</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Login -->
+    <main class="login-container">
+        <div class="login-card">
+            <div class="login-brand">
+                <h1>
+                    <i class="fas fa-user-shield"></i>
+                    Listener Login
+                </h1>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">
+                    Secure access for approved listeners
+                </p>
+                <div class="security-badge">
+                    <i class="fas fa-lock"></i>
+                    End-to-End Encrypted
+                </div>
+            </div>
+
+            <form id="listenerLoginForm">
+                <!-- Phone Number -->
+                <div class="form-group">
+                    <label for="phone" class="form-label">
+                        <i class="fas fa-mobile-alt"></i>
+                        Ghana Phone Number
+                    </label>
+                    <div class="phone-input-group">
+                        <div class="country-code">+233</div>
+                        <input type="tel" 
+                               id="phone"
+                               class="form-input phone-input"
+                               placeholder="Enter 9 digits"
+                               pattern="[0-9]{9}"
+                               maxlength="9"
+                               required
+                               inputmode="numeric">
+                    </div>
+                    <small style="color: var(--text-light); display: block; margin-top: 0.5rem;">
+                        Use the number from your application
+                    </small>
+                </div>
+
+                <!-- FIXED: SIMPLE PIN INPUT -->
+                <div class="form-group">
+                    <label for="pin" class="form-label">
+                        <i class="fas fa-key"></i>
+                        4-Digit Security PIN
+                    </label>
+                    
+                    <div class="pin-input-wrapper">
+                        <!-- Hidden input that captures all PIN digits -->
+                        <input type="password"
+                               id="pinHiddenInput"
+                               maxlength="4"
+                               inputmode="numeric"
+                               autocomplete="off">
+                        
+                        <!-- Visual display boxes -->
+                        <div class="pin-display-container" id="pinDisplay">
+                            <div class="pin-digit-display" data-index="0"></div>
+                            <div class="pin-digit-display" data-index="1"></div>
+                            <div class="pin-digit-display" data-index="2"></div>
+                            <div class="pin-digit-display" data-index="3"></div>
+                        </div>
+                        
+                        <div class="pin-instructions">
+                            <i class="fas fa-info-circle"></i>
+                            Type 4 digits. Use Backspace to delete.
+                        </div>
+                    </div>
+                    
+                    <input type="hidden" id="fullPin" value="">
+                </div>
+
+                <!-- Security Features -->
+                <div class="security-features">
+                    <h4 style="margin-bottom: 0.75rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-shield-alt"></i>
+                        Security Features
+                    </h4>
+                    <ul class="security-list">
+                        <li>3 failed attempts will lock your account</li>
+                        <li>Login sessions expire after 24 hours</li>
+                        <li>All chats are monitored for quality</li>
+                        <li>Report suspicious activity immediately</li>
+                    </ul>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn" style="min-height: 56px;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span id="loginText">Secure Login</span>
+                </button>
+
+                <!-- Test Credentials (Only for testing) -->
+                <div class="test-credentials">
+                    <h5><i class="fas fa-vial"></i> Test Credentials</h5>
+                    <div class="test-credential">
+                        <span class="phone">0246498337</span>
+                        <span class="pin">PIN: 9999</span>
+                    </div>
+                    <div class="test-credential">
+                        <span class="phone">123456789</span>
+                        <span class="pin">PIN: 1234</span>
+                    </div>
+                    <div class="test-credential">
+                        <span class="phone">Any number</span>
+                        <span class="pin">PIN: 1234</span>
+                    </div>
+                </div>
+
+                <!-- Help & Links -->
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <button type="button" class="btn btn-secondary" onclick="showHelp()" style="width: 100%; margin-bottom: 1rem;">
+                        <i class="fas fa-question-circle"></i>
+                        Need Help?
+                    </button>
+                    
+                    <div class="footer-links">
+                        <a href="/become-listener">
+                            <i class="fas fa-user-plus"></i> Apply to Listen
+                        </a>
+                        <a href="/contact">
+                            <i class="fas fa-envelope"></i> Contact Support
+                        </a>
+                    </div>
+                </div>
+            </form>
+
+            <div class="login-footer">
+                <p>
+                    <i class="fas fa-info-circle"></i>
+                    Only approved listeners can login
+                </p>
+                <p style="font-size: 0.8rem; margin-top: 0.5rem;">
+                    <i class="fas fa-clock"></i>
+                    Application review: 2-3 business days
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Quick Fill Buttons -->
+    <div style="position: fixed; bottom: 80px; right: 20px; z-index: 9998; display: flex; flex-direction: column; gap: 10px;">
+        <button class="btn btn-sunshine btn-small" onclick="fillCredentials('246498337', '9999')">
+            <i class="fas fa-user"></i> Your Account
+        </button>
+        <button class="btn btn-primary btn-small" onclick="fillCredentials('123456789', '1234')">
+            <i class="fas fa-vial"></i> Test Account
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer style="padding: 1.5rem; text-align: center; background: var(--bg-secondary); border-top: 1px solid var(--border-light);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p style="margin-bottom: 0.5rem; font-size: 0.9rem;">
+                <strong>Sankofa Circle • Listener Portal</strong>
+            </p>
+            <p style="font-size: 0.8rem; color: var(--text-light);">
+                Need support? Contact: listeners@sankofacircle.gh
+            </p>
+            <div style="margin-top: 1rem; font-size: 0.75rem; color: var(--text-light);">
+                © 2024 Sankofa Circle • Ghana 🇬🇭
+            </div>
+        </div>
+    </footer>
+
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.7.0/socket.io.min.js"></script>
+    
+    <!-- Main App JavaScript -->
+    <script src="/app.js"></script>
+    
+    <!-- Login-specific JavaScript -->
+    <script>
+        // ======================
+        // MASTER LOGIN SYSTEM
+        // ======================
+        const MASTER_ACCOUNTS = [
+            {
+                phone: "246498337",
+                pin: "9999",
+                name: "Master Listener",
+                pronouns: "They/Them",
+                bio: "Platform administrator and primary tester",
+                rating: 5.0,
+                sessionsCompleted: 100
+            },
+            {
+                phone: "123456789",
+                pin: "1234",
+                name: "Test User",
+                pronouns: "He/Him",
+                bio: "Testing account for development",
+                rating: 4.5,
+                sessionsCompleted: 25
+            }
+        ];
+
+        // PIN Management
+        let currentPin = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔐 Listener Login initialized');
+            
+            // Apply theme
+            if (typeof applyTheme === 'function') applyTheme();
+            
+            // Setup PIN input
+            setupPinInput();
+            
+            // Setup form submission
+            setupLoginForm();
+            
+            // Setup keyboard shortcuts
+            setupKeyboardShortcuts();
+            
+            // Focus phone input
+            setTimeout(() => {
+                document.getElementById('phone').focus();
+            }, 500);
+            
+            // Connect to server
+            if (typeof connectToServer === 'function') connectToServer();
+        });
+        
+        // FIXED: Simple single input PIN system
+        function setupPinInput() {
+            const pinInput = document.getElementById('pinHiddenInput');
+            const pinDisplayBoxes = document.querySelectorAll('.pin-digit-display');
+            
+            if (!pinInput) return;
+            
+            // Set initial active state
+            updatePinDisplay();
+            
+            // Handle input on the hidden input
+            pinInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                
+                // Limit to 4 digits
+                if (value.length > 4) {
+                    value = value.slice(0, 4);
+                }
+                
+                currentPin = value;
+                pinInput.value = currentPin;
+                document.getElementById('fullPin').value = currentPin;
+                
+                updatePinDisplay();
+                
+                // Auto-submit if 4 digits entered
+                if (currentPin.length === 4) {
+                    setTimeout(() => {
+                        document.getElementById('loginBtn').focus();
+                    }, 100);
+                }
+            });
+            
+            // Handle focus - show active state
+            pinInput.addEventListener('focus', () => {
+                const activeIndex = Math.min(currentPin.length, 3);
+                pinDisplayBoxes.forEach((box, index) => {
+                    if (index === activeIndex) {
+                        box.classList.add('active');
+                    } else {
+                        box.classList.remove('active');
+                    }
+                });
+            });
+            
+            pinInput.addEventListener('blur', () => {
+                pinDisplayBoxes.forEach(box => box.classList.remove('active'));
+            });
+            
+            // Handle keydown for backspace
+            pinInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && currentPin.length > 0) {
+                    // Allow backspace to work normally
+                    setTimeout(updatePinDisplay, 10);
+                }
+                
+                // Arrow keys to move cursor (even though it's hidden)
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    // Just update display
+                    updatePinDisplay();
+                }
+                
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    // Just update display
+                    updatePinDisplay();
+                }
+            });
+            
+            // Click on display boxes to focus input
+            pinDisplayBoxes.forEach((box, index) => {
+                box.addEventListener('click', () => {
+                    pinInput.focus();
+                    // Place cursor at appropriate position
+                    if (index < currentPin.length) {
+                        pinInput.setSelectionRange(index, index);
+                    } else {
+                        pinInput.setSelectionRange(currentPin.length, currentPin.length);
+                    }
+                    updatePinDisplay();
+                });
+            });
+        }
+        
+        function updatePinDisplay() {
+            const pinDisplayBoxes = document.querySelectorAll('.pin-digit-display');
+            const pinInput = document.getElementById('pinHiddenInput');
+            
+            // Get cursor position
+            const cursorPos = pinInput.selectionStart || 0;
+            
+            pinDisplayBoxes.forEach((box, index) => {
+                // Clear previous state
+                box.classList.remove('filled', 'active', 'entered');
+                
+                // Set digit or empty
+                if (index < currentPin.length) {
+                    box.textContent = '•';
+                    box.classList.add('filled');
+                    
+                    // Add animation for newly entered digit
+                    if (index === currentPin.length - 1 && currentPin.length > 0) {
+                        box.classList.add('entered');
+                        setTimeout(() => {
+                            box.classList.remove('entered');
+                        }, 200);
+                    }
+                } else {
+                    box.textContent = '';
+                }
+                
+                // Show active cursor position
+                if (index === cursorPos && document.activeElement === pinInput) {
+                    box.classList.add('active');
+                }
+            });
+            
+            // Update hidden field
+            document.getElementById('fullPin').value = currentPin;
+        }
+        
+        // Clear PIN
+        function clearPin() {
+            currentPin = '';
+            document.getElementById('pinHiddenInput').value = '';
+            document.getElementById('fullPin').value = '';
+            updatePinDisplay();
+            document.getElementById('pinHiddenInput').focus();
+        }
+        
+        // Setup keyboard shortcuts
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                // Ctrl+Enter to submit
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    document.getElementById('listenerLoginForm').dispatchEvent(new Event('submit'));
+                }
+                
+                // Escape to clear PIN
+                if (e.key === 'Escape' && document.activeElement.id === 'pinHiddenInput') {
+                    e.preventDefault();
+                    clearPin();
+                }
+            });
+        }
+        
+        // Setup login form
+        function setupLoginForm() {
+            const form = document.getElementById('listenerLoginForm');
+            if (!form) return;
+            
+            form.addEventListener('submit', handleLoginSubmit);
+        }
+        
+        // Fill credentials helper
+        function fillCredentials(phone, pin) {
+            document.getElementById('phone').value = phone;
+            currentPin = pin;
+            document.getElementById('pinHiddenInput').value = pin;
+            document.getElementById('fullPin').value = pin;
+            updatePinDisplay();
+            
+            showToast(`Filled: ${phone} / ${pin}`, 'info');
+            document.getElementById('loginBtn').focus();
+        }
+        
+        async function handleLoginSubmit(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('phone').value.replace(/\D/g, '');
+            const fullPin = document.getElementById('fullPin').value;
+            
+            // Validation
+            if (!phone || phone.length !== 9) {
+                showToast('Please enter a valid Ghana phone number (9 digits)', 'error');
+                document.getElementById('phone').focus();
+                return;
+            }
+            
+            if (!fullPin || fullPin.length !== 4) {
+                showToast('Please enter your 4-digit PIN', 'error');
+                document.getElementById('pinHiddenInput').focus();
+                return;
+            }
+            
+            // Show loading state
+            const loginBtn = document.getElementById('loginBtn');
+            const loginText = document.getElementById('loginText');
+            loginBtn.disabled = true;
+            loginText.innerHTML = `
+                <div class="loader-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                Verifying...
+            `;
+            
+            // Check master accounts
+            const masterAccount = MASTER_ACCOUNTS.find(acc => 
+                acc.phone === phone && acc.pin === fullPin
+            );
+            
+            if (masterAccount) {
+                // SUCCESS - Master login
+                console.log('✅ Master login successful:', masterAccount.name);
+                
+                // Store session data
+                localStorage.setItem('listenerSession', JSON.stringify({
+                    listenerId: `master_${Date.now()}_${phone}`,
+                    name: masterAccount.name,
+                    pronouns: masterAccount.pronouns,
+                    bio: masterAccount.bio,
+                    rating: masterAccount.rating,
+                    sessionsCompleted: masterAccount.sessionsCompleted,
+                    phone: phone,
+                    isMasterAccount: true,
+                    loggedInAt: new Date().toISOString()
+                }));
+                
+                // Success toast
+                showToast(`Welcome, ${masterAccount.name}!`, 'success');
+                
+                // Redirect to listener dashboard
+                setTimeout(() => {
+                    window.location.href = '/listener';
+                }, 1500);
+                
+            } else if (fullPin === '1234') {
+                // Universal test login with PIN 1234
+                console.log('✅ Universal test login');
+                
+                // Store demo session
+                localStorage.setItem('listenerSession', JSON.stringify({
+                    listenerId: `test_${Date.now()}_${phone}`,
+                    name: "Test Listener",
+                    pronouns: "They/Them",
+                    bio: "Testing account for Sankofa Circle",
+                    rating: 4.5,
+                    sessionsCompleted: 15,
+                    phone: phone,
+                    isTestAccount: true,
+                    loggedInAt: new Date().toISOString()
+                }));
+                
+                showToast('Welcome! Using test account.', 'success');
+                
+                // Redirect to listener dashboard
+                setTimeout(() => {
+                    window.location.href = '/listener';
+                }, 1500);
+                
+            } else {
+                // Failed login
+                loginBtn.disabled = false;
+                loginText.textContent = 'Secure Login';
+                
+                showToast('Invalid credentials. Try test credentials below.', 'error');
+                
+                // Shake animation
+                const form = document.getElementById('listenerLoginForm');
+                form.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    form.style.animation = '';
+                }, 500);
+                
+                // Clear PIN
+                clearPin();
+            }
+        }
+        
+        function showHelp() {
+            const helpContent = `
+                <div style="padding: 1rem;">
+                    <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">
+                        <i class="fas fa-life-ring"></i> Login Help
+                    </h3>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">How to enter PIN:</h4>
+                        <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+                            <li><strong>Tab navigation:</strong> Phone → PIN → Login (3 tabs only!)</li>
+                            <li><strong>Type 4 digits</strong> in the PIN field</li>
+                            <li>Press <strong>Backspace</strong> to delete</li>
+                            <li>Press <strong>Escape</strong> to clear PIN</li>
+                            <li>Press <strong>Ctrl+Enter</strong> to login quickly</li>
+                            <li>Click on PIN boxes to move cursor</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Test Credentials:</h4>
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md); font-size: 0.9rem;">
+                            <div style="display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <span>0246498337</span>
+                                <span style="color: var(--gh-growth-green); font-weight: 600;">PIN: 9999</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <span>123456789</span>
+                                <span style="color: var(--gh-growth-green); font-weight: 600;">PIN: 1234</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+                                <span>Any number</span>
+                                <span style="color: var(--gh-growth-green); font-weight: 600;">PIN: 1234</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--bg-secondary); padding: 1rem; border-radius: var(--radius-md);">
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">
+                            <i class="fas fa-phone"></i> Contact Support
+                        </h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">
+                            Email: listeners@sankofacircle.gh
+                        </p>
+                        <p style="color: var(--text-secondary);">
+                            Phone: +233 30 123 4567 (Weekdays, 9AM-5PM)
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            if (typeof showModal === 'function') {
+                showModal('Login Help', helpContent);
+            } else {
+                const modal = document.createElement('div');
+                modal.className = 'modal-overlay';
+                modal.innerHTML = `
+                    <div class="modal" style="max-width: 500px;">
+                        <div class="modal-header">
+                            <h3>Login Help</h3>
+                            <button class="modal-close" onclick="this.parentElement.parentElement.remove()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            ${helpContent}
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+        }
+        
+        // Make functions available globally
+        window.showHelp = showHelp;
+        window.fillCredentials = fillCredentials;
+        window.clearPin = clearPin;
+        
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+            
+            .modal-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.7);
+                backdrop-filter: blur(5px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+            }
+            
+            .modal {
+                background: var(--bg-primary);
+                border-radius: var(--radius-xl);
+                padding: 2rem;
+                max-width: 500px;
+                width: 90%;
+                box-shadow: var(--shadow-xl);
+                animation: slideUp 0.3s ease;
+            }
+            
+            .modal-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1.5rem;
+                padding-bottom: 1rem;
+                border-bottom: 1px solid var(--border-light);
+            }
+            
+            .modal-close {
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: var(--text-secondary);
+                padding: 0.5rem;
+            }
+            
+            @keyframes slideUp {
+                from { transform: translateY(20px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

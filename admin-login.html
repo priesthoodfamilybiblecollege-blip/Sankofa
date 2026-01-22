@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Sankofa Circle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --admin-primary: #1e40af;
+            --admin-secondary: #3b82f6;
+            --admin-danger: #dc2626;
+            --admin-success: #059669;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #ffffff;
+            --text-secondary: #cbd5e1;
+            --border-light: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Admin Header */
+        .admin-header {
+            background: var(--admin-primary);
+            padding: 1rem 2rem;
+            border-bottom: 3px solid var(--admin-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-header h1 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+        }
+        
+        .home-link {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.2s;
+        }
+        
+        .home-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Login Container */
+        .login-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .login-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--admin-primary), var(--admin-secondary));
+        }
+        
+        .admin-brand {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-brand h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--admin-primary), var(--admin-secondary));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--admin-secondary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        .input-with-icon .form-input {
+            padding-left: 3rem;
+        }
+        
+        /* Security Warning */
+        .security-warning {
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        
+        .security-warning h4 {
+            color: #fca5a5;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        /* Login Button */
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--admin-primary), var(--admin-secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        .login-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .login-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Default Credentials */
+        .default-credentials {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .default-credentials h4 {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .credential-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .credential-item:last-child {
+            border-bottom: none;
+        }
+        
+        .credential-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .credential-value {
+            color: white;
+            font-weight: 600;
+            font-family: monospace;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            max-width: 350px;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-left: 4px solid var(--admin-success);
+        }
+        
+        .toast.error {
+            border-left: 4px solid var(--admin-danger);
+        }
+        
+        .toast.warning {
+            border-left: 4px solid #f59e0b;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .login-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .admin-header {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .admin-header h1 {
+                font-size: 1.25rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 1.5rem;
+            }
+            
+            .admin-brand h2 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <h1>
+            <i class="fas fa-shield-alt"></i>
+            Sankofa Circle Admin
+        </h1>
+        <a href="/" class="home-link">
+            <i class="fas fa-home"></i>
+            Back to Main Site
+        </a>
+    </header>
+
+    <!-- Login Container -->
+    <main class="login-container">
+        <div class="login-card">
+            <div class="admin-brand">
+                <h2>
+                    <i class="fas fa-lock"></i>
+                    Admin Portal
+                </h2>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">
+                    Restricted access - Platform administration only
+                </p>
+                <div class="admin-badge">
+                    <i class="fas fa-user-shield"></i>
+                    Authorized Personnel Only
+                </div>
+            </div>
+
+            <!-- Security Warning -->
+            <div class="security-warning">
+                <h4><i class="fas fa-exclamation-triangle"></i> Security Notice</h4>
+                <p style="font-size: 0.9rem; color: #fca5a5;">
+                    This portal contains sensitive platform data. Access is logged and monitored.
+                </p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user-cog"></i>
+                        Admin Username
+                    </label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user-tie"></i>
+                        <input type="text" 
+                               id="adminUsername"
+                               class="form-input"
+                               placeholder="Enter admin username"
+                               required
+                               autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-key"></i>
+                        Admin Password
+                    </label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" 
+                               id="adminPassword"
+                               class="form-input"
+                               placeholder="Enter admin password"
+                               required
+                               autocomplete="current-password">
+                    </div>
+                </div>
+
+                <!-- 2FA Token (Optional for future) -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-mobile-alt"></i>
+                        2FA Token (Optional)
+                    </label>
+                    <input type="text" 
+                           id="twoFactorToken"
+                           class="form-input"
+                           placeholder="Enter 6-digit token if enabled"
+                           maxlength="6"
+                           pattern="\d{6}"
+                           inputmode="numeric">
+                    <small style="color: var(--text-secondary); display: block; margin-top: 0.5rem;">
+                        Leave empty if 2FA not enabled
+                    </small>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span id="loginText">Secure Login</span>
+                </button>
+            </form>
+
+            <!-- Default Credentials (For initial setup) -->
+            <div class="default-credentials">
+                <h4><i class="fas fa-vial"></i> Default Admin Credentials</h4>
+                <div class="credential-item">
+                    <span class="credential-label">Username:</span>
+                    <span class="credential-value">admin@sankofa</span>
+                </div>
+                <div class="credential-item">
+                    <span class="credential-label">Password:</span>
+                    <span class="credential-value">SankofaSecure2024!</span>
+                </div>
+                <p style="font-size: 0.8rem; color: #fbbf24; margin-top: 1rem;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Change these after first login
+                </p>
+            </div>
+
+            <!-- Login Info -->
+            <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-light);">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i>
+                    Forgot credentials? Contact platform owner
+                </p>
+                <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.5rem;">
+                    Access Level: <strong style="color: var(--admin-primary);">Platform Administrator</strong>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Admin Configuration
+        const ADMIN_CONFIG = {
+            defaultUsername: "admin@sankofa",
+            defaultPassword: "SankofaSecure2024!",
+            sessionTimeout: 30, // minutes
+            maxAttempts: 3,
+            lockoutTime: 15 // minutes
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔐 Admin Login initialized');
+            
+            // Setup login form
+            setupLoginForm();
+            
+            // Check if admin is already logged in
+            checkExistingSession();
+            
+            // Setup auto-focus
+            setTimeout(() => {
+                document.getElementById('adminUsername').focus();
+            }, 500);
+        });
+
+        // Check existing admin session
+        function checkExistingSession() {
+            const adminSession = localStorage.getItem('adminSession');
+            
+            if (adminSession) {
+                try {
+                    const session = JSON.parse(adminSession);
+                    
+                    // Check if session is still valid
+                    const sessionTime = new Date(session.loggedInAt);
+                    const now = new Date();
+                    const minutesDiff = (now - sessionTime) / (1000 * 60);
+                    
+                    if (minutesDiff < ADMIN_CONFIG.sessionTimeout) {
+                        // Session is still valid, redirect to admin dashboard
+                        showToast('Resuming admin session...', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'admin.html';
+                        }, 1000);
+                    } else {
+                        // Session expired
+                        localStorage.removeItem('adminSession');
+                        showToast('Session expired. Please login again.', 'warning');
+                    }
+                    
+                } catch (error) {
+                    console.error('Error parsing admin session:', error);
+                    localStorage.removeItem('adminSession');
+                }
+            }
+        }
+
+        // Setup login form
+        function setupLoginForm() {
+            const form = document.getElementById('adminLoginForm');
+            const loginBtn = document.getElementById('loginBtn');
+            const loginText = document.getElementById('loginText');
+            
+            if (!form) return;
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('adminUsername').value.trim();
+                const password = document.getElementById('adminPassword').value.trim();
+                const twoFactor = document.getElementById('twoFactorToken').value.trim();
+                
+                // Validate inputs
+                if (!username || !password) {
+                    showToast('Please enter username and password', 'error');
+                    form.classList.add('shake');
+                    setTimeout(() => form.classList.remove('shake'), 500);
+                    return;
+                }
+                
+                // Check login attempts
+                const attempts = getLoginAttempts();
+                if (attempts.count >= ADMIN_CONFIG.maxAttempts) {
+                    const lastAttempt = new Date(attempts.lastAttempt);
+                    const now = new Date();
+                    const minutesDiff = (now - lastAttempt) / (1000 * 60);
+                    
+                    if (minutesDiff < ADMIN_CONFIG.lockoutTime) {
+                        const remaining = Math.ceil(ADMIN_CONFIG.lockoutTime - minutesDiff);
+                        showToast(`Too many attempts. Try again in ${remaining} minutes.`, 'error');
+                        return;
+                    } else {
+                        // Reset attempts after lockout period
+                        resetLoginAttempts();
+                    }
+                }
+                
+                // Show loading
+                loginBtn.disabled = true;
+                loginText.innerHTML = `
+                    <i class="fas fa-spinner fa-spin"></i>
+                    Verifying...
+                `;
+                
+                // Simulate API call delay
+                setTimeout(() => {
+                    handleAdminLogin(username, password, twoFactor);
+                }, 1000);
+            });
+        }
+
+        // Handle admin login
+        function handleAdminLogin(username, password, twoFactor) {
+            const loginBtn = document.getElementById('loginBtn');
+            const loginText = document.getElementById('loginText');
+            
+            // Check against default credentials
+            if (username === ADMIN_CONFIG.defaultUsername && password === ADMIN_CONFIG.defaultPassword) {
+                // Success - First time login with default credentials
+                handleSuccessfulLogin(username, true);
+            } else {
+                // Check against stored admin credentials
+                const storedAdmins = JSON.parse(localStorage.getItem('sankofaAdmins') || '[]');
+                const admin = storedAdmins.find(a => a.username === username && a.password === password);
+                
+                if (admin) {
+                    // Success - Login with stored credentials
+                    handleSuccessfulLogin(username, false);
+                } else {
+                    // Failed login
+                    handleFailedLogin();
+                }
+            }
+        }
+
+        // Handle successful login
+        function handleSuccessfulLogin(username, isFirstLogin) {
+            const loginBtn = document.getElementById('loginBtn');
+            const loginText = document.getElementById('loginText');
+            
+            // Create admin session
+            const adminSession = {
+                username: username,
+                isFirstLogin: isFirstLogin,
+                loggedInAt: new Date().toISOString(),
+                sessionId: 'admin_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9)
+            };
+            
+            // Store session
+            localStorage.setItem('adminSession', JSON.stringify(adminSession));
+            
+            // Reset login attempts
+            resetLoginAttempts();
+            
+            // Show success message
+            loginText.innerHTML = `
+                <i class="fas fa-check"></i>
+                Login Successful
+            `;
+            
+            showToast('Welcome to Admin Portal', 'success');
+            
+            // Redirect to admin dashboard
+            setTimeout(() => {
+                if (isFirstLogin) {
+                    // First login with default credentials - go to change password
+                    window.location.href = 'admin-setup.html';
+                } else {
+                    window.location.href = 'admin.html';
+                }
+            }, 1500);
+        }
+
+        // Handle failed login
+        function handleFailedLogin() {
+            const loginBtn = document.getElementById('loginBtn');
+            const loginText = document.getElementById('loginText');
+            const form = document.getElementById('adminLoginForm');
+            
+            // Update button
+            loginBtn.disabled = false;
+            loginText.textContent = 'Secure Login';
+            
+            // Record failed attempt
+            recordLoginAttempt();
+            
+            // Get current attempts
+            const attempts = getLoginAttempts();
+            const remaining = ADMIN_CONFIG.maxAttempts - attempts.count;
+            
+            // Show error
+            if (remaining > 0) {
+                showToast(`Invalid credentials. ${remaining} attempt(s) remaining.`, 'error');
+            } else {
+                showToast(`Account locked. Try again in ${ADMIN_CONFIG.lockoutTime} minutes.`, 'error');
+            }
+            
+            // Shake animation
+            form.classList.add('shake');
+            setTimeout(() => form.classList.remove('shake'), 500);
+            
+            // Clear password field
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('twoFactorToken').value = '';
+            document.getElementById('adminPassword').focus();
+        }
+
+        // Login attempts tracking
+        function getLoginAttempts() {
+            const attempts = localStorage.getItem('adminLoginAttempts');
+            return attempts ? JSON.parse(attempts) : { count: 0, lastAttempt: null };
+        }
+
+        function recordLoginAttempt() {
+            const attempts = getLoginAttempts();
+            attempts.count += 1;
+            attempts.lastAttempt = new Date().toISOString();
+            localStorage.setItem('adminLoginAttempts', JSON.stringify(attempts));
+        }
+
+        function resetLoginAttempts() {
+            localStorage.removeItem('adminLoginAttempts');
+        }
+
+        // Fill default credentials (for testing)
+        function fillDefaultCredentials() {
+            document.getElementById('adminUsername').value = ADMIN_CONFIG.defaultUsername;
+            document.getElementById('adminPassword').value = ADMIN_CONFIG.defaultPassword;
+            showToast('Default credentials filled', 'info');
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            
+            // Set icon based on type
+            let icon = 'ℹ️';
+            if (type === 'success') icon = '✅';
+            if (type === 'error') icon = '❌';
+            if (type === 'warning') icon = '⚠️';
+            
+            toast.innerHTML = `${icon} ${message}`;
+            toast.className = `toast ${type}`;
+            
+            // Show
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Auto hide
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Logout function (can be called from other pages)
+        function adminLogout() {
+            localStorage.removeItem('adminSession');
+            showToast('Logged out successfully', 'success');
+            setTimeout(() => {
+                window.location.href = 'admin-login.html';
+            }, 1000);
+        }
+
+        // Make functions available globally
+        window.adminLogout = adminLogout;
+        window.fillDefaultCredentials = fillDefaultCredentials;
+        
+        // Quick test button (remove in production)
+        const testBtn = document.createElement('button');
+        testBtn.innerHTML = '<i class="fas fa-vial"></i> Test';
+        testBtn.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 0.5rem 1rem;
+            background: #f59e0b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 1000;
+            font-weight: 600;
+        `;
+        testBtn.onclick = fillDefaultCredentials;
+        document.body.appendChild(testBtn);
+    </script>
+</body>
+</html>

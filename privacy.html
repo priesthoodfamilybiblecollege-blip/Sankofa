@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Privacy Policy - Sankofa Circle Ghana">
+    <meta name="theme-color" content="#667eea">
+    <title>Privacy Policy - Sankofa Circle Ghana</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <style>
+        .privacy-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .privacy-header {
+            padding: 1.5rem;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .privacy-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+        
+        .privacy-hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .privacy-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .simple-summary {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 2px solid var(--gh-gold);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .policy-section {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .policy-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.5rem 0;
+        }
+        
+        .policy-list li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+        
+        .policy-list li::before {
+            content: '•';
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -5px;
+        }
+        
+        .ghana-law-card {
+            background: linear-gradient(135deg, rgba(0, 107, 63, 0.1), rgba(0, 107, 63, 0.05));
+            border: 2px solid var(--gh-green);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .warning-card {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+            border: 2px solid var(--warm-orange);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .contact-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 2rem;
+            border-top: 3px solid var(--gh-red);
+        }
+        
+        .update-info {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .privacy-container {
+                padding: 2rem 1rem;
+            }
+            
+            .privacy-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .simple-summary,
+            .policy-section,
+            .ghana-law-card,
+            .warning-card,
+            .contact-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="privacy-page">
+    <!-- Header -->
+    <header class="privacy-header">
+        <div class="header-content">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="/" class="mobile-back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back
+                </a>
+                
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <div style="font-size: 1.5rem; transform: rotate(180deg); display: inline-block;">🔗</div>
+                    <span style="font-weight: 700; color: var(--primary-blue);">Sankofa Circle</span>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <!-- Home Button -->
+                <a href="/" class="btn btn-secondary" style="padding: 0.5rem 1rem;">
+                    <i class="fas fa-home"></i>
+                    <span class="mobile-hidden">Home</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="privacy-container">
+        <!-- Hero -->
+        <div class="privacy-hero">
+            <h1>🔒 Your Privacy Matters</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">
+                Simple, clear privacy for Ghana • Built on trust
+            </p>
+        </div>
+
+        <!-- Simple Summary -->
+        <div class="simple-summary">
+            <h3 style="color: var(--gh-gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-info-circle"></i>
+                🇬🇭 In Simple Terms:
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">
+                We don't collect your name. We don't track you. 
+                We don't sell your data. Conversations stay between you and your listener.
+            </p>
+        </div>
+
+        <!-- What We Collect -->
+        <div class="policy-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-database"></i> What We Collect
+            </h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                To make Sankofa Circle work, we need some basic information:
+            </p>
+            
+            <h3 style="color: var(--text-primary); margin-bottom: 1rem;">📱 When You Chat:</h3>
+            <ul class="policy-list">
+                <li>Your messages (obviously)</li>
+                <li>Session category (e.g., "work stress")</li>
+                <li>How long you chatted</li>
+                <li>Session rating (if you choose to rate)</li>
+                <li><strong>No names, no phone numbers, no emails</strong></li>
+            </ul>
+            
+            <h3 style="color: var(--text-primary); margin-bottom: 1rem; margin-top: 2rem;">📊 For Improving Our Service:</h3>
+            <ul class="policy-list">
+                <li>General Ghana region (e.g., "Greater Accra") - optional</li>
+                <li>Time of day (to know when to have more listeners)</li>
+                <li>Browser type (to fix technical issues)</li>
+                <li>Session success metrics</li>
+            </ul>
+        </div>
+
+        <!-- Ghana Data Protection -->
+        <div class="ghana-law-card">
+            <h3 style="color: var(--gh-green); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-scale-balanced"></i>
+                🇬🇭 Ghana Data Protection
+            </h3>
+            <p style="color: var(--text-secondary);">
+                We follow Ghana's <strong>Data Protection Act, 2012 (Act 843)</strong>. 
+                Your data stays in West Africa whenever possible. 
+                We register with the Data Protection Commission and comply with all Ghanaian data protection laws.
+            </p>
+            <p style="color: var(--text-secondary); margin-top: 1rem; font-size: 0.95rem;">
+                <i class="fas fa-shield-alt"></i>
+                As a Ghanaian company, we're committed to protecting your rights under Ghanaian law.
+            </p>
+        </div>
+
+        <!-- What We Don't Do -->
+        <div class="policy-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-ban"></i> What We DON'T Do
+            </h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-weight: 600;">
+                🚫 We NEVER:
+            </p>
+            <ul class="policy-list">
+                <li>Record or save your conversations</li>
+                <li>Share your chats with anyone (except in emergencies)</li>
+                <li>Sell your data to companies or advertisers</li>
+                <li>Require registration or login to chat</li>
+                <li>Ask for money or payment info (donations are optional)</li>
+                <li>Track you across other websites</li>
+                <li>Use cookies for advertising</li>
+            </ul>
+        </div>
+
+        <!-- For Listeners -->
+        <div class="policy-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-headphones"></i> For Listeners
+            </h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                If you're a listener helping others:
+            </p>
+            <ul class="policy-list">
+                <li>You choose a display name (can be fake or real)</li>
+                <li>We track how many sessions you've helped with</li>
+                <li>We store which topics you're comfortable with</li>
+                <li>We store your Ghana phone number for login (encrypted)</li>
+                <li>Your personal info stays private from users</li>
+                <li>You can delete your account anytime</li>
+            </ul>
+        </div>
+
+        <!-- Your Rights (Ghana) -->
+        <div class="policy-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-gavel"></i> Your Rights (Ghanaian Law)
+            </h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                Under Ghanaian data protection law, you have the right to:
+            </p>
+            <ul class="policy-list">
+                <li>Know what data we have about you</li>
+                <li>Ask us to delete any data we have</li>
+                <li>Correct inaccurate information</li>
+                <li>Complain to the Data Protection Commission</li>
+                <li>Use our service completely anonymously</li>
+                <li>Withdraw consent at any time</li>
+            </ul>
+            <p style="color: var(--text-secondary); margin-top: 1.5rem; font-size: 0.95rem;">
+                <i class="fas fa-phone-alt"></i>
+                To exercise these rights, contact: privacy@sankofacircle.gh
+            </p>
+        </div>
+
+        <!-- When We Might Share -->
+        <div class="warning-card">
+            <h3 style="color: var(--warm-orange); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-exclamation-triangle"></i>
+                When We Might Share Information
+            </h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                We only share information in these specific situations:
+            </p>
+            <ul class="policy-list">
+                <li><strong>Emergency:</strong> If someone is in immediate danger of harm</li>
+                <li><strong>Law:</strong> If required by Ghanaian courts or law enforcement</li>
+                <li><strong>Safety:</strong> To protect our community from harm or abuse</li>
+                <li><strong>Consent:</strong> If you explicitly give us permission</li>
+            </ul>
+            <p style="color: var(--text-secondary); margin-top: 1.5rem; font-size: 0.95rem; font-style: italic;">
+                We believe in transparency. If we ever need to share data, we'll tell you why (unless legally prohibited).
+            </p>
+        </div>
+
+        <!-- Data Security -->
+        <div class="policy-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-shield-alt"></i> How We Protect Your Data
+            </h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                We take security seriously:
+            </p>
+            <ul class="policy-list">
+                <li><strong>Encryption:</strong> All chats are encrypted in transit</li>
+                <li><strong>Minimal Storage:</strong> We only keep what's necessary</li>
+                <li><strong>Regular Audits:</strong> We regularly check our security</li>
+                <li><strong>Staff Training:</strong> Our team understands privacy importance</li>
+                <li><strong>Secure Servers:</strong> Hosted with reputable Ghanaian providers</li>
+                <li><strong>Incident Response:</strong> We have plans for security incidents</li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-card">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-envelope"></i> Questions & Contact
+            </h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                Questions about privacy? Contact our dedicated privacy team:
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">📧 Email</h4>
+                    <p style="color: var(--text-secondary);">
+                        privacy@sankofacircle.gh
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">📍 Address</h4>
+                    <p style="color: var(--text-secondary);">
+                        Data Protection Officer<br>
+                        Sankofa Circle Ghana<br>
+                        Accra, Ghana
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">⏰ Response Time</h4>
+                    <p style="color: var(--text-secondary);">
+                        1-2 business days<br>
+                        We take all requests seriously
+                    </p>
+                </div>
+            </div>
+            <div style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md);">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>For Data Protection Commission:</strong><br>
+                    If you're not satisfied with our response, you can contact the 
+                    <a href="https://www.dataprotection.org.gh" target="_blank" style="color: var(--primary-blue);">Data Protection Commission Ghana</a>.
+                </p>
+            </div>
+        </div>
+
+        <!-- Update Info -->
+        <div class="update-info">
+            <p>
+                <i class="fas fa-history"></i>
+                <strong>Last updated:</strong> December 2024
+            </p>
+            <p style="margin-top: 0.5rem;">
+                We'll notify users of any significant changes to this policy.
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="padding: 2rem 1rem; text-align: center; background: var(--bg-secondary); border-top: 1px solid var(--border-light);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p style="margin-bottom: 1rem; font-size: 0.9rem;">
+                <strong>Sankofa Circle - Your privacy is our priority</strong>
+            </p>
+            <div style="display: flex; justify-content: center; gap: 1.5rem; margin: 1rem 0; flex-wrap: wrap;">
+                <a href="/about" style="color: var(--text-secondary); text-decoration: none;">About</a>
+                <a href="/contact" style="color: var(--text-secondary); text-decoration: none;">Contact</a>
+                <a href="/terms" style="color: var(--text-secondary); text-decoration: none;">Terms</a>
+                <a href="/app" style="color: var(--text-secondary); text-decoration: none;">Get Support</a>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 1rem;">
+                © 2024 Sankofa Circle • Built for Ghana 🇬🇭
+            </p>
+            <p style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.5rem;">
+                <i class="fas fa-shield-alt"></i>
+                Compliant with Ghana Data Protection Act, 2012 (Act 843)
+            </p>
+        </div>
+    </footer>
+
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.7.0/socket.io.min.js"></script>
+    
+    <!-- Main App JavaScript -->
+    <script src="/app.js"></script>
+    
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔒 Privacy page initialized');
+            
+            // Apply theme (dark by default)
+            applyTheme();
+        });
+        
+        // Make functions available globally
+        window.goBack = goBack;
+    </script>
+</body>
+</html>

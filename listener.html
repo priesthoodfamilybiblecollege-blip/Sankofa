@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sankofa Circle - Listener Dashboard</title>
+    
+    <!-- Socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --text-primary: #ffffff;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --accent-primary: #06d6a0;
+            --accent-secondary: #118ab2;
+            --accent-warning: #ffd166;
+            --accent-danger: #ef476f;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --border-medium: rgba(255, 255, 255, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+        
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        /* Main Layout */
+        .container {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+        
+        /* Sidebar - User Interface */
+        .sidebar {
+            width: 350px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-light);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .sidebar-header {
+            text-align: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .category-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .category-option {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .category-option:hover {
+            background: rgba(6, 214, 160, 0.1);
+            border-color: var(--accent-primary);
+        }
+        
+        .category-option.selected {
+            background: rgba(6, 214, 160, 0.2);
+            border-color: var(--accent-primary);
+        }
+        
+        .message-input {
+            width: 100%;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            color: var(--text-primary);
+            resize: none;
+            font-family: inherit;
+        }
+        
+        .message-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        
+        /* Main Content - Listener Dashboard */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .status-control {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ef476f;
+        }
+        
+        .status-dot.online {
+            background: var(--accent-primary);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .session-requests {
+            margin-top: 2rem;
+        }
+        
+        .request-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .request-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+        
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .request-time {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+        }
+        
+        /* Session Alert Modal */
+        .session-alert {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .session-alert.active {
+            display: flex;
+        }
+        
+        .alert-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .alert-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+        
+        .alert-timer {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+            margin: 1rem 0;
+        }
+        
+        /* Chat Interface */
+        .chat-container {
+            position: fixed;
+            top: 70px;
+            right: 0;
+            bottom: 0;
+            width: 400px;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border-light);
+            display: none;
+            flex-direction: column;
+            z-index: 100;
+        }
+        
+        .chat-container.active {
+            display: flex;
+        }
+        
+        .chat-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            word-wrap: break-word;
+        }
+        
+        .message.user {
+            background: var(--accent-primary);
+            color: white;
+            align-self: flex-end;
+        }
+        
+        .message.listener {
+            background: var(--bg-card);
+            align-self: flex-start;
+        }
+        
+        .chat-input-container {
+            padding: 1rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #05b388;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: var(--accent-secondary);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #0f7a9d;
+        }
+        
+        .btn-danger {
+            background: var(--accent-danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #d43d63;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-medium);
+            color: var(--text-secondary);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-primary);
+        }
+        
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 3000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .gap-2 {
+            gap: 0.5rem;
+        }
+        
+        .gap-4 {
+            gap: 1rem;
+        }
+        
+        .mt-4 {
+            margin-top: 1rem;
+        }
+        
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+        
+        .text-sm {
+            font-size: 0.875rem;
+        }
+        
+        .text-tertiary {
+            color: var(--text-tertiary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="nav-brand">
+            <i class="fas fa-link" style="transform: rotate(180deg);"></i>
+            <span>Sankofa Circle</span>
+        </a>
+        <div class="nav-controls">
+            <button id="userModeBtn" class="btn btn-outline">
+                <i class="fas fa-user"></i>
+                User Mode
+            </button>
+            <button id="listenerModeBtn" class="btn btn-primary">
+                <i class="fas fa-headphones"></i>
+                Listener Mode
+            </button>
+            <button id="logoutBtn" class="btn btn-outline">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar - User Interface (Hidden by default) -->
+        <div id="userSidebar" class="sidebar hidden">
+            <div class="sidebar-header">
+                <div class="user-avatar">U</div>
+                <h3>User Dashboard</h3>
+                <p class="text-tertiary">Need to talk? Connect with a listener</p>
+            </div>
+            
+            <div class="category-selector">
+                <h4 class="mb-2">What's on your mind?</h4>
+                <div class="category-option" data-category="general">
+                    <i class="fas fa-comments"></i>
+                    General Support
+                </div>
+                <div class="category-option" data-category="relationship">
+                    <i class="fas fa-heart"></i>
+                    Relationships
+                </div>
+                <div class="category-option" data-category="work">
+                    <i class="fas fa-briefcase"></i>
+                    Work Stress
+                </div>
+                <div class="category-option" data-category="family">
+                    <i class="fas fa-home"></i>
+                    Family Issues
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="mb-2">Your Message</h4>
+                <textarea 
+                    id="userMessage"
+                    class="message-input"
+                    placeholder="Tell us what you'd like to talk about..."
+                ></textarea>
+            </div>
+            
+            <button id="requestListenerBtn" class="btn btn-primary">
+                <i class="fas fa-search"></i>
+                Find a Listener
+            </button>
+            
+            <div id="userStatus" class="text-sm text-tertiary mt-4 hidden">
+                <i class="fas fa-spinner fa-spin"></i>
+                Searching for available listeners...
+            </div>
+        </div>
+
+        <!-- Main Content - Listener Dashboard -->
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-headphones"></i> Listener Dashboard</h1>
+                <p class="text-tertiary">Connect with people who need emotional support</p>
+            </div>
+
+            <!-- Status Control -->
+            <div class="status-control">
+                <div class="status-indicator">
+                    <div id="statusDot" class="status-dot"></div>
+                    <span id="statusText">Offline</span>
+                </div>
+                <button id="toggleStatusBtn" class="btn btn-primary">
+                    <i class="fas fa-power-off"></i>
+                    Go Online
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="completedSessions">0</div>
+                    <div class="text-tertiary">Completed Sessions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgRating">4.8</div>
+                    <div class="text-tertiary">Average Rating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="responseTime">-</div>
+                    <div class="text-tertiary">Avg Response Time</div>
+                </div>
+            </div>
+
+            <!-- Active Sessions -->
+            <div class="session-requests">
+                <h3 class="mb-4"><i class="fas fa-clock"></i> Active Session Requests</h3>
+                <div id="sessionRequestsList">
+                    <!-- Session requests will appear here -->
+                    <div class="text-tertiary">No active requests. Go online to receive requests.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session Alert Modal -->
+    <div id="sessionAlert" class="session-alert">
+        <div class="alert-card">
+            <div class="alert-icon">🔔</div>
+            <h2>New Session Request!</h2>
+            <p class="text-tertiary mb-4" id="alertCategory">General Support</p>
+            <p id="alertMessage">User needs someone to talk to</p>
+            <div class="alert-timer" id="alertTimer">30</div>
+            <div class="flex gap-4 mt-4">
+                <button id="acceptSessionBtn" class="btn btn-primary flex-1">
+                    <i class="fas fa-check"></i> Accept
+                </button>
+                <button id="declineSessionBtn" class="btn btn-outline flex-1">
+                    <i class="fas fa-times"></i> Decline
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Interface -->
+    <div id="chatContainer" class="chat-container">
+        <div class="chat-header">
+            <div>
+                <h4 id="chatUserName">Anonymous User</h4>
+                <p class="text-sm text-tertiary" id="chatCategory">General Support</p>
+            </div>
+            <button id="endSessionBtn" class="btn btn-danger btn-small">
+                <i class="fas fa-phone-slash"></i> End
+            </button>
+        </div>
+        
+        <div id="chatMessages" class="chat-messages">
+            <!-- Chat messages will appear here -->
+        </div>
+        
+        <div class="chat-input-container">
+            <input 
+                type="text" 
+                id="chatInput" 
+                class="chat-input" 
+                placeholder="Type your message..."
+                disabled
+            >
+            <button id="sendMessageBtn" class="btn btn-primary" disabled>
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+    // Application State
+    const appState = {
+        mode: 'listener', // 'listener' or 'user'
+        isOnline: false,
+        socket: null,
+        currentSession: null,
+        pendingRequest: null,
+        sessionTimer: null,
+        alertTimer: null,
+        chatMessages: [],
+        userId: 'user_' + Math.random().toString(36).substr(2, 9),
+        listenerId: 'listener_' + Math.random().toString(36).substr(2, 9)
+    };
+
+    // Initialize WebSocket connection
+    function initWebSocket() {
+        // Connect to Socket.io server
+        const serverUrl = window.location.origin;
+        console.log('🔌 Connecting to:', serverUrl);
+        
+        appState.socket = io(serverUrl, {
+            transports: ['websocket', 'polling'],
+            reconnection: true,
+            reconnectionAttempts: 5,
+            reconnectionDelay: 1000
+        });
+
+        // WebSocket event handlers
+        appState.socket.on('connect', () => {
+            console.log('✅ Connected to server:', appState.socket.id);
+            showToast('Connected to platform', 'success');
+            
+            // Register as listener if in listener mode and online
+            if (appState.mode === 'listener' && appState.isOnline) {
+                registerListener();
+            }
+        });
+
+        appState.socket.on('connected', (data) => {
+            console.log('👋 Server welcome:', data);
+        });
+
+        appState.socket.on('disconnect', () => {
+            console.log('❌ Disconnected from server');
+            showToast('Disconnected from server', 'error');
+        });
+
+        // LISTENER receives session request
+        appState.socket.on('session-request', (data) => {
+            console.log('🎯 Received session request:', data);
+            
+            // Only show alert if we're online and in listener mode
+            if (appState.mode === 'listener' && appState.isOnline && !appState.currentSession) {
+                showSessionAlert(data);
+            }
+        });
+
+        // LISTENER receives session confirmation
+        appState.socket.on('session-confirmed', (data) => {
+            console.log('✅ Session confirmed:', data);
+            
+            if (appState.mode === 'listener') {
+                startListenerChatSession(data);
+            }
+        });
+
+        // Receive chat message
+        appState.socket.on('chat-message', (data) => {
+            console.log('💬 Received message:', data);
+            
+            if (appState.currentSession?.sessionId === data.sessionId) {
+                const isFromUser = data.senderType === 'user';
+                addChatMessage(isFromUser ? 'user' : 'listener', data.message);
+            }
+        });
+
+        // Session ended
+        appState.socket.on('session-ended', (data) => {
+            console.log('🛑 Session ended:', data);
+            
+            if (appState.currentSession?.sessionId === data.sessionId) {
+                endSession(data.reason || 'Session ended');
+            }
+        });
+    }
+
+    // Register as available listener
+    function registerListener() {
+        if (!appState.socket || !appState.socket.connected) {
+            showToast('Not connected to server', 'error');
+            return;
+        }
+        
+        appState.socket.emit('register-listener', {
+            name: 'Compassionate Listener',
+            categories: ['general', 'relationship', 'work', 'family'],
+            isFaithBased: false
+        });
+        
+        console.log('👂 Listener registered with server');
+        showToast('You are now available to receive requests', 'success');
+    }
+
+    // Initialize application
+    function initApp() {
+        initWebSocket();
+        setupEventListeners();
+        updateUI();
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+        // Mode switching
+        document.getElementById('userModeBtn').addEventListener('click', () => switchMode('user'));
+        document.getElementById('listenerModeBtn').addEventListener('click', () => switchMode('listener'));
+        
+        // Status toggle
+        document.getElementById('toggleStatusBtn').addEventListener('click', toggleStatus);
+        
+        // User interface
+        document.getElementById('requestListenerBtn').addEventListener('click', requestListener);
+        document.querySelectorAll('.category-option').forEach(option => {
+            option.addEventListener('click', selectCategory);
+        });
+        
+        // Session alert
+        document.getElementById('acceptSessionBtn').addEventListener('click', acceptSession);
+        document.getElementById('declineSessionBtn').addEventListener('click', declineSession);
+        
+        // Chat interface
+        document.getElementById('endSessionBtn').addEventListener('click', endSession);
+        document.getElementById('sendMessageBtn').addEventListener('click', sendChatMessage);
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+        
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+    }
+
+    // Switch between user and listener mode
+    function switchMode(mode) {
+        appState.mode = mode;
+        updateUI();
+        
+        if (mode === 'listener') {
+            showToast('Switched to Listener mode', 'info');
+        } else {
+            showToast('Switched to User mode', 'info');
+        }
+    }
+
+    // Toggle online/offline status
+    function toggleStatus() {
+        if (appState.isOnline) {
+            // Go offline
+            appState.isOnline = false;
+            document.getElementById('statusDot').classList.remove('online');
+            document.getElementById('statusText').textContent = 'Offline';
+            document.getElementById('toggleStatusBtn').innerHTML = '<i class="fas fa-power-off"></i> Go Online';
+            document.getElementById('toggleStatusBtn').classList.remove('btn-danger');
+            document.getElementById('toggleStatusBtn').classList.add('btn-primary');
+            
+            showToast('You are now offline', 'info');
+        } else {
+            // Go online
+            appState.isOnline = true;
+            document.getElementById('statusDot').classList.add('online');
+            document.getElementById('statusText').textContent = 'Online';
+            document.getElementById('toggleStatusBtn').innerHTML = '<i class="fas fa-power-off"></i> Go Offline';
+            document.getElementById('toggleStatusBtn').classList.remove('btn-primary');
+            document.getElementById('toggleStatusBtn').classList.add('btn-danger');
+            
+            // Register as listener
+            if (appState.mode === 'listener') {
+                registerListener();
+            }
+            
+            showToast('You are now online and available', 'success');
+        }
+        
+        updateSessionRequestsList();
+    }
+
+    // User requests a listener
+    function requestListener() {
+        const category = document.querySelector('.category-option.selected')?.dataset.category;
+        const message = document.getElementById('userMessage').value.trim();
+        
+        if (!category) {
+            showToast('Please select a category', 'error');
+            return;
+        }
+        
+        if (!message) {
+            showToast('Please enter a message', 'error');
+            return;
+        }
+        
+        // Show loading state
+        document.getElementById('userStatus').classList.remove('hidden');
+        document.getElementById('requestListenerBtn').disabled = true;
+        
+        // Send request to server
+        appState.socket.emit('request-listener', {
+            userId: appState.userId,
+            category: category,
+            message: message
+        });
+        
+        showToast('Looking for available listeners...', 'info');
+    }
+
+    // Show session alert to listener
+    function showSessionAlert(request) {
+        clearTimeout(appState.alertTimer);
+        appState.pendingRequest = request;
+        
+        // Update alert UI
+        document.getElementById('alertCategory').textContent = formatCategory(request.category);
+        document.getElementById('alertMessage').textContent = request.message;
+        
+        // Show alert
+        document.getElementById('sessionAlert').classList.add('active');
+        
+        // Start countdown
+        let countdown = 30;
+        document.getElementById('alertTimer').textContent = countdown;
+        
+        appState.alertTimer = setInterval(() => {
+            countdown--;
+            document.getElementById('alertTimer').textContent = countdown;
+            
+            if (countdown <= 10) {
+                document.getElementById('alertTimer').style.color = '#ef476f';
+            }
+            
+            if (countdown <= 0) {
+                clearInterval(appState.alertTimer);
+                declineSession();
+            }
+        }, 1000);
+    }
+
+    // Listener accepts session
+    function acceptSession() {
+        clearInterval(appState.alertTimer);
+        document.getElementById('sessionAlert').classList.remove('active');
+        
+        if (!appState.pendingRequest) return;
+        
+        // Confirm acceptance
+        appState.socket.emit('accept-session', {
+            sessionId: appState.pendingRequest.sessionId,
+            listenerId: appState.listenerId
+        });
+        
+        showToast('Session accepted!', 'success');
+        appState.pendingRequest = null;
+    }
+
+    // Listener declines session
+    function declineSession() {
+        clearInterval(appState.alertTimer);
+        document.getElementById('sessionAlert').classList.remove('active');
+        
+        if (appState.pendingRequest && appState.socket) {
+            appState.socket.emit('decline-session', {
+                sessionId: appState.pendingRequest.sessionId,
+                listenerId: appState.listenerId
+            });
+        }
+        
+        appState.pendingRequest = null;
+        showToast('Session declined', 'info');
+    }
+
+    // Start chat session for listener
+    function startListenerChatSession(sessionData) {
+        appState.currentSession = sessionData;
+        updateUI();
+        
+        // Open chat interface
+        document.getElementById('chatContainer').classList.add('active');
+        document.getElementById('chatUserName').textContent = 'Anonymous User';
+        document.getElementById('chatCategory').textContent = formatCategory(sessionData.category);
+        document.getElementById('chatInput').disabled = false;
+        document.getElementById('sendMessageBtn').disabled = false;
+        
+        // Add welcome message
+        addChatMessage('listener', 'Hello, I\'m here to listen. You can share whatever is on your mind.');
+        
+        // Focus input
+        setTimeout(() => {
+            document.getElementById('chatInput').focus();
+        }, 100);
+    }
+
+    // Send chat message
+    function sendChatMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        
+        if (!message || !appState.currentSession) return;
+        
+        // Add message to UI
+        addChatMessage('listener', message);
+        
+        // Send via WebSocket
+        appState.socket.emit('send-message', {
+            sessionId: appState.currentSession.sessionId,
+            message: message
+        });
+        
+        // Clear input
+        input.value = '';
+        input.focus();
+    }
+
+    // End current session
+    function endSession(reason = 'Session ended by user') {
+        if (appState.currentSession && appState.socket) {
+            appState.socket.emit('end-session', {
+                sessionId: appState.currentSession.sessionId,
+                reason: reason
+            });
+        }
+        
+        // Reset state
+        appState.currentSession = null;
+        appState.chatMessages = [];
+        
+        // Close chat
+        document.getElementById('chatContainer').classList.remove('active');
+        document.getElementById('chatMessages').innerHTML = '';
+        document.getElementById('chatInput').value = '';
+        document.getElementById('chatInput').disabled = true;
+        document.getElementById('sendMessageBtn').disabled = true;
+        
+        // Update UI
+        updateUI();
+        
+        // Show message
+        if (reason !== 'User disconnected') {
+            showToast('Session ended', 'info');
+        }
+        
+        // If listener, update stats
+        if (appState.mode === 'listener') {
+            updateListenerStats();
+        }
+    }
+
+    // Add message to chat
+    function addChatMessage(type, text) {
+        const chatContainer = document.getElementById('chatMessages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${type}`;
+        messageDiv.textContent = text;
+        
+        chatContainer.appendChild(messageDiv);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        
+        // Store message
+        appState.chatMessages.push({ type, text, timestamp: Date.now() });
+    }
+
+    // Update UI based on current state
+    function updateUI() {
+        // Show/hide user sidebar
+        if (appState.mode === 'user') {
+            document.getElementById('userSidebar').classList.remove('hidden');
+            document.getElementById('userModeBtn').classList.add('btn-primary');
+            document.getElementById('userModeBtn').classList.remove('btn-outline');
+            document.getElementById('listenerModeBtn').classList.remove('btn-primary');
+            document.getElementById('listenerModeBtn').classList.add('btn-outline');
+        } else {
+            document.getElementById('userSidebar').classList.add('hidden');
+            document.getElementById('listenerModeBtn').classList.add('btn-primary');
+            document.getElementById('listenerModeBtn').classList.remove('btn-outline');
+            document.getElementById('userModeBtn').classList.remove('btn-primary');
+            document.getElementById('userModeBtn').classList.add('btn-outline');
+        }
+        
+        // Update status
+        if (appState.isOnline) {
+            document.getElementById('statusDot').classList.add('online');
+            document.getElementById('statusText').textContent = 'Online';
+            document.getElementById('toggleStatusBtn').innerHTML = '<i class="fas fa-power-off"></i> Go Offline';
+            document.getElementById('toggleStatusBtn').classList.remove('btn-primary');
+            document.getElementById('toggleStatusBtn').classList.add('btn-danger');
+        } else {
+            document.getElementById('statusDot').classList.remove('online');
+            document.getElementById('statusText').textContent = 'Offline';
+            document.getElementById('toggleStatusBtn').innerHTML = '<i class="fas fa-power-off"></i> Go Online';
+            document.getElementById('toggleStatusBtn').classList.remove('btn-danger');
+            document.getElementById('toggleStatusBtn').classList.add('btn-primary');
+        }
+        
+        // Update session requests list
+        updateSessionRequestsList();
+    }
+
+    // Update session requests list
+    function updateSessionRequestsList() {
+        const container = document.getElementById('sessionRequestsList');
+        
+        if (appState.mode === 'listener' && appState.isOnline) {
+            container.innerHTML = `
+                <div class="text-tertiary">
+                    <i class="fas fa-check-circle"></i> Ready to receive requests
+                </div>
+            `;
+        } else {
+            container.innerHTML = `
+                <div class="text-tertiary">
+                    ${appState.mode === 'user' ? 'Switch to Listener mode' : 'Go online'} to receive requests
+                </div>
+            `;
+        }
+    }
+
+    // Update listener stats
+    function updateListenerStats() {
+        // In a real app, this would come from the server
+        const completed = parseInt(document.getElementById('completedSessions').textContent) + 1;
+        document.getElementById('completedSessions').textContent = completed;
+    }
+
+    // Select category in user mode
+    function selectCategory(e) {
+        document.querySelectorAll('.category-option').forEach(option => {
+            option.classList.remove('selected');
+        });
+        e.currentTarget.classList.add('selected');
+    }
+
+    // Format category name
+    function formatCategory(category) {
+        const names = {
+            'general': 'General Support',
+            'relationship': 'Relationships',
+            'work': 'Work Stress',
+            'family': 'Family Issues'
+        };
+        return names[category] || category;
+    }
+
+    // Show toast notification
+    function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        
+        // Add icon
+        const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+        toast.innerHTML = `${icon} ${message}`;
+        
+        document.body.appendChild(toast);
+        
+        // Show
+        setTimeout(() => toast.classList.add('show'), 10);
+        
+        // Auto remove
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    // Logout
+    function logout() {
+        if (appState.currentSession) {
+            endSession('User disconnected');
+        }
+        
+        if (appState.socket) {
+            appState.socket.disconnect();
+        }
+        
+        showToast('Logged out successfully', 'info');
+        
+        // In real app, redirect to login page
+        setTimeout(() => {
+            window.location.href = '/login';
+        }, 1000);
+    }
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', initApp);
+
+    // Expose functions for testing
+    window.appState = appState;
+    window.showSessionAlert = showSessionAlert;
+</script>
+</body>
+</html>

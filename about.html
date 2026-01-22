@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="About Sankofa Circle - Ghana's emotional support platform">
+    <meta name="theme-color" content="#667eea">
+    <title>About Us - Sankofa Circle Ghana</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <style>
+        .about-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .about-header {
+            padding: 1.5rem;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+        
+        .about-hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .mission-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .value-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+            transition: transform 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-blue);
+        }
+        
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .team-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+        }
+        
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--gentle-purple));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        .get-involved {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            margin: 3rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .involvement-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .involvement-card {
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+        
+        .contact-info {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 2rem;
+            border-top: 3px solid var(--gh-red);
+        }
+        
+        @media (max-width: 768px) {
+            .about-container {
+                padding: 2rem 1rem;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .mission-card,
+            .get-involved,
+            .contact-info {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="about-page">
+    <!-- Header -->
+    <header class="about-header">
+        <div class="header-content">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="/" class="mobile-back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back
+                </a>
+                
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <div style="font-size: 1.5rem; transform: rotate(180deg); display: inline-block;">🔗</div>
+                    <span style="font-weight: 700; color: var(--primary-blue);">Sankofa Circle</span>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <!-- Home Button -->
+                <a href="/" class="btn btn-secondary" style="padding: 0.5rem 1rem;">
+                    <i class="fas fa-home"></i>
+                    <span class="mobile-hidden">Home</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="about-container">
+        <!-- Hero -->
+        <div class="about-hero">
+            <h1>👥 About Sankofa Circle</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">
+                Where wisdom meets healing • Ghana's emotional support platform
+            </p>
+        </div>
+
+        <!-- Mission -->
+        <div class="mission-card">
+            <h2 style="color: var(--primary-blue); margin-bottom: 1rem;">
+                <i class="fas fa-bullseye"></i> Our Mission
+            </h2>
+            <p style="font-size: 1.1rem; color: var(--text-secondary);">
+                To provide accessible, compassionate emotional support to anyone, anywhere in Ghana, 
+                through trained volunteer listeners and innovative technology.
+            </p>
+        </div>
+
+        <!-- Story -->
+        <div style="margin-bottom: 3rem;">
+            <h2 style="color: var(--text-primary); margin-bottom: 1rem;">Our Story</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                Sankofa Circle was founded in 2024 to address the growing need for accessible mental health support in Ghana. 
+                Inspired by the Ghanaian concept of "Sankofa" (learning from the past to build the future), 
+                we believe everyone deserves someone to listen without judgment.
+            </p>
+            <p style="color: var(--text-secondary);">
+                What started as a small community initiative has grown into Ghana's largest peer support network, 
+                connecting thousands of people with compassionate listeners across the country.
+            </p>
+        </div>
+
+        <!-- What We Do -->
+        <div style="margin-bottom: 3rem;">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-hands-helping"></i> What We Do
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 0.75rem;">💬 Anonymous Chat</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Safe, confidential 1-on-1 conversations with trained listeners
+                    </p>
+                </div>
+                <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 0.75rem;">👂 Trained Listeners</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Compassionate community members who complete our training program
+                    </p>
+                </div>
+                <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 0.75rem;">🤝 Community Support</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Building a network of support across Ghana's regions
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Values -->
+        <div style="margin-bottom: 3rem;">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-heart"></i> Our Values
+            </h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Compassion</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Non-judgmental, empathetic support for everyone
+                    </p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🔒</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Confidentiality</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Your privacy is our priority. Conversations stay private.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌍</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Accessibility</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Free support for anyone with internet access
+                    </p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🇬🇭</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Ghanaian</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Built by Ghanaians, for Ghana's unique needs
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Impact -->
+        <div style="margin-bottom: 3rem;">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-chart-line"></i> Our Impact
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                <div style="text-align: center; padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-blue);">10,000+</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Conversations</div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-blue);">500+</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Trained Listeners</div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-blue);">98%</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Satisfaction Rate</div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-blue);">24/7</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Availability</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team -->
+        <div style="margin-bottom: 3rem;">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-users"></i> Our Team
+            </h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">AM</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.25rem;">Alex Mensah</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Founder & CEO</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">AB</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.25rem;">Dr. Ama Boateng</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Clinical Director</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">KA</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.25rem;">Kwame Asante</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Tech Lead</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Get Involved -->
+        <div class="get-involved">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem; text-align: center;">
+                <i class="fas fa-handshake"></i> Get Involved
+            </h2>
+            <p style="color: var(--text-secondary); text-align: center; margin-bottom: 2rem;">
+                Join our mission to make emotional support accessible to all Ghanaians
+            </p>
+            
+            <div class="involvement-options">
+                <div class="involvement-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">👂</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.75rem;">Become a Listener</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
+                        Volunteer to support others
+                    </p>
+                    <a href="/become-listener" class="btn btn-primary" style="width: 100%;">
+                        Apply Now
+                    </a>
+                </div>
+                
+                <div class="involvement-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">💝</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.75rem;">Support Us</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
+                        Donate to keep our service free
+                    </p>
+                    <button class="btn" style="width: 100%; background: var(--gh-red); color: white;" onclick="showDonationPopup()">
+                        Donate
+                    </button>
+                </div>
+                
+                <div class="involvement-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🤝</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.75rem;">Partner</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
+                        Organizations & collaborations
+                    </p>
+                    <a href="/contact" class="btn btn-secondary" style="width: 100%;">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-info">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-envelope"></i> Contact Us
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">General Inquiries</h4>
+                    <p style="color: var(--text-secondary);">
+                        hello@sankofacircle.gh
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Listener Support</h4>
+                    <p style="color: var(--text-secondary);">
+                        listeners@sankofacircle.gh
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Location</h4>
+                    <p style="color: var(--text-secondary);">
+                        Accra, Ghana
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="padding: 2rem 1rem; text-align: center; background: var(--bg-secondary); border-top: 1px solid var(--border-light);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p style="margin-bottom: 1rem; font-size: 0.9rem;">
+                <strong>Sankofa Circle - Making emotional support accessible to all</strong>
+            </p>
+            <div style="display: flex; justify-content: center; gap: 1.5rem; margin: 1rem 0; flex-wrap: wrap;">
+                <a href="/privacy" style="color: var(--text-secondary); text-decoration: none;">Privacy</a>
+                <a href="/terms" style="color: var(--text-secondary); text-decoration: none;">Terms</a>
+                <a href="/contact" style="color: var(--text-secondary); text-decoration: none;">Contact</a>
+                <a href="/app" style="color: var(--text-secondary); text-decoration: none;">Get Support</a>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 1rem;">
+                © 2024 Sankofa Circle • "Sankofa" - Learning from the past to build the future
+            </p>
+        </div>
+    </footer>
+
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.7.0/socket.io.min.js"></script>
+    
+    <!-- Main App JavaScript -->
+    <script src="/app.js"></script>
+    
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📖 About page initialized');
+            
+            // Apply theme (dark by default)
+            applyTheme();
+        });
+        
+        // Make functions available globally
+        window.goBack = goBack;
+        window.showDonationPopup = showDonationPopup;
+    </script>
+</body>
+</html>

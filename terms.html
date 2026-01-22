@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Terms of Service - Sankofa Circle Ghana">
+    <meta name="theme-color" content="#667eea">
+    <title>Terms of Service - Sankofa Circle Ghana</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <style>
+        .terms-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .terms-header {
+            padding: 1.5rem;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .terms-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+        
+        .terms-hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .terms-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .important-notice {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(220, 38, 38, 0.05));
+            border: 2px solid var(--gh-red);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .terms-section {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .terms-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.5rem 0;
+        }
+        
+        .terms-list li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+        
+        .terms-list li::before {
+            content: '•';
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -5px;
+        }
+        
+        .disclaimer-card {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+            border: 2px solid var(--warm-orange);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .age-requirement {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px solid var(--gh-green);
+        }
+        
+        .acceptance-section {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+        }
+        
+        @media (max-width: 768px) {
+            .terms-container {
+                padding: 2rem 1rem;
+            }
+            
+            .terms-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .important-notice,
+            .terms-section,
+            .disclaimer-card,
+            .age-requirement {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="terms-page">
+    <!-- Header -->
+    <header class="terms-header">
+        <div class="header-content">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="/" class="mobile-back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back
+                </a>
+                
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <div style="font-size: 1.5rem; transform: rotate(180deg); display: inline-block;">🔗</div>
+                    <span style="font-weight: 700; color: var(--primary-blue);">Sankofa Circle</span>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <!-- Home Button -->
+                <a href="/" class="btn btn-secondary" style="padding: 0.5rem 1rem;">
+                    <i class="fas fa-home"></i>
+                    <span class="mobile-hidden">Home</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="terms-container">
+        <!-- Hero -->
+        <div class="terms-hero">
+            <h1>⚖️ Terms of Service</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">
+                Simple rules for a safe community • Ghana's emotional support platform
+            </p>
+        </div>
+
+        <!-- Important Notice -->
+        <div class="important-notice">
+            <h3 style="color: var(--gh-red); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-exclamation-triangle"></i>
+                ⚠️ IMPORTANT NOTICE
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">
+                Sankofa Circle provides <strong>emotional support from trained listeners, not professional therapy.</strong>
+                If you're in crisis, contact emergency services immediately.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+                <a href="/app" class="btn" style="background: var(--gh-red); color: white;">
+                    <i class="fas fa-phone-alt"></i> Emergency Numbers
+                </a>
+                <a href="/contact" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> Contact Us
+                </a>
+            </div>
+        </div>
+
+        <!-- Basic Terms -->
+        <div class="terms-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-file-contract"></i> Basic Terms
+            </h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                By using Sankofa Circle, you agree to these simple terms:
+            </p>
+            <ul class="terms-list">
+                <li>You are <strong>18+ years old</strong> (or have parental consent)</li>
+                <li>You understand this is <strong>emotional support, not therapy</strong></li>
+                <li>You won't misuse or abuse the platform</li>
+                <li>You'll respect our listeners and other users</li>
+                <li>You accept our <a href="/privacy" style="color: var(--primary-blue);">Privacy Policy</a></li>
+            </ul>
+        </div>
+
+        <!-- For Users -->
+        <div class="terms-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-users"></i> For Users Getting Support
+            </h2>
+            <ul class="terms-list">
+                <li>Our service is <strong>free and anonymous</strong></li>
+                <li>You can chat for <strong>30 minutes per session</strong></li>
+                <li>You can rate your session after it ends</li>
+                <li>You can report inappropriate behavior</li>
+                <li>You can end a chat anytime</li>
+                <li>Donations are <strong>optional, not required</strong></li>
+            </ul>
+        </div>
+
+        <!-- For Listeners -->
+        <div class="terms-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-headphones"></i> For Listeners (Volunteers)
+            </h2>
+            <ul class="terms-list">
+                <li>You must complete our <strong>mandatory training</strong></li>
+                <li>You must be <strong>approved</strong> before listening</li>
+                <li>You must maintain <strong>confidentiality</strong></li>
+                <li>You understand this is <strong>volunteer work</strong></li>
+                <li>You must <strong>refer to emergency services</strong> when needed</li>
+                <li>Your account can be <strong>suspended for violations</strong></li>
+            </ul>
+        </div>
+
+        <!-- Age Requirement -->
+        <div class="age-requirement">
+            <h3 style="color: var(--gh-green); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-user-check"></i>
+                Age Requirement
+            </h3>
+            <p style="color: var(--text-secondary);">
+                You must be <strong>18 years or older</strong> to use Sankofa Circle. 
+                If you're under 18, please:
+            </p>
+            <ul class="terms-list" style="margin-top: 1rem;">
+                <li>Talk to a trusted adult</li>
+                <li>Use services specifically for young people</li>
+                <li>Get parental consent if you need support</li>
+            </ul>
+            <p style="color: var(--text-secondary); margin-top: 1rem; font-size: 0.95rem;">
+                <i class="fas fa-info-circle"></i>
+                We're working on a youth-friendly version. Coming soon!
+            </p>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer-card">
+            <h3 style="color: var(--warm-orange); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-balance-scale"></i>
+                Legal Disclaimer
+            </h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                Sankofa Circle and our listeners are <strong>not liable</strong> for:
+            </p>
+            <ul class="terms-list">
+                <li>Advice given during chats</li>
+                <li>Decisions you make based on conversations</li>
+                <li>Technical issues or service interruptions</li>
+                <li>Information shared by other users</li>
+                <li>Emergency situations requiring professional help</li>
+            </ul>
+            <p style="color: var(--text-secondary); margin-top: 1.5rem; font-style: italic;">
+                We provide a platform for human connection, not professional mental healthcare.
+            </p>
+        </div>
+
+        <!-- Prohibited Activities -->
+        <div class="terms-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-ban"></i> What's Not Allowed
+            </h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                To keep our community safe, these activities are prohibited:
+            </p>
+            <ul class="terms-list">
+                <li><strong>Harassment</strong> or abuse of any kind</li>
+                <li>Sharing <strong>explicit content</strong></li>
+                <li><strong>Impersonation</strong> or fake identities</li>
+                <li><strong>Commercial activities</strong> or advertising</li>
+                <li>Sharing <strong>personal information</strong> of others</li>
+                <li>Any <strong>illegal activities</strong></li>
+                <li>Attempting to <strong>circumvent bans</strong></li>
+            </ul>
+            <p style="color: var(--text-secondary); margin-top: 1.5rem; font-size: 0.95rem;">
+                <i class="fas fa-flag"></i>
+                Report violations to: safety@sankofacircle.gh
+            </p>
+        </div>
+
+        <!-- Payments & Donations -->
+        <div class="terms-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-donate"></i> Payments & Donations
+            </h2>
+            <ul class="terms-list">
+                <li>Donations are <strong>optional and voluntary</strong></li>
+                <li>Donations support platform maintenance</li>
+                <li>We accept Mobile Money, Vodafone Cash, and cards</li>
+                <li>Refunds are handled case-by-case</li>
+                <li>Premium features are optional extras</li>
+                <li>We don't share payment info with listeners</li>
+            </ul>
+            <p style="color: var(--text-secondary); margin-top: 1.5rem; font-size: 0.95rem;">
+                <i class="fas fa-receipt"></i>
+                All donations receive electronic receipts.
+            </p>
+        </div>
+
+        <!-- Changes to Terms -->
+        <div class="terms-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-sync-alt"></i> Changes to Terms
+            </h2>
+            <p style="color: var(--text-secondary);">
+                We may update these terms occasionally. When we do:
+            </p>
+            <ul class="terms-list">
+                <li>We'll update the "Last updated" date below</li>
+                <li>We'll notify users of significant changes</li>
+                <li>Continued use means you accept the new terms</li>
+                <li>You can always review current terms on this page</li>
+            </ul>
+        </div>
+
+        <!-- Ghana Law -->
+        <div class="terms-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-gavel"></i> Governing Law
+            </h2>
+            <p style="color: var(--text-secondary);">
+                These terms are governed by <strong>Ghanaian law</strong>. Any disputes will be handled in 
+                <strong>Ghanaian courts</strong>. We're a Ghanaian company serving Ghanaians.
+            </p>
+            <div style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md);">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <strong>Jurisdiction:</strong> Accra, Ghana<br>
+                    <strong>Governing Law:</strong> Laws of the Republic of Ghana
+                </p>
+            </div>
+        </div>
+
+        <!-- Acceptance -->
+        <div class="acceptance-section">
+            <h3 style="color: var(--text-primary); margin-bottom: 1rem;">
+                <i class="fas fa-handshake"></i> By using Sankofa Circle, you agree to these terms.
+            </h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                If you don't agree, please don't use our service.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                <a href="/app" class="btn btn-primary">
+                    <i class="fas fa-comments"></i> I Accept - Start Chatting
+                </a>
+                <a href="/" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Return to Home
+                </a>
+            </div>
+        </div>
+
+        <!-- Update Info -->
+        <div style="text-align: center; margin-top: 3rem; padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--radius-lg);">
+            <p style="color: var(--text-light); font-size: 0.9rem;">
+                <i class="fas fa-history"></i>
+                <strong>Last updated:</strong> December 2024
+            </p>
+            <p style="color: var(--text-light); font-size: 0.8rem; margin-top: 0.5rem;">
+                Previous versions available upon request.
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="padding: 2rem 1rem; text-align: center; background: var(--bg-secondary); border-top: 1px solid var(--border-light);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p style="margin-bottom: 1rem; font-size: 0.9rem;">
+                <strong>Sankofa Circle - Terms of Service</strong>
+            </p>
+            <div style="display: flex; justify-content: center; gap: 1.5rem; margin: 1rem 0; flex-wrap: wrap;">
+                <a href="/about" style="color: var(--text-secondary); text-decoration: none;">About</a>
+                <a href="/contact" style="color: var(--text-secondary); text-decoration: none;">Contact</a>
+                <a href="/privacy" style="color: var(--text-secondary); text-decoration: none;">Privacy</a>
+                <a href="/app" style="color: var(--text-secondary); text-decoration: none;">Get Support</a>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 1rem;">
+                © 2024 Sankofa Circle • Built with ❤️ for Ghana
+            </p>
+            <p style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.5rem;">
+                <i class="fas fa-info-circle"></i>
+                Questions? Email: legal@sankofacircle.gh
+            </p>
+        </div>
+    </footer>
+
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.7.0/socket.io.min.js"></script>
+    
+    <!-- Main App JavaScript -->
+    <script src="/app.js"></script>
+    
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('⚖️ Terms page initialized');
+            
+            // Apply theme (dark by default)
+            applyTheme();
+        });
+        
+        // Make functions available globally
+        window.goBack = goBack;
+    </script>
+</body>
+</html>

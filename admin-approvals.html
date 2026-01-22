@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listener Approvals - Sankofa Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --admin-primary: #1e40af;
+            --admin-success: #059669;
+            --admin-warning: #d97706;
+            --admin-danger: #dc2626;
+            --admin-info: #0ea5e9;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #ffffff;
+            --text-secondary: #cbd5e1;
+            --border-light: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        
+        /* Admin Header */
+        .admin-header {
+            background: linear-gradient(135deg, var(--admin-primary) 0%, #3b82f6 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-4px);
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        /* Main Container */
+        .approvals-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        
+        .page-header p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: all 0.2s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--admin-primary);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-pending .stat-number { color: #fbbf24; }
+        .stat-approved .stat-number { color: var(--admin-success); }
+        .stat-rejected .stat-number { color: var(--admin-danger); }
+        .stat-total .stat-number { color: var(--admin-info); }
+        
+        /* Filter Bar */
+        .filter-bar {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .filter-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .filter-select {
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            min-width: 150px;
+        }
+        
+        /* Applications Grid */
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .application-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .application-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--admin-primary);
+        }
+        
+        .application-card.pending {
+            border-left: 4px solid #fbbf24;
+        }
+        
+        .application-card.reviewed {
+            border-left: 4px solid var(--admin-info);
+        }
+        
+        .application-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .applicant-info {
+            flex: 1;
+        }
+        
+        .applicant-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+        
+        .applicant-phone {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .application-date {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .application-id {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-family: monospace;
+            color: #94a3b8;
+        }
+        
+        .application-body {
+            padding: 1.5rem;
+        }
+        
+        .application-detail {
+            margin-bottom: 1rem;
+        }
+        
+        .detail-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .detail-value {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .tag {
+            background: rgba(59, 130, 246, 0.1);
+            color: #93c5fd;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .application-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-light);
+            background: rgba(255, 255, 255, 0.02);
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+        
+        .btn-approve {
+            background: var(--admin-success);
+            color: white;
+        }
+        
+        .btn-approve:hover:not(:disabled) {
+            background: #047857;
+            transform: translateY(-2px);
+        }
+        
+        .btn-reject {
+            background: rgba(220, 38, 38, 0.1);
+            color: #fca5a5;
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+        
+        .btn-reject:hover:not(:disabled) {
+            background: rgba(220, 38, 38, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .btn-view {
+            background: rgba(59, 130, 246, 0.1);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-view:hover {
+            background: rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 2px dashed var(--border-light);
+            margin: 2rem 0;
+        }
+        
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Bulk Actions */
+        .bulk-actions {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .bulk-select {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            max-width: 350px;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-left: 4px solid var(--admin-success);
+        }
+        
+        .toast.error {
+            border-left: 4px solid var(--admin-danger);
+        }
+        
+        .toast.warning {
+            border-left: 4px solid var(--admin-warning);
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        /* WhatsApp Notification Preview */
+        .whatsapp-preview {
+            background: #25D366;
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        .whatsapp-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .whatsapp-message {
+            background: white;
+            color: #111b21;
+            padding: 1rem;
+            border-radius: 8px;
+            line-height: 1.5;
+            position: relative;
+        }
+        
+        .whatsapp-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -10px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .approvals-container {
+                padding: 1.5rem;
+            }
+            
+            .applications-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .application-footer {
+                flex-direction: column;
+            }
+            
+            .bulk-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="admin.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+                <h1 style="display: flex; align-items: center; gap: 0.75rem; margin: 0;">
+                    <i class="fas fa-user-check"></i>
+                    Listener Approvals
+                </h1>
+            </div>
+            
+            <div class="header-right">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-sync-alt" style="opacity: 0.7;"></i>
+                    <span style="font-size: 0.9rem;">Auto-refresh: <span id="refreshTimer">30s</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="approvals-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Review Listener Applications</h1>
+            <p>Carefully review each application. Approve qualified candidates and reject those who don't meet requirements. All decisions are logged.</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card stat-pending">
+                <div class="stat-number" id="pendingCount">0</div>
+                <div class="stat-label">Pending Review</div>
+            </div>
+            <div class="stat-card stat-approved">
+                <div class="stat-number" id="approvedCount">0</div>
+                <div class="stat-label">Approved</div>
+            </div>
+            <div class="stat-card stat-rejected">
+                <div class="stat-number" id="rejectedCount">0</div>
+                <div class="stat-label">Rejected</div>
+            </div>
+            <div class="stat-card stat-total">
+                <div class="stat-number" id="totalCount">0</div>
+                <div class="stat-label">Total Applications</div>
+            </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label class="filter-label">Status</label>
+                <select class="filter-select" id="statusFilter" onchange="filterApplications()">
+                    <option value="all">All Applications</option>
+                    <option value="pending" selected>Pending Review</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">Date</label>
+                <select class="filter-select" id="dateFilter" onchange="filterApplications()">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">Sort By</label>
+                <select class="filter-select" id="sortFilter" onchange="filterApplications()">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="name">Applicant Name</option>
+                </select>
+            </div>
+            
+            <div style="flex: 1;"></div>
+            
+            <button class="btn btn-view" onclick="refreshApplications()">
+                <i class="fas fa-sync-alt"></i>
+                Refresh
+            </button>
+        </div>
+
+        <!-- Bulk Actions -->
+        <div class="bulk-actions" id="bulkActions" style="display: none;">
+            <div class="bulk-select">
+                <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                <label for="selectAll" style="color: var(--text-secondary);">
+                    <span id="selectedCount">0</span> applications selected
+                </label>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-approve" onclick="bulkApprove()" style="flex: none;">
+                    <i class="fas fa-check"></i>
+                    Approve Selected
+                </button>
+                <button class="btn btn-reject" onclick="bulkReject()" style="flex: none;">
+                    <i class="fas fa-times"></i>
+                    Reject Selected
+                </button>
+            </div>
+        </div>
+
+        <!-- Applications Grid -->
+        <div class="applications-grid" id="applicationsGrid">
+            <!-- Applications will be loaded here -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">📭</div>
+            <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">No Applications Found</h3>
+            <p style="color: var(--text-secondary); max-width: 400px; margin: 0 auto;">
+                There are no listener applications matching your current filters.
+            </p>
+        </div>
+
+        <!-- Footer Actions -->
+        <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-light);">
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                <i class="fas fa-info-circle"></i>
+                Each approval decision is final. Rejected applicants can reapply after 30 days.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-view" onclick="showApprovalGuidelines()">
+                    <i class="fas fa-book"></i>
+                    Approval Guidelines
+                </button>
+                <button class="btn btn-view" onclick="exportApprovals()">
+                    <i class="fas fa-download"></i>
+                    Export All Data
+                </button>
+                <button class="btn btn-view" onclick="clearReviewed()">
+                    <i class="fas fa-archive"></i>
+                    Archive Reviewed
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Approval Modal -->
+    <div class="modal-overlay" id="approvalModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 style="color: var(--text-primary); margin: 0;">
+                    <i class="fas fa-check-circle"></i>
+                    Approve Application
+                </h3>
+                <button class="modal-close" onclick="closeModal('approvalModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="approvalModalContent">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Rejection Modal -->
+    <div class="modal-overlay" id="rejectionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 style="color: var(--text-primary); margin: 0;">
+                    <i class="fas fa-times-circle"></i>
+                    Reject Application
+                </h3>
+                <button class="modal-close" onclick="closeModal('rejectionModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="rejectionModalContent">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Application Management System
+        const approvalsState = {
+            applications: [],
+            filteredApplications: [],
+            selectedApplications: new Set(),
+            filters: {
+                status: 'pending',
+                date: 'all',
+                sort: 'newest'
+            },
+            refreshInterval: null
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAdminSession();
+            loadApplications();
+            setupRefreshTimer();
+            
+            // Check URL for filter parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('status')) {
+                approvalsState.filters.status = urlParams.get('status');
+                document.getElementById('statusFilter').value = urlParams.get('status');
+            }
+            
+            filterApplications();
+        });
+
+        // Check admin session
+        function checkAdminSession() {
+            const adminSession = localStorage.getItem('adminSession');
+            if (!adminSession) {
+                showToast('Please login to access approvals', 'error');
+                setTimeout(() => {
+                    window.location.href = 'admin-login.html';
+                }, 1000);
+                return;
+            }
+        }
+
+        // Load applications from localStorage
+        function loadApplications() {
+            // Load pending applications
+            const pendingApps = JSON.parse(localStorage.getItem('pendingListenerApplications') || '[]');
+            
+            // Load approved listeners
+            const approvedListeners = JSON.parse(localStorage.getItem('approvedListeners') || '[]');
+            
+            // Load rejection history
+            const rejectedApps = JSON.parse(localStorage.getItem('rejectedApplications') || '[]');
+            
+            // Combine all applications
+            approvalsState.applications = [
+                ...pendingApps.map(app => ({ ...app, status: 'pending' })),
+                ...approvedListeners.map(app => ({ ...app, status: 'approved' })),
+                ...rejectedApps.map(app => ({ ...app, status: 'rejected' }))
+            ];
+            
+            updateStats();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const pending = approvalsState.applications.filter(app => app.status === 'pending').length;
+            const approved = approvalsState.applications.filter(app => app.status === 'approved').length;
+            const rejected = approvalsState.applications.filter(app => app.status === 'rejected').length;
+            const total = approvalsState.applications.length;
+            
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('approvedCount').textContent = approved;
+            document.getElementById('rejectedCount').textContent = rejected;
+            document.getElementById('totalCount').textContent = total;
+            
+            // Update badge on admin dashboard
+            if (window.parent && window.parent.updatePendingCount) {
+                window.parent.updatePendingCount();
+            }
+        }
+
+        // Filter applications
+        function filterApplications() {
+            // Get filter values
+            approvalsState.filters.status = document.getElementById('statusFilter').value;
+            approvalsState.filters.date = document.getElementById('dateFilter').value;
+            approvalsState.filters.sort = document.getElementById('sortFilter').value;
+            
+            let filtered = [...approvalsState.applications];
+            
+            // Apply status filter
+            if (approvalsState.filters.status !== 'all') {
+                filtered = filtered.filter(app => app.status === approvalsState.filters.status);
+            }
+            
+            // Apply date filter
+            const now = new Date();
+            if (approvalsState.filters.date === 'today') {
+                filtered = filtered.filter(app => {
+                    const appDate = new Date(app.applicationDate || app.approvedDate || app.rejectedDate);
+                    return appDate.toDateString() === now.toDateString();
+                });
+            } else if (approvalsState.filters.date === 'week') {
+                const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                filtered = filtered.filter(app => {
+                    const appDate = new Date(app.applicationDate || app.approvedDate || app.rejectedDate);
+                    return appDate >= weekAgo;
+                });
+            } else if (approvalsState.filters.date === 'month') {
+                const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+                filtered = filtered.filter(app => {
+                    const appDate = new Date(app.applicationDate || app.approvedDate || app.rejectedDate);
+                    return appDate >= monthAgo;
+                });
+            }
+            
+            // Apply sorting
+            filtered.sort((a, b) => {
+                const dateA = new Date(a.applicationDate || a.approvedDate || a.rejectedDate);
+                const dateB = new Date(b.applicationDate || b.approvedDate || b.rejectedDate);
+                
+                switch (approvalsState.filters.sort) {
+                    case 'newest':
+                        return dateB - dateA;
+                    case 'oldest':
+                        return dateA - dateB;
+                    case 'name':
+                        return (a.preferredName || a.fullName || '').localeCompare(b.preferredName || b.fullName || '');
+                    default:
+                        return dateB - dateA;
+                }
+            });
+            
+            approvalsState.filteredApplications = filtered;
+            renderApplications();
+        }
+
+        // Render applications grid
+        function renderApplications() {
+            const grid = document.getElementById('applicationsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const bulkActions = document.getElementById('bulkActions');
+            
+            if (approvalsState.filteredApplications.length === 0) {
+                grid.innerHTML = '';
+                emptyState.style.display = 'block';
+                bulkActions.style.display = 'none';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // Show/hide bulk actions based on pending applications
+            const hasPending = approvalsState.filteredApplications.some(app => app.status === 'pending');
+            bulkActions.style.display = hasPending ? 'flex' : 'none';
+            
+            grid.innerHTML = approvalsState.filteredApplications.map(app => {
+                const appDate = new Date(app.applicationDate || app.approvedDate || app.rejectedDate);
+                const formattedDate = appDate.toLocaleDateString('en-GH', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+                
+                const isSelected = approvalsState.selectedApplications.has(app.applicationId || app.phone);
+                
+                return `
+                    <div class="application-card ${app.status}" data-id="${app.applicationId || app.phone}">
+                        <div class="application-header">
+                            <div class="applicant-info">
+                                <div class="applicant-name">${app.preferredName || app.fullName || 'Anonymous'}</div>
+                                <div class="applicant-phone">
+                                    <i class="fas fa-phone"></i>
+                                    +233 ${app.phone}
+                                </div>
+                                <div class="application-date">
+                                    <i class="far fa-calendar"></i>
+                                    Applied: ${formattedDate}
+                                </div>
+                            </div>
+                            <div class="application-id">${(app.applicationId || 'APP_' + app.phone).substring(0, 10)}...</div>
+                        </div>
+                        
+                        <div class="application-body">
+                            <div class="application-detail">
+                                <div class="detail-label">
+                                    <i class="fas fa-briefcase"></i>
+                                    Occupation
+                                </div>
+                                <div class="detail-value">${app.occupation || 'Not specified'}</div>
+                            </div>
+                            
+                            <div class="application-detail">
+                                <div class="detail-label">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Location
+                                </div>
+                                <div class="detail-value">${app.region || 'Ghana'}</div>
+                            </div>
+                            
+                            <div class="application-detail">
+                                <div class="detail-label">
+                                    <i class="fas fa-comment"></i>
+                                    Motivation
+                                </div>
+                                <div class="detail-value" style="font-size: 0.9rem; line-height: 1.4; color: var(--text-secondary);">
+                                    ${(app.motivation || '').substring(0, 100)}...
+                                </div>
+                            </div>
+                            
+                            <div class="tags-container">
+                                <span class="tag">${app.experience || 'No experience'}</span>
+                                <span class="tag">${app.availability || 'Flexible'}</span>
+                                ${app.languages && app.languages.length > 0 ? 
+                                    `<span class="tag">${app.languages.length} languages</span>` : ''}
+                            </div>
+                        </div>
+                        
+                        <div class="application-footer">
+                            ${app.status === 'pending' ? `
+                                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                                    <input type="checkbox" 
+                                           ${isSelected ? 'checked' : ''}
+                                           onchange="toggleApplicationSelection('${app.applicationId || app.phone}')"
+                                           style="transform: scale(1.2);">
+                                    <label style="color: var(--text-secondary); font-size: 0.9rem;">Select</label>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem; width: 100%;">
+                                    <button class="btn btn-approve" onclick="openApprovalModal('${app.applicationId || app.phone}')">
+                                        <i class="fas fa-check"></i>
+                                        Approve
+                                    </button>
+                                    <button class="btn btn-reject" onclick="openRejectionModal('${app.applicationId || app.phone}')">
+                                        <i class="fas fa-times"></i>
+                                        Reject
+                                    </button>
+                                    <button class="btn btn-view" onclick="viewApplicationDetails('${app.applicationId || app.phone}')">
+                                        <i class="fas fa-eye"></i>
+                                        View
+                                    </button>
+                                </div>
+                            ` : app.status === 'approved' ? `
+                                <div style="width: 100%; text-align: center; padding: 1rem; background: rgba(5, 150, 105, 0.1); border-radius: 8px;">
+                                    <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: var(--admin-success);">
+                                        <i class="fas fa-check-circle"></i>
+                                        <strong>Approved</strong>
+                                    </div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                                        Approved on: ${new Date(app.approvedDate).toLocaleDateString()}
+                                    </div>
+                                </div>
+                            ` : `
+                                <div style="width: 100%; text-align: center; padding: 1rem; background: rgba(220, 38, 38, 0.1); border-radius: 8px;">
+                                    <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: var(--admin-danger);">
+                                        <i class="fas fa-times-circle"></i>
+                                        <strong>Rejected</strong>
+                                    </div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                                        ${app.rejectionReason ? `Reason: ${app.rejectionReason}` : 'Rejected'}
+                                    </div>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Open approval modal
+        function openApprovalModal(appId) {
+            const app = findApplicationById(appId);
+            if (!app) return;
+            
+            const modalContent = document.getElementById('approvalModalContent');
+            modalContent.innerHTML = `
+                <div style="margin-bottom: 1.5rem;">
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        You are about to approve <strong>${app.preferredName || app.fullName}</strong> as a Sankofa Listener.
+                    </p>
+                    
+                    <div class="whatsapp-preview">
+                        <div class="whatsapp-header">
+                            <i class="fab fa-whatsapp" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <div style="font-weight: 600;">Sankofa Circle</div>
+                                <div style="font-size: 0.8rem; opacity: 0.9;">Just now</div>
+                            </div>
+                        </div>
+                        <div class="whatsapp-message">
+                            Hello ${app.preferredName}! 🎉 Your Sankofa Circle listener application has been approved! 
+                            You can now login with your phone number and PIN. Thank you for joining our community!
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(5, 150, 105, 0.1); padding: 1rem; border-radius: 8px; margin: 1.5rem 0;">
+                        <h4 style="color: var(--admin-success); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-info-circle"></i> What happens next?
+                        </h4>
+                        <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+                            <li>Applicant receives WhatsApp notification</li>
+                            <li>Their account is activated immediately</li>
+                            <li>They can login with phone + their PIN</li>
+                            <li>Added to active listeners pool</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-approve" onclick="approveApplication('${appId}')" style="flex: 1;">
+                        <i class="fas fa-check"></i>
+                        Confirm Approval
+                    </button>
+                    <button class="btn btn-view" onclick="closeModal('approvalModal')" style="flex: 1;">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('approvalModal').classList.add('active');
+        }
+
+        // Approve application
+        function approveApplication(appId) {
+            const app = findApplicationById(appId);
+            if (!app) return;
+            
+            // Remove from pending
+            const pendingApps = JSON.parse(localStorage.getItem('pendingListenerApplications') || '[]');
+            const updatedPending = pendingApps.filter(a => a.applicationId !== appId && a.phone !== appId);
+            localStorage.setItem('pendingListenerApplications', JSON.stringify(updatedPending));
+            
+            // Add to approved listeners
+            const approvedListeners = JSON.parse(localStorage.getItem('approvedListeners') || '[]');
+            approvedListeners.push({
+                ...app,
+                status: 'approved',
+                approvedDate: new Date().toISOString(),
+                approvedBy: getCurrentAdmin(),
+                listenerId: 'LIS_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5).toUpperCase()
+            });
+            localStorage.setItem('approvedListeners', JSON.stringify(approvedListeners));
+            
+            // Add to listeners for login system
+            const listeners = JSON.parse(localStorage.getItem('sankofaListeners') || '[]');
+            listeners.push({
+                phone: app.phone,
+                pin: app.pin,
+                name: app.preferredName || app.fullName,
+                status: 'approved',
+                approvedDate: new Date().toISOString(),
+                listenerId: 'LIS_' + app.phone
+            });
+            localStorage.setItem('sankofaListeners', JSON.stringify(listeners));
+            
+            // Show success
+            closeModal('approvalModal');
+            showToast(`${app.preferredName} has been approved as a listener!`, 'success');
+            
+            // Reload applications
+            setTimeout(() => {
+                loadApplications();
+                filterApplications();
+            }, 500);
+        }
+
+        // Open rejection modal
+        function openRejectionModal(appId) {
+            const app = findApplicationById(appId);
+            if (!app) return;
+            
+            const modalContent = document.getElementById('rejectionModalContent');
+            modalContent.innerHTML = `
+                <div style="margin-bottom: 1.5rem;">
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        You are about to reject <strong>${app.preferredName || app.fullName}</strong>'s application.
+                    </p>
+                    
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-primary); font-weight: 500;">
+                            <i class="fas fa-comment"></i> Reason for Rejection (Optional)
+                        </label>
+                        <textarea id="rejectionReason" 
+                                  style="width: 100%; padding: 0.875rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-light); border-radius: 8px; color: var(--text-primary); font-family: inherit; min-height: 100px;"
+                                  placeholder="Provide constructive feedback..."></textarea>
+                        <small style="color: var(--text-secondary); display: block; margin-top: 0.5rem;">
+                            This will not be sent to the applicant automatically.
+                        </small>
+                    </div>
+                    
+                    <div style="background: rgba(220, 38, 38, 0.1); padding: 1rem; border-radius: 8px; margin: 1.5rem 0;">
+                        <h4 style="color: var(--admin-danger); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-exclamation-triangle"></i> Important Note
+                        </h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Rejected applicants can reapply after 30 days. Consider providing constructive feedback.
+                        </p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-reject" onclick="rejectApplication('${appId}')" style="flex: 1;">
+                        <i class="fas fa-times"></i>
+                        Confirm Rejection
+                    </button>
+                    <button class="btn btn-view" onclick="closeModal('rejectionModal')" style="flex: 1;">
+                        <i class="fas fa-undo"></i>
+                        Cancel
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('rejectionModal').classList.add('active');
+        }
+
+        // Reject application
+        function rejectApplication(appId) {
+            const app = findApplicationById(appId);
+            if (!app) return;
+            
+            const rejectionReason = document.getElementById('rejectionReason').value.trim();
+            
+            // Remove from pending
+            const pendingApps = JSON.parse(localStorage.getItem('pendingListenerApplications') || '[]');
+            const updatedPending = pendingApps.filter(a => a.applicationId !== appId && a.phone !== appId);
+            localStorage.setItem('pendingListenerApplications', JSON.stringify(updatedPending));
+            
+            // Add to rejected applications
+            const rejectedApps = JSON.parse(localStorage.getItem('rejectedApplications') || '[]');
+            rejectedApps.push({
+                ...app,
+                status: 'rejected',
+                rejectedDate: new Date().toISOString(),
+                rejectedBy: getCurrentAdmin(),
+                rejectionReason: rejectionReason || 'No reason provided'
+            });
+            localStorage.setItem('rejectedApplications', JSON.stringify(rejectedApps));
+            
+            // Show success
+            closeModal('rejectionModal');
+            showToast(`Application rejected. ${rejectionReason ? 'Reason saved.' : ''}`, 'success');
+            
+            // Reload applications
+            setTimeout(() => {
+                loadApplications();
+                filterApplications();
+            }, 500);
+        }
+
+        // Bulk actions
+        function toggleApplicationSelection(appId) {
+            if (approvalsState.selectedApplications.has(appId)) {
+                approvalsState.selectedApplications.delete(appId);
+            } else {
+                approvalsState.selectedApplications.add(appId);
+            }
+            updateSelectedCount();
+        }
+
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('selectAll').checked;
+            approvalsState.selectedApplications.clear();
+            
+            if (selectAll) {
+                approvalsState.filteredApplications
+                    .filter(app => app.status === 'pending')
+                    .forEach(app => {
+                        approvalsState.selectedApplications.add(app.applicationId || app.phone);
+                    });
+            }
+            
+            updateSelectedCount();
+            renderApplications();
+        }
+
+        function updateSelectedCount() {
+            document.getElementById('selectedCount').textContent = approvalsState.selectedApplications.size;
+        }
+
+        function bulkApprove() {
+            if (approvalsState.selectedApplications.size === 0) {
+                showToast('No applications selected', 'warning');
+                return;
+            }
+            
+            if (confirm(`Approve ${approvalsState.selectedApplications.size} application(s)?`)) {
+                approvalsState.selectedApplications.forEach(appId => {
+                    approveApplication(appId);
+                });
+                approvalsState.selectedApplications.clear();
+                updateSelectedCount();
+            }
+        }
+
+        function bulkReject() {
+            if (approvalsState.selectedApplications.size === 0) {
+                showToast('No applications selected', 'warning');
+                return;
+            }
+            
+            if (confirm(`Reject ${approvalsState.selectedApplications.size} application(s)?`)) {
+                approvalsState.selectedApplications.forEach(appId => {
+                    rejectApplication(appId);
+                });
+                approvalsState.selectedApplications.clear();
+                updateSelectedCount();
+            }
+        }
+
+        // Utility functions
+        function findApplicationById(appId) {
+            return approvalsState.applications.find(app => 
+                app.applicationId === appId || app.phone === appId
+            );
+        }
+
+        function getCurrentAdmin() {
+            try {
+                const session = JSON.parse(localStorage.getItem('adminSession') || '{}');
+                return session.username || 'admin';
+            } catch {
+                return 'admin';
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function refreshApplications() {
+            loadApplications();
+            filterApplications();
+            showToast('Applications refreshed', 'success');
+        }
+
+        function setupRefreshTimer() {
+            let seconds = 30;
+            const timerElement = document.getElementById('refreshTimer');
+            
+            approvalsState.refreshInterval = setInterval(() => {
+                seconds--;
+                timerElement.textContent = `${seconds}s`;
+                
+                if (seconds <= 0) {
+                    refreshApplications();
+                    seconds = 30;
+                }
+            }, 1000);
+        }
+
+        function showApprovalGuidelines() {
+            const guidelines = `
+                <h4 style="color: var(--text-primary); margin-bottom: 1rem;">Approval Guidelines:</h4>
+                <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-bottom: 1.5rem;">
+                    <li>Minimum age: 21 years</li>
+                    <li>Clear motivation for joining</li>
+                    <li>Basic understanding of confidentiality</li>
+                    <li>No history of platform violations</li>
+                    <li>Appropriate response to crisis scenarios</li>
+                </ul>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    <i class="fas fa-lightbulb"></i> When in doubt, schedule an interview call.
+                </p>
+            `;
+            showModal('Approval Guidelines', guidelines);
+        }
+
+        function exportApprovals() {
+            showToast('Exporting approval data...', 'success');
+            // In production, this would generate a CSV file
+        }
+
+        function clearReviewed() {
+            if (confirm('Archive all reviewed applications? This will clear them from the main view.')) {
+                // In production, this would move to archive
+                showToast('Archiving reviewed applications...', 'success');
+            }
+        }
+
+        function viewApplicationDetails(appId) {
+            const app = findApplicationById(appId);
+            if (!app) return;
+            
+            const details = `
+                <h4 style="color: var(--text-primary); margin-bottom: 1rem;">Application Details</h4>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <div class="detail-label">Full Name</div>
+                            <div class="detail-value">${app.fullName || 'Not provided'}</div>
+                        </div>
+                        <div>
+                            <div class="detail-label">Preferred Name</div>
+                            <div class="detail-value">${app.preferredName || 'Not provided'}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value">${app.email || 'Not provided'}</div>
+                    </div>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <div class="detail-label">Phone</div>
+                        <div class="detail-value">+233 ${app.phone}</div>
+                    </div>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <div class="detail-label">Age & Location</div>
+                        <div class="detail-value">${app.age} years, ${app.region || 'Ghana'}</div>
+                    </div>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <div class="detail-label">Occupation</div>
+                        <div class="detail-value">${app.occupation || 'Not specified'}</div>
+                    </div>
+                </div>
+                
+                <h5 style="color: var(--text-primary); margin-bottom: 0.75rem;">Qualifications</h5>
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <div class="detail-label">Experience Level</div>
+                        <div class="detail-value">${app.experience || 'No experience'}</div>
+                        ${app.experienceDetails ? `
+                            <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+                                ${app.experienceDetails}
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <div class="detail-label">Availability</div>
+                        <div class="detail-value">${app.availability || 'Flexible'}</div>
+                    </div>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <div class="detail-label">Certifications</div>
+                        <div class="detail-value">${app.certifications || 'None'}</div>
+                    </div>
+                </div>
+                
+                <h5 style="color: var(--text-primary); margin-bottom: 0.75rem;">Motivation & Responses</h5>
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <div class="detail-label">Why they want to be a listener</div>
+                        <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+                            ${app.motivation || 'Not provided'}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <div class="detail-label">Crisis response understanding</div>
+                        <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+                            ${app.crisisResponse || 'Not provided'}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            showModal('Full Application Details', details);
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            
+            let icon = 'ℹ️';
+            if (type === 'success') icon = '✅';
+            if (type === 'error') icon = '❌';
+            if (type === 'warning') icon = '⚠️';
+            
+            toast.innerHTML = `${icon} ${message}`;
+            toast.className = `toast ${type}`;
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Modal function
+        function showModal(title, content) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.7);
+                backdrop-filter: blur(5px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2000;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background: var(--bg-card); border-radius: 16px; padding: 2rem; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
+                        <h3 style="color: var(--text-primary); margin: 0;">${title}</h3>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" 
+                                style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-secondary); padding: 0.5rem;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    ${content}
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            if (approvalsState.refreshInterval) {
+                clearInterval(approvalsState.refreshInterval);
+            }
+        });
+    </script>
+</body>
+</html>

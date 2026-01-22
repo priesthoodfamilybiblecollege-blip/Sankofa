@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Sankofa Circle - Ghana's modern social support platform. Free, anonymous emotional support from compassionate listeners.">
+    <meta name="theme-color" content="#0A0F1C">
+    <title>Sankofa Circle Ghana 🇬🇭 | You're Not Alone</title>
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Sankofa Circle Ghana | Social Support Platform">
+    <meta property="og:description" content="Free emotional support from Ghanaian listeners. 24/7. Anonymous. Safe.">
+    
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔗</text></svg>">
+    
+    <style>
+        /* ===================== */
+        /* NAVIGATION STYLES - FIXED */
+        /* ===================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #00D8A0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-brand:hover {
+            color: #2E86DE;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #00D8A0;
+            background: rgba(0, 216, 160, 0.1);
+        }
+
+        .nav-link.active {
+            color: #00D8A0;
+            background: rgba(0, 216, 160, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .theme-toggle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: rotate(15deg);
+        }
+
+        .skip-to-content {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #00D8A0;
+            color: #0A0F1C;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            z-index: 9999;
+            font-weight: 600;
+        }
+
+        .skip-to-content:focus {
+            top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10, 15, 28, 0.98);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 1rem;
+                flex-direction: column;
+                gap: 0.5rem;
+                backdrop-filter: blur(20px);
+            }
+            
+            .nav-links.show {
+                display: flex;
+            }
+            
+            .nav-link {
+                width: 100%;
+                text-align: center;
+                padding: 1rem;
+            }
+        }
+
+        /* ===================== */
+        /* LANDING PAGE STYLES */
+        /* ===================== */
+        .landing-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+            background: linear-gradient(135deg, #0A0F1C 0%, #151F33 100%);
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 216, 160, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(46, 134, 222, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+        
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #00D8A0, #2E86DE, #9C58FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* YOU'RE NOT ALONE - BIGGER AND BOLDER */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #FF4757, #FF9F43);
+            color: white;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            animation: pulse-social 2s infinite;
+            box-shadow: 0 8px 32px rgba(255, 71, 87, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes pulse-social {
+            0% { 
+                transform: scale(1);
+                box-shadow: 0 8px 32px rgba(255, 71, 87, 0.3), 0 0 0 0 rgba(255, 71, 87, 0.4); 
+            }
+            70% { 
+                transform: scale(1.05);
+                box-shadow: 0 8px 32px rgba(255, 71, 87, 0.3), 0 0 0 15px rgba(255, 71, 87, 0); 
+            }
+            100% { 
+                transform: scale(1);
+                box-shadow: 0 8px 32px rgba(255, 71, 87, 0.3), 0 0 0 0 rgba(255, 71, 87, 0); 
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            margin-bottom: 2.5rem;
+            color: #E2E8F0; /* BRIGHTER TEXT */
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            margin: 2.5rem 0;
+        }
+        
+        .cta-buttons .btn {
+            min-width: 280px;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        
+        .feature-badges {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+        }
+        
+        .feature-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: #FFFFFF; /* BRIGHT WHITE TEXT */
+        }
+        
+        .feature-badge:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #00D8A0;
+            box-shadow: 0 8px 24px rgba(0, 216, 160, 0.2);
+        }
+        
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* ===================== */
+        /* STATS SECTION - IMPROVED READABILITY */
+        /* ===================== */
+        .stats-section {
+            padding: 4rem 0;
+            background: #121828;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00D8A0, #2E86DE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #E2E8F0; /* BRIGHTER TEXT */
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* ===================== */
+        /* HOW IT WORKS - IMPROVED READABILITY */
+        /* ===================== */
+        .how-it-works {
+            padding: 4rem 0;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 20px;
+            background: #1E273E;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-8px);
+            border-color: #00D8A0;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4), 0 0 25px rgba(0, 216, 160, 0.4);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00D8A0, #2E86DE);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* ===================== */
+        /* TESTIMONIALS - IMPROVED READABILITY */
+        /* ===================== */
+        .testimonials-section {
+            padding: 4rem 0;
+            background: #121828;
+        }
+        
+        .testimonials-slider {
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonials-track {
+            display: flex;
+            gap: 2rem;
+            animation: scrollTestimonials 30s linear infinite;
+            width: max-content;
+        }
+        
+        @keyframes scrollTestimonials {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .testimonial-card {
+            min-width: 320px;
+            padding: 2rem;
+            background: #1E273E;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #E2E8F0; /* BRIGHTER TEXT */
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00D8A0, #2E86DE);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+        
+        /* ===================== */
+        /* EMERGENCY BANNER */
+        /* ===================== */
+        .emergency-banner {
+            background: linear-gradient(135deg, #FF4757, #D00000);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .emergency-numbers {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .emergency-number {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* ===================== */
+        /* SUPPORT SECTION - FIXED READABILITY */
+        /* ===================== */
+        .support-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #0A0F1C 0%, #121828 100%);
+        }
+        
+        .donation-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .donation-option {
+            padding: 2rem 1.5rem;
+            background: #1E273E;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 180px;
+            justify-content: center;
+            color: #FFFFFF; /* WHITE TEXT FOR BETTER CONTRAST */
+        }
+        
+        .donation-option:hover {
+            border-color: #00D8A0;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 25px rgba(0, 216, 160, 0.4);
+        }
+        
+        .donation-option .text-3xl {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .donation-option .font-bold {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #FFFFFF; /* BRIGHT WHITE FOR AMOUNTS */
+            margin-bottom: 0.25rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .donation-option .text-sm {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #E2E8F0; /* BRIGHTER TEXT */
+            margin-bottom: 0.5rem;
+        }
+        
+        .donation-option .text-xs {
+            font-size: 0.9rem;
+            color: #94A3B8;
+            margin-top: 0.5rem;
+        }
+        
+        .donation-option.btn-energy {
+            background: linear-gradient(135deg, #FF4757, #FF9F43);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .donation-option.btn-energy .font-bold {
+            color: #FFFFFF;
+        }
+        
+        .donation-option.btn-energy .text-sm {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* ===================== */
+        /* SHARE SECTION */
+        /* ===================== */
+        .share-section {
+            padding: 4rem 0;
+            background: #121828;
+        }
+        
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        .social-button {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .social-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        
+        .social-facebook {
+            background: #1877F2;
+            color: white;
+        }
+        
+        .social-twitter {
+            background: #1DA1F2;
+            color: white;
+        }
+        
+        .social-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* ===================== */
+        /* FOOTER */
+        /* ===================== */
+        .main-footer {
+            background: #121828;
+            padding: 4rem 0 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .footer-link {
+            color: #E2E8F0; /* BRIGHTER TEXT */
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: #00D8A0;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+        
+        /* ===================== */
+        /* UTILITY CLASSES */
+        /* ===================== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .h2 {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: #FFFFFF;
+        }
+        
+        .h3 {
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: #FFFFFF;
+        }
+        
+        .h4 {
+            font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+            color: #FFFFFF;
+        }
+        
+        .h5 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+            color: #FFFFFF;
+        }
+        
+        .lead {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #E2E8F0; /* BRIGHTER TEXT */
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .font-semibold {
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+        
+        .mt-8 {
+            margin-top: 2rem;
+        }
+        
+        /* ===================== */
+        /* BUTTON STYLES */
+        /* ===================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            min-height: 56px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00D8A0, #2E86DE);
+            color: white;
+            box-shadow: 0 8px 30px rgba(0, 216, 160, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 216, 160, 0.4);
+        }
+        
+        .btn-community {
+            background: #2E86DE;
+            color: white;
+            box-shadow: 0 8px 30px rgba(46, 134, 222, 0.3);
+        }
+        
+        .btn-community:hover {
+            background: #1E6FCA;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(46, 134, 222, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .btn-pill {
+            border-radius: 50px;
+        }
+        
+        /* ===================== */
+        /* MOBILE ADJUSTMENTS */
+        /* ===================== */
+        @media (max-width: 768px) {
+            .landing-hero {
+                padding-top: 70px;
+            }
+            
+            .hero-badge {
+                font-size: 1.25rem;
+                padding: 0.75rem 1.5rem;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .testimonial-card {
+                min-width: 280px;
+            }
+            
+            .emergency-numbers {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .donation-options {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .social-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-button {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .donation-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .donation-option .font-bold {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Animation for floating elements */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to content -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+    
+    <!-- Navigation - FIXED -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <span style="font-size: 1.5rem; transform: rotate(180deg); display: inline-block;">🔗</span>
+                <span>Sankofa Circle</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="user-app.html" class="nav-link">Get Support</a>
+                <a href="/listener-choice" class="nav-link">For Listeners</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/contact" class="nav-link">Contact</a>
+                
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="landing-hero">
+            <div class="hero-bg"></div>
+            <div class="floating-elements">
+                <div class="floating-element" style="top: 20%; left: 10%; animation-delay: 0s;">💬</div>
+                <div class="floating-element" style="top: 60%; right: 15%; animation-delay: 2s;">🤝</div>
+                <div class="floating-element" style="top: 40%; left: 20%; animation-delay: 4s;">💙</div>
+                <div class="floating-element" style="bottom: 30%; right: 10%; animation-delay: 1s;">🔗</div>
+            </div>
+            
+            <div class="container">
+                <div class="hero-content">
+                    <!-- YOU'RE NOT ALONE - BIG AND BOLD -->
+                    <div class="hero-badge">
+                        <i class="fas fa-users"></i>
+                        <span>YOU'RE NOT ALONE</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        Connect • Share • Heal 
+                    </h1>
+                    <p class="hero-subtitle">
+                        Ghana's vibrant social support community. Free, anonymous emotional conversations 
+                        with compassionate listeners who understand.
+                    </p>
+                    
+                    <div class="cta-buttons">
+                        <a href="user-app.html" class="btn btn-primary btn-pill">
+                            <i class="fas fa-comment-dots"></i>
+                            I Need Someone to Talk To
+                        </a>
+                        <a href="/listener-choice" class="btn btn-community btn-pill">
+                            <i class="fas fa-headphones"></i>
+                            Become a Supportive Listener
+                        </a>
+                    </div>
+                    
+                    <div class="feature-badges">
+                        <div class="feature-badge">
+                            <i class="fas fa-user-shield"></i>
+                            <span>100% Anonymous</span>
+                        </div>
+                        <div class="feature-badge">
+                            <i class="fas fa-bolt"></i>
+                            <span>Instant Connection</span>
+                        </div>
+                        <div class="feature-badge">
+                            <i class="fas fa-heart"></i>
+                            <span>Completely Free</span>
+                        </div>
+                        <div class="feature-badge">
+                            <i class="fas fa-gem"></i>
+                            <span>Ghanaian Community</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats-section">
+            <div class="container">
+                <h2 class="h2 text-center">Community Impact</h2>
+                <p class="lead text-center">Join thousands of Ghanaians finding support</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="liveSessions">0</div>
+                        <div class="stat-label">Live Conversations</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="trainedListeners">0</div>
+                        <div class="stat-label">Trained Listeners</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Availability</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="how-it-works">
+            <div class="container">
+                <h2 class="h2 text-center">How Sankofa Circle Works</h2>
+                <p class="lead text-center">Three simple steps to getting the support you need</p>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">💬</div>
+                        <h3 class="h4">Share What's On Your Mind</h3>
+                        <p style="color: #E2E8F0;">Choose a category or just start talking. No personal details needed.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">👂</div>
+                        <h3 class="h4">Connect with a Listener</h3>
+                        <p style="color: #E2E8F0;">We match you with a trained Ghanaian listener who understands.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">🤝</div>
+                        <h3 class="h4">Talk Freely for 30 Minutes</h3>
+                        <p style="color: #E2E8F0;">Share what's bothering you in a safe, confidential space.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials-section">
+            <div class="container">
+                <h2 class="h2 text-center">Real Stories, Real Impact</h2>
+                <p class="lead text-center">What our community members say</p>
+                
+                <div class="testimonials-slider">
+                    <div class="testimonials-track">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-card">
+                            <div class="testimonial-content">
+                                "Sankofa Circle helped me through my toughest days. The listener was so understanding and never judged me. I felt heard for the first time."
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">A</div>
+                                <div>
+                                    <div class="font-semibold">Ama, Accra</div>
+                                    <div class="text-sm" style="color: #94A3B8;">Student</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-card">
+                            <div class="testimonial-content">
+                                "As a listener, I've found purpose in helping others. The training prepared me well, and the support team is always there when I need guidance."
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">K</div>
+                                <div>
+                                    <div class="font-semibold">Kwame, Kumasi</div>
+                                    <div class="text-sm" style="color: #94A3B8;">Listener for 6 months</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-card">
+                            <div class="testimonial-content">
+                                "I was nervous about sharing my feelings, but the spiritual support option connected me with someone who understood my faith journey."
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">E</div>
+                                <div>
+                                    <div class="font-semibold">Esi, Tamale</div>
+                                    <div class="text-sm" style="color: #94A3B8;">Teacher</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <button onclick="shareTestimony()" class="btn btn-secondary">
+                        <i class="fas fa-share-alt"></i>
+                        Share Your Story
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Banner -->
+        <section class="container">
+            <div class="emergency-banner">
+                <h3 class="h3">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Need Immediate Crisis Support?
+                </h3>
+                <p>If you're in crisis, please contact emergency services:</p>
+                
+                <div class="emergency-numbers">
+                    <div class="emergency-number">
+                        <div class="font-bold text-lg">Ghana Health Service</div>
+                        <div class="text-xl" style="font-family: monospace; color: white; font-weight: 700;">0302 665 144</div>
+                    </div>
+                    <div class="emergency-number">
+                        <div class="font-bold text-lg">Mental Health Authority</div>
+                        <div class="text-xl" style="font-family: monospace; color: white; font-weight: 700;">0302 215 000</div>
+                    </div>
+                    <div class="emergency-number">
+                        <div class="font-bold text-lg">Emergency Services</div>
+                        <div class="text-xl" style="font-family: monospace; color: white; font-weight: 700;">112 or 999</div>
+                    </div>
+                </div>
+                
+                <p class="mt-4 text-sm" style="opacity: 0.9;">
+                    Sankofa Circle provides emotional support, not emergency crisis intervention.
+                </p>
+            </div>
+        </section>
+
+        <!-- Support Mission - FIXED READABILITY -->
+        <section class="support-section">
+            <div class="container">
+                <h2 class="h2 text-center">🇬🇭 Support Our Community</h2>
+                <p class="lead text-center">Help us keep Sankofa Circle free and accessible for everyone</p>
+                
+                <div class="donation-options">
+                    <div class="donation-option" onclick="showDonationPopup(10)">
+                        <div class="text-3xl">💙</div>
+                        <div class="font-bold">₵10</div>
+                        <div class="text-sm">Basic Support</div>
+                        <div class="text-xs">Helps 1 person connect</div>
+                    </div>
+                    
+                    <div class="donation-option" onclick="showDonationPopup(50)">
+                        <div class="text-3xl">✨</div>
+                        <div class="font-bold">₵50</div>
+                        <div class="text-sm">Community Support</div>
+                        <div class="text-xs">Helps 5 people connect</div>
+                    </div>
+                    
+                    <div class="donation-option" onclick="showDonationPopup(100)">
+                        <div class="text-3xl">🌟</div>
+                        <div class="font-bold">₵100</div>
+                        <div class="text-sm">Impact Support</div>
+                        <div class="text-xs">Helps 10+ people connect</div>
+                    </div>
+                    
+                    <div class="donation-option btn-energy" onclick="showPremiumOffer()">
+                        <div class="text-3xl">👑</div>
+                        <div class="font-bold">₵5/month</div>
+                        <div class="text-sm">Community Champion</div>
+                        <div class="text-xs">Priority support + badge</div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <button onclick="showDonationPopup('custom')" class="btn" style="background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.2); color: #FFFFFF;">
+                        <i class="fas fa-heart"></i>
+                        Custom Amount
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Share -->
+        <section class="share-section">
+            <div class="container">
+                <h2 class="h2 text-center">Share With Friends</h2>
+                <p class="lead text-center">Help others find the support they need</p>
+                
+                <div class="social-buttons">
+                    <a href="https://wa.me/?text=Need%20someone%20to%20talk%20to%3F%20Try%20Sankofa%20Circle%20-%20free%20emotional%20support%20from%20Ghanaian%20listeners.%20%0A%0Ahttps%3A%2F%2Fsankofacircle.gh" 
+                       target="_blank" 
+                       class="social-button social-whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        Share on WhatsApp
+                    </a>
+                    
+                    <a href="https://twitter.com/intent/tweet?text=Need%20someone%20to%20talk%20to%3F%20Try%20Sankofa%20Circle%20-%20free%20emotional%20support%20from%20Ghanaian%20listeners.%20%0A%0Ahttps%3A%2F%2Fsankofacircle.gh" 
+                       target="_blank" 
+                       class="social-button social-twitter">
+                        <i class="fab fa-twitter"></i>
+                        Share on Twitter
+                    </a>
+                    
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsankofacircle.gh" 
+                       target="_blank" 
+                       class="social-button social-facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        Share on Facebook
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="h4">Sankofa Circle</h3>
+                    <p style="color: #E2E8F0; margin-bottom: 1rem;">
+                        Where wisdom meets healing • Free emotional support for Ghana 🇬🇭
+                    </p>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <a href="#" style="color: #E2E8F0; transition: color 0.3s;" aria-label="Instagram">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" style="color: #E2E8F0; transition: color 0.3s;" aria-label="Twitter">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" style="color: #E2E8F0; transition: color 0.3s;" aria-label="Facebook">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="h5">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="/" class="footer-link">Home</a>
+                        <a href="user-app.html" class="footer-link">Get Support</a>
+                        <a href="/listener-choice" class="footer-link">For Listeners</a>
+                        <a href="/become-listener" class="footer-link">Become a Listener</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="h5">Resources</h4>
+                    <div class="footer-links">
+                        <a href="/about" class="footer-link">About Us</a>
+                        <a href="/contact" class="footer-link">Contact</a>
+                        <a href="/privacy" class="footer-link">Privacy Policy</a>
+                        <a href="/terms" class="footer-link">Terms of Service</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="h5">Contact</h4>
+                    <div class="footer-links">
+                        <div style="color: #E2E8F0;">
+                            <i class="fas fa-envelope mr-2"></i>
+                            support@sankofacircle.gh
+                        </div>
+                        <div style="color: #E2E8F0;">
+                            <i class="fas fa-phone mr-2"></i>
+                            +233 30 123 4567
+                        </div>
+                        <div style="color: #E2E8F0;">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            Accra, Ghana
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2026 Sankofa Circle • Ghana Mental Health Authority: 0302 215 000</p>
+                <p class="mt-2">"Sankofa" - Learn from the past as you move forward</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.7.0/socket.io.min.js"></script>
+    <script src="/app.js"></script>
+    
+    <script>
+        // Landing page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🏠 Landing page 2026 initialized');
+            
+            // Setup mobile menu
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (menuBtn && navLinks) {
+                menuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    navLinks.classList.toggle('show');
+                    const icon = menuBtn.querySelector('i');
+                    if (navLinks.classList.contains('show')) {
+                        icon.className = 'fas fa-times';
+                        menuBtn.setAttribute('aria-expanded', 'true');
+                    } else {
+                        icon.className = 'fas fa-bars';
+                        menuBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!menuBtn.contains(e.target) && !navLinks.contains(e.target)) {
+                        navLinks.classList.remove('show');
+                        menuBtn.querySelector('i').className = 'fas fa-bars';
+                        menuBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+            
+            // Load stats
+            updateLandingStats();
+            
+            // Setup theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+        });
+        
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('sankofaTheme', newTheme);
+            
+            const icon = document.querySelector('#themeToggle i');
+            icon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            
+            showToast(`Switched to ${newTheme} mode`, 'info');
+        }
+        
+        function showToast(message, type = 'info') {
+            // Simple toast implementation
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                padding: 1rem 1.5rem;
+                background: #1E273E;
+                border-radius: 12px;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+                border-left: 4px solid #00D8A0;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+                color: #FFFFFF;
+            `;
+            
+            toast.innerHTML = `
+                <i class="fas fa-info-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        async function updateLandingStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const stats = await response.json();
+                
+                document.getElementById('liveSessions').textContent = stats.activeSessions || '24';
+                document.getElementById('trainedListeners').textContent = stats.totalListeners || '156';
+                
+            } catch (error) {
+                console.error('Error fetching stats:', error);
+                // Set demo values
+                document.getElementById('liveSessions').textContent = '24';
+                document.getElementById('trainedListeners').textContent = '156';
+            }
+        }
+        
+        function shareTestimony() {
+            alert('Share your story feature coming soon!');
+        }
+        
+        function showDonationPopup(amount) {
+            if (amount === 'custom') {
+                alert('Custom donation feature coming soon!');
+            } else {
+                alert(`Thank you for wanting to donate ₵${amount}! Payment system coming soon.`);
+            }
+        }
+        
+        function showPremiumOffer() {
+            alert('Premium features coming soon!');
+        }
+    </script>
+</body>
+</html>

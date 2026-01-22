@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply as Listener - Sankofa Circle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --text-primary: #ffffff;
+            --text-secondary: #cbd5e1;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --accent-primary: #06d6a0;
+            --accent-danger: #ef476f;
+            --accent-warning: #ffd166;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        .application-header {
+            background: var(--bg-secondary);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-light);
+            text-align: center;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+            margin-bottom: 1rem;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+        
+        /* Application Container */
+        .application-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .application-header h1 {
+            margin-bottom: 0.5rem;
+            color: var(--accent-primary);
+            font-size: 2rem;
+        }
+        
+        .application-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            padding: 0.5rem;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .progress-step.active .step-number {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: white;
+        }
+        
+        .progress-step.completed .step-number {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: white;
+        }
+        
+        .progress-step.completed .step-number::after {
+            content: '✓';
+        }
+        
+        .step-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .progress-step.active .step-label {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        /* Form Sections */
+        .form-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-header {
+            margin-bottom: 2rem;
+        }
+        
+        .section-header h2 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .form-label.required::after {
+            content: ' *';
+            color: var(--accent-danger);
+        }
+        
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .phone-input-group {
+            display: flex;
+        }
+        
+        .country-code {
+            background: var(--bg-secondary);
+            padding: 0.875rem 1rem;
+            border: 1px solid var(--border-light);
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        /* PIN Creation */
+        .pin-creation {
+            background: rgba(6, 214, 160, 0.05);
+            border: 1px solid rgba(6, 214, 160, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pin-instructions {
+            margin-bottom: 1.5rem;
+        }
+        
+        .pin-requirements {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pin-requirements ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .pin-requirements li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .pin-requirements li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+        }
+        
+        /* Confidentiality Agreement */
+        .confidentiality-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .confidentiality-box h4 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .confidentiality-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .confidentiality-box li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .confidentiality-box li::before {
+            content: '🔒';
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 0.25rem;
+        }
+        
+        /* Buttons */
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-light);
+        }
+        
+        .btn {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background: #05b388;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-left: 4px solid var(--accent-primary);
+        }
+        
+        .toast.error {
+            border-left: 4px solid var(--accent-danger);
+        }
+        
+        /* OTP Section */
+        .otp-container {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .otp-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 2rem 0;
+        }
+        
+        .otp-input {
+            width: 60px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+        
+        .otp-input:focus {
+            border-color: var(--accent-primary);
+            outline: none;
+        }
+        
+        /* Success Screen */
+        .success-screen {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .application-container {
+                padding: 1rem;
+            }
+            
+            .form-section {
+                padding: 1.5rem;
+            }
+            
+            .progress-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .form-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .form-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="application-header">
+        <a href="/listener-choice" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Listener Options
+        </a>
+        <h1><i class="fas fa-user-shield"></i> Become a Sankofa Listener</h1>
+        <p class="application-subtitle">Help others heal through compassionate listening</p>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="application-container">
+        <div class="progress-bar">
+            <div class="progress-step active" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-label">Personal Info</div>
+            </div>
+            <div class="progress-step" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-label">Qualifications</div>
+            </div>
+            <div class="progress-step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-label">Phone Verify</div>
+            </div>
+            <div class="progress-step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-label">PIN Setup</div>
+            </div>
+        </div>
+
+        <!-- SECTION 1: Personal Information -->
+        <div class="form-section active" id="section1">
+            <div class="section-header">
+                <h2><i class="fas fa-user-circle"></i> Personal Information</h2>
+                <p>Tell us about yourself. All information is kept confidential.</p>
+            </div>
+
+            <form id="personalForm">
+                <div class="form-group">
+                    <label class="form-label required">Full Legal Name</label>
+                    <input type="text" class="form-input" name="fullName" required 
+                           placeholder="Enter your full name as on ID">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Preferred Name</label>
+                    <input type="text" class="form-input" name="preferredName" required 
+                           placeholder="What should we call you?">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Email Address</label>
+                    <input type="email" class="form-input" name="email" required 
+                           placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Ghana Phone Number</label>
+                    <div class="phone-input-group">
+                        <div class="country-code">+233</div>
+                        <input type="tel" class="form-input" name="phone" required 
+                               pattern="[0-9]{9}" maxlength="9"
+                               placeholder="Enter 9 digits (no 0 at start)"
+                               style="border-radius: 0 8px 8px 0;">
+                    </div>
+                    <small style="color: var(--text-secondary); display: block; margin-top: 0.5rem;">
+                        This will be used for verification and important notifications
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Age</label>
+                    <input type="number" class="form-input" name="age" required 
+                           min="21" max="70" placeholder="Minimum age is 21">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">City/Region in Ghana</label>
+                    <select class="form-select" name="region" required>
+                        <option value="">Select your region</option>
+                        <option value="accra">Greater Accra</option>
+                        <option value="ashanti">Ashanti</option>
+                        <option value="central">Central</option>
+                        <option value="western">Western</option>
+                        <option value="eastern">Eastern</option>
+                        <option value="volta">Volta</option>
+                        <option value="northern">Northern</option>
+                        <option value="upper_east">Upper East</option>
+                        <option value="upper_west">Upper West</option>
+                        <option value="bono">Bono</option>
+                        <option value="ahafo">Ahafo</option>
+                        <option value="oti">Oti</option>
+                        <option value="savannah">Savannah</option>
+                        <option value="north_east">North East</option>
+                        <option value="western_north">Western North</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Occupation</label>
+                    <input type="text" class="form-input" name="occupation" required 
+                           placeholder="e.g., Teacher, Nurse, Student, etc.">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Languages You Speak</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="languages" value="english">
+                            English
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="languages" value="twi">
+                            Twi
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="languages" value="ga">
+                            Ga
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="languages" value="ewe">
+                            Ewe
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="languages" value="hausa">
+                            Hausa
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="languages" value="other">
+                            Other
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="goToStep(2)" id="nextToStep2">
+                        Next: Qualifications <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- SECTION 2: Qualifications & Experience -->
+        <div class="form-section" id="section2">
+            <div class="section-header">
+                <h2><i class="fas fa-graduation-cap"></i> Qualifications & Experience</h2>
+                <p>Tell us about your background and why you want to be a listener.</p>
+            </div>
+
+            <form id="qualificationsForm">
+                <div class="form-group">
+                    <label class="form-label required">Why do you want to be a Sankofa Listener?</label>
+                    <textarea class="form-textarea" name="motivation" required 
+                              placeholder="Please share your genuine motivation... (Minimum 150 characters)"
+                              minlength="150"></textarea>
+                    <small style="color: var(--text-secondary);">This helps us understand your intentions</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Do you have any experience in counseling, mentoring, or emotional support?</label>
+                    <select class="form-select" name="experience" required>
+                        <option value="">Select your experience level</option>
+                        <option value="professional">Professional (counselor, therapist, social worker)</option>
+                        <option value="trained">Formally trained (completed courses/certification)</option>
+                        <option value="volunteer">Volunteer experience</option>
+                        <option value="personal">Personal experience supporting friends/family</option>
+                        <option value="none">No formal experience but willing to learn</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">If you have experience, please describe it:</label>
+                    <textarea class="form-textarea" name="experienceDetails" 
+                              placeholder="Share details about your experience..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">How would you handle a situation where someone shares thoughts of self-harm?</label>
+                    <textarea class="form-textarea" name="crisisResponse" required 
+                              placeholder="Explain your understanding of crisis response..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">What are your strengths as a potential listener?</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="strengths" value="patience">
+                            <i class="fas fa-hourglass-half"></i> Patience
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="strengths" value="empathy">
+                            <i class="fas fa-heart"></i> Empathy
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="strengths" value="nonjudgmental">
+                            <i class="fas fa-balance-scale"></i> Non-judgmental
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="strengths" value="goodmemory">
+                            <i class="fas fa-brain"></i> Good memory
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="strengths" value="calm">
+                            <i class="fas fa-peace"></i> Calm under pressure
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="strengths" value="cultural">
+                            <i class="fas fa-globe-africa"></i> Cultural understanding
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Availability (hours per week you can commit)</label>
+                    <select class="form-select" name="availability" required>
+                        <option value="">Select weekly commitment</option>
+                        <option value="1-3">1-3 hours</option>
+                        <option value="3-5">3-5 hours</option>
+                        <option value="5-10">5-10 hours</option>
+                        <option value="10+">10+ hours</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Do you have any mental health training or certifications?</label>
+                    <textarea class="form-textarea" name="certifications" 
+                              placeholder="List any relevant certifications or training..."></textarea>
+                </div>
+
+                <!-- Confidentiality Agreement -->
+                <div class="confidentiality-box">
+                    <h4><i class="fas fa-shield-alt"></i> Confidentiality Commitment</h4>
+                    <p>As a Sankofa Listener, you must agree to:</p>
+                    <ul>
+                        <li>Never share any information from conversations outside the platform</li>
+                        <li>Report any situation involving immediate danger to authorities</li>
+                        <li>Respect the anonymity of all users</li>
+                        <li>Not use information for personal gain</li>
+                        <li>Maintain professional boundaries at all times</li>
+                    </ul>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="confidentialityAgreement" required>
+                    <label for="confidentialityAgreement" class="form-label">
+                        I understand and agree to uphold the confidentiality requirements above.
+                        <strong style="color: var(--accent-danger);">This is mandatory.</strong>
+                    </label>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="goToStep(1)">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="goToStep(3)" id="nextToStep3">
+                        Next: Phone Verification <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- SECTION 3: Phone Verification -->
+        <div class="form-section" id="section3">
+            <div class="section-header">
+                <h2><i class="fas fa-mobile-alt"></i> Phone Verification</h2>
+                <p>We need to verify your phone number for security purposes.</p>
+            </div>
+
+            <div class="otp-container">
+                <p>We'll send a 6-digit code to your phone via WhatsApp:</p>
+                <p style="font-size: 1.2rem; font-weight: 600; margin: 1rem 0; color: var(--accent-primary);" id="displayPhone">
+                    +233 _________
+                </p>
+                
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" class="otp-input" data-index="0">
+                    <input type="text" maxlength="1" class="otp-input" data-index="1">
+                    <input type="text" maxlength="1" class="otp-input" data-index="2">
+                    <input type="text" maxlength="1" class="otp-input" data-index="3">
+                    <input type="text" maxlength="1" class="otp-input" data-index="4">
+                    <input type="text" maxlength="1" class="otp-input" data-index="5">
+                </div>
+                
+                <div style="margin: 1.5rem 0;">
+                    <button id="sendOTPBtn" class="btn btn-primary">
+                        <i class="fab fa-whatsapp"></i> Send WhatsApp Code
+                    </button>
+                </div>
+                
+                <p id="otpTimer" style="color: var(--text-secondary); display: none;">
+                    Code expires in: <span id="countdown">05:00</span>
+                </p>
+                
+                <p id="otpResend" style="display: none;">
+                    Didn't receive code? <a href="#" id="resendOTP" style="color: var(--accent-primary);">Resend</a>
+                </p>
+            </div>
+
+            <div class="form-buttons">
+                <button type="button" class="btn btn-secondary" onclick="goToStep(2)">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button type="button" class="btn btn-primary" onclick="verifyOTP()" id="verifyOTPBtn" disabled>
+                    Verify & Continue <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION 4: PIN Setup -->
+        <div class="form-section" id="section4">
+            <div class="section-header">
+                <h2><i class="fas fa-key"></i> Create Your Security PIN</h2>
+                <p>Create a 4-digit PIN you'll use to log into your listener account.</p>
+            </div>
+
+            <div class="pin-creation">
+                <div class="pin-instructions">
+                    <p><strong>Important:</strong> This PIN will be your login credential after approval.</p>
+                    <p>Choose something memorable but secure. Do not share it with anyone.</p>
+                </div>
+
+                <div class="pin-requirements">
+                    <h4>PIN Requirements:</h4>
+                    <ul>
+                        <li>Must be exactly 4 digits</li>
+                        <li>Cannot be sequential (e.g., 1234, 4321)</li>
+                        <li>Cannot be repetitive (e.g., 1111, 2222)</li>
+                        <li>Avoid using your birth year or phone digits</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Enter 4-digit PIN</label>
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <input type="password" maxlength="1" class="otp-input pin-digit" data-pin-index="0">
+                        <input type="password" maxlength="1" class="otp-input pin-digit" data-pin-index="1">
+                        <input type="password" maxlength="1" class="otp-input pin-digit" data-pin-index="2">
+                        <input type="password" maxlength="1" class="otp-input pin-digit" data-pin-index="3">
+                    </div>
+                    <input type="hidden" id="fullPIN" name="pin">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Confirm PIN</label>
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <input type="password" maxlength="1" class="otp-input confirm-digit" data-confirm-index="0">
+                        <input type="password" maxlength="1" class="otp-input confirm-digit" data-confirm-index="1">
+                        <input type="password" maxlength="1" class="otp-input confirm-digit" data-confirm-index="2">
+                        <input type="password" maxlength="1" class="otp-input confirm-digit" data-confirm-index="3">
+                    </div>
+                </div>
+
+                <div id="pinError" style="color: var(--accent-danger); text-align: center; margin: 1rem 0; display: none;"></div>
+            </div>
+
+            <div class="form-buttons">
+                <button type="button" class="btn btn-secondary" onclick="goToStep(3)">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button type="button" class="btn btn-primary" onclick="submitApplication()" id="submitApplicationBtn" disabled>
+                    <i class="fas fa-paper-plane"></i> Submit Application
+                </button>
+            </div>
+        </div>
+
+        <!-- SUCCESS SCREEN -->
+        <div class="form-section" id="successScreen" style="display: none;">
+            <div class="success-screen">
+                <div class="success-icon">✅</div>
+                <h2>Application Submitted Successfully!</h2>
+                <p style="color: var(--text-secondary); margin: 1.5rem 0; max-width: 500px; margin: 1.5rem auto;">
+                    Thank you for applying to become a Sankofa Listener. Our team will review your application within 2-3 business days.
+                </p>
+                <div style="background: rgba(6, 214, 160, 0.1); padding: 1.5rem; border-radius: 12px; margin: 2rem 0;">
+                    <h4><i class="fas fa-envelope"></i> What happens next?</h4>
+                    <ul style="list-style: none; padding-left: 0; text-align: left; max-width: 400px; margin: 1rem auto;">
+                        <li style="margin-bottom: 0.75rem;">✓ You'll receive an email confirmation</li>
+                        <li style="margin-bottom: 0.75rem;">✓ Our team reviews your application</li>
+                        <li style="margin-bottom: 0.75rem;">✓ If approved, you'll receive training materials</li>
+                        <li style="margin-bottom: 0.75rem;">✓ You can then login with your phone and PIN</li>
+                    </ul>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <a href="/" class="btn btn-secondary">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                    <a href="/listener-choice" class="btn btn-primary" style="margin-left: 1rem;">
+                        <i class="fas fa-headphones"></i> Listener Options
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Application State
+        const applicationState = {
+            currentStep: 1,
+            personalInfo: {},
+            qualifications: {},
+            phoneVerified: false,
+            pinCreated: false,
+            otpCode: '',
+            generatedOTP: '123456' // For demo - in production, generate server-side
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Listener application initialized');
+            setupOTPInputs();
+            setupPINInputs();
+            
+            // Update phone display
+            const savedPhone = localStorage.getItem('listenerApplicationPhone');
+            if (savedPhone) {
+                document.getElementById('displayPhone').textContent = '+233 ' + savedPhone;
+            }
+        });
+
+        // Navigation between steps
+        function goToStep(step) {
+            // Validate current step before proceeding
+            if (step < applicationState.currentStep) {
+                // Going back is always allowed
+                applicationState.currentStep = step;
+                updateStepDisplay();
+                return;
+            }
+
+            if (step === 2 && !validateStep1()) {
+                showToast('Please complete all required fields in Personal Information', 'error');
+                return;
+            }
+
+            if (step === 3 && !validateStep2()) {
+                showToast('Please complete all required fields in Qualifications', 'error');
+                return;
+            }
+
+            if (step === 4 && !applicationState.phoneVerified) {
+                showToast('Please verify your phone number first', 'error');
+                return;
+            }
+
+            applicationState.currentStep = step;
+            updateStepDisplay();
+        }
+
+        function updateStepDisplay() {
+            // Update progress steps
+            document.querySelectorAll('.progress-step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index + 1 < applicationState.currentStep) {
+                    step.classList.add('completed');
+                } else if (index + 1 === applicationState.currentStep) {
+                    step.classList.add('active');
+                }
+            });
+
+            // Update form sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            if (applicationState.currentStep <= 4) {
+                document.getElementById(`section${applicationState.currentStep}`).classList.add('active');
+            }
+        }
+
+        // Step 1 Validation
+        function validateStep1() {
+            const form = document.getElementById('personalForm');
+            const inputs = form.querySelectorAll('[required]');
+            
+            for (let input of inputs) {
+                if (!input.value.trim()) {
+                    showToast(`Please fill in: ${input.previousElementSibling?.textContent || 'Required field'}`, 'error');
+                    input.focus();
+                    return false;
+                }
+            }
+            
+            // Validate phone
+            const phone = form.querySelector('[name="phone"]').value;
+            if (!/^\d{9}$/.test(phone)) {
+                showToast('Please enter a valid 9-digit Ghana phone number', 'error');
+                return false;
+            }
+            
+            // Save phone for later use
+            localStorage.setItem('listenerApplicationPhone', phone);
+            document.getElementById('displayPhone').textContent = '+233 ' + phone;
+            
+            // Collect data
+            applicationState.personalInfo = {
+                fullName: form.querySelector('[name="fullName"]').value,
+                preferredName: form.querySelector('[name="preferredName"]').value,
+                email: form.querySelector('[name="email"]').value,
+                phone: phone,
+                age: form.querySelector('[name="age"]').value,
+                region: form.querySelector('[name="region"]').value,
+                occupation: form.querySelector('[name="occupation"]').value,
+                languages: Array.from(form.querySelectorAll('[name="languages"]:checked')).map(cb => cb.value)
+            };
+            
+            return true;
+        }
+
+        // Step 2 Validation
+        function validateStep2() {
+            const form = document.getElementById('qualificationsForm');
+            const inputs = form.querySelectorAll('[required]');
+            
+            for (let input of inputs) {
+                if (!input.value.trim()) {
+                    showToast(`Please fill in: ${input.previousElementSibling?.textContent || 'Required field'}`, 'error');
+                    input.focus();
+                    return false;
+                }
+            }
+            
+            if (!document.getElementById('confidentialityAgreement').checked) {
+                showToast('You must agree to the confidentiality requirements', 'error');
+                return false;
+            }
+            
+            // Collect data
+            applicationState.qualifications = {
+                motivation: form.querySelector('[name="motivation"]').value,
+                experience: form.querySelector('[name="experience"]').value,
+                experienceDetails: form.querySelector('[name="experienceDetails"]').value,
+                crisisResponse: form.querySelector('[name="crisisResponse"]').value,
+                strengths: Array.from(form.querySelectorAll('[name="strengths"]:checked')).map(cb => cb.value),
+                availability: form.querySelector('[name="availability"]').value,
+                certifications: form.querySelector('[name="certifications"]').value
+            };
+            
+            return true;
+        }
+
+        // OTP Setup
+        function setupOTPInputs() {
+            const otpInputs = document.querySelectorAll('.otp-input');
+            
+            otpInputs.forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    
+                    // Auto-focus next input
+                    if (e.target.value.length === 1 && index < 5) {
+                        otpInputs[index + 1].focus();
+                    }
+                    
+                    // Check if all OTP digits are filled
+                    checkOTPComplete();
+                });
+                
+                input.addEventListener('keydown', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    
+                    // Handle backspace
+                    if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+                    
+                    // Allow only numbers
+                    if (!/^\d$/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Tab') {
+                        e.preventDefault();
+                    }
+                });
+            });
+        }
+
+        // Send OTP via WhatsApp
+        document.getElementById('sendOTPBtn').addEventListener('click', async function() {
+            const phone = localStorage.getItem('listenerApplicationPhone');
+            if (!phone) {
+                showToast('Please complete personal information first', 'error');
+                goToStep(1);
+                return;
+            }
+            
+            // Show loading
+            const btn = this;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            
+            // Simulate API call (in production, call your backend)
+            setTimeout(() => {
+                // For demo, show the OTP
+                showToast(`Demo: OTP sent to +233 ${phone}. Code: ${applicationState.generatedOTP}`, 'success');
+                
+                // Enable verification button
+                document.getElementById('verifyOTPBtn').disabled = false;
+                
+                // Reset button
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fab fa-whatsapp"></i> Code Sent';
+                
+                // Start countdown
+                startOTPTimer();
+                
+            }, 2000);
+        });
+
+        function startOTPTimer() {
+            let timeLeft = 300; // 5 minutes
+            const timerElement = document.getElementById('countdown');
+            const timerContainer = document.getElementById('otpTimer');
+            const resendElement = document.getElementById('otpResend');
+            
+            timerContainer.style.display = 'block';
+            resendElement.style.display = 'none';
+            
+            const timer = setInterval(() => {
+                timeLeft--;
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    timerContainer.style.display = 'none';
+                    resendElement.style.display = 'block';
+                }
+            }, 1000);
+            
+            // Handle resend
+            document.getElementById('resendOTP').addEventListener('click', (e) => {
+                e.preventDefault();
+                clearInterval(timer);
+                document.getElementById('sendOTPBtn').click();
+            });
+        }
+
+        function checkOTPComplete() {
+            const otpInputs = document.querySelectorAll('.otp-input');
+            let otp = '';
+            
+            otpInputs.forEach(input => {
+                otp += input.value;
+            });
+            
+            return otp.length === 6;
+        }
+
+        function verifyOTP() {
+            const otpInputs = document.querySelectorAll('.otp-input');
+            let enteredOTP = '';
+            
+            otpInputs.forEach(input => {
+                enteredOTP += input.value;
+            });
+            
+            // For demo, accept 123456 or any 6 digits
+            if (enteredOTP.length === 6) {
+                applicationState.phoneVerified = true;
+                applicationState.otpCode = enteredOTP;
+                
+                showToast('Phone verified successfully!', 'success');
+                
+                // Move to next step after delay
+                setTimeout(() => {
+                    goToStep(4);
+                }, 1000);
+            } else {
+                showToast('Please enter the complete 6-digit code', 'error');
+            }
+        }
+
+        // PIN Setup
+        function setupPINInputs() {
+            const pinInputs = document.querySelectorAll('.pin-digit');
+            const confirmInputs = document.querySelectorAll('.confirm-digit');
+            
+            function setupInputs(inputs) {
+                inputs.forEach(input => {
+                    input.addEventListener('input', (e) => {
+                        const index = parseInt(e.target.dataset.pinIndex || e.target.dataset.confirmIndex);
+                        
+                        // Auto-focus next
+                        if (e.target.value.length === 1 && index < 3) {
+                            const nextInputs = e.target.classList.contains('pin-digit') ? pinInputs : confirmInputs;
+                            nextInputs[index + 1].focus();
+                        }
+                        
+                        // Update full PIN
+                        updateFullPIN();
+                        checkPINMatch();
+                    });
+                    
+                    input.addEventListener('keydown', (e) => {
+                        const index = parseInt(e.target.dataset.pinIndex || e.target.dataset.confirmIndex);
+                        const inputArray = e.target.classList.contains('pin-digit') ? pinInputs : confirmInputs;
+                        
+                        // Handle backspace
+                        if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                            inputArray[index - 1].focus();
+                        }
+                        
+                        // Allow only numbers
+                        if (!/^\d$/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Tab') {
+                            e.preventDefault();
+                        }
+                    });
+                });
+            }
+            
+            setupInputs(pinInputs);
+            setupInputs(confirmInputs);
+        }
+
+        function updateFullPIN() {
+            const pinDigits = document.querySelectorAll('.pin-digit');
+            let pin = '';
+            
+            pinDigits.forEach(digit => {
+                pin += digit.value;
+            });
+            
+            document.getElementById('fullPIN').value = pin;
+            
+            // Validate PIN
+            if (pin.length === 4) {
+                validatePIN(pin);
+            }
+        }
+
+        function validatePIN(pin) {
+            const errorElement = document.getElementById('pinError');
+            
+            // Reset error
+            errorElement.style.display = 'none';
+            
+            // Check for sequential numbers
+            const isSequential = /1234|2345|3456|4567|5678|6789|9876|8765|7654|6543|5432|4321|3210/.test(pin);
+            if (isSequential) {
+                showPINError('PIN cannot be sequential numbers');
+                return false;
+            }
+            
+            // Check for repetitive numbers
+            const isRepetitive = /^(\d)\1{3}$/.test(pin);
+            if (isRepetitive) {
+                showPINError('PIN cannot be repetitive numbers');
+                return false;
+            }
+            
+            // Check for common patterns
+            const commonPins = ['1111', '2222', '3333', '4444', '5555', '6666', '7777', '8888', '9999', '0000'];
+            if (commonPins.includes(pin)) {
+                showPINError('Please choose a more secure PIN');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function showPINError(message) {
+            const errorElement = document.getElementById('pinError');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            document.getElementById('submitApplicationBtn').disabled = true;
+        }
+
+        function checkPINMatch() {
+            const pinDigits = document.querySelectorAll('.pin-digit');
+            const confirmDigits = document.querySelectorAll('.confirm-digit');
+            const submitBtn = document.getElementById('submitApplicationBtn');
+            const errorElement = document.getElementById('pinError');
+            
+            let pin = '';
+            let confirmPin = '';
+            
+            pinDigits.forEach(digit => pin += digit.value);
+            confirmDigits.forEach(digit => confirmPin += digit.value);
+            
+            // Only check if both are 4 digits
+            if (pin.length === 4 && confirmPin.length === 4) {
+                if (pin === confirmPin) {
+                    if (validatePIN(pin)) {
+                        errorElement.style.display = 'none';
+                        submitBtn.disabled = false;
+                        applicationState.pinCreated = true;
+                        return true;
+                    }
+                } else {
+                    showPINError('PINs do not match');
+                    submitBtn.disabled = true;
+                    return false;
+                }
+            }
+            
+            submitBtn.disabled = true;
+            return false;
+        }
+
+        // Submit Application
+        function submitApplication() {
+            if (!applicationState.pinCreated) {
+                showToast('Please create a valid PIN first', 'error');
+                return;
+            }
+            
+            // Collect all data
+            const applicationData = {
+                ...applicationState.personalInfo,
+                ...applicationState.qualifications,
+                pin: document.getElementById('fullPIN').value,
+                status: 'pending',
+                applicationDate: new Date().toISOString(),
+                applicationId: 'APP_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5).toUpperCase()
+            };
+            
+            // Save to localStorage (in production, send to backend)
+            const pendingApplications = JSON.parse(localStorage.getItem('pendingListenerApplications') || '[]');
+            pendingApplications.push(applicationData);
+            localStorage.setItem('pendingListenerApplications', JSON.stringify(pendingApplications));
+            
+            // Save to listeners database (for approved users in production)
+            const listeners = JSON.parse(localStorage.getItem('sankofaListeners') || '[]');
+            listeners.push({
+                phone: applicationData.phone,
+                pin: applicationData.pin,
+                name: applicationData.preferredName,
+                status: 'pending',
+                applicationId: applicationData.applicationId
+            });
+            localStorage.setItem('sankofaListeners', JSON.stringify(listeners));
+            
+            // Show success screen
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('successScreen').style.display = 'block';
+            
+            // Clear progress steps
+            document.querySelectorAll('.progress-step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            
+            // Show confirmation
+            showToast('Application submitted successfully!', 'success');
+            
+            // Clear form data after submission (optional)
+            setTimeout(() => {
+                localStorage.removeItem('listenerApplicationPhone');
+            }, 5000);
+        }
+
+        // Toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type;
+            
+            // Show
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Auto hide
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

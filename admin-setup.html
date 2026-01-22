@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Sankofa Circle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        :root {
+            --admin-primary: #1e40af;
+            --admin-success: #059669;
+            --admin-warning: #d97706;
+            --admin-danger: #dc2626;
+            --admin-info: #0ea5e9;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-light: #e2e8f0;
+        }
+        
+        /* Enhanced Header */
+        .admin-header {
+            background: linear-gradient(135deg, var(--admin-primary) 0%, #3b82f6 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .admin-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: var(--admin-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        /* Main Container */
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+            background: var(--bg-light);
+        }
+        
+        /* Enhanced Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-card);
+            padding: 1.5rem 1rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-item {
+            padding: 0.875rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.2s;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .nav-item:hover {
+            background: #f1f5f9;
+            color: var(--admin-primary);
+            transform: translateX(4px);
+        }
+        
+        .nav-item.active {
+            background: #dbeafe;
+            color: var(--admin-primary);
+            font-weight: 600;
+            border-left: 4px solid var(--admin-primary);
+        }
+        
+        .nav-item.badge {
+            position: relative;
+        }
+        
+        .badge-count {
+            position: absolute;
+            right: 1rem;
+            background: var(--admin-danger);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            min-width: 24px;
+            text-align: center;
+        }
+        
+        .nav-section {
+            margin: 1.5rem 0;
+            padding: 0 0.5rem;
+        }
+        
+        .nav-section-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+            padding-left: 0.5rem;
+        }
+        
+        /* Main Content */
+        .content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .card-icon.users { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+        .card-icon.listeners { background: linear-gradient(135deg, var(--admin-success), #34d399); }
+        .card-icon.sessions { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+        .card-icon.waiting { background: linear-gradient(135deg, var(--admin-info), #38bdf8); }
+        
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+            background: linear-gradient(135deg, var(--admin-primary), #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .action-btn {
+            padding: 1rem;
+            background: white;
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        
+        .action-btn:hover {
+            border-color: var(--admin-primary);
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+        
+        .action-icon {
+            font-size: 2rem;
+            color: var(--admin-primary);
+        }
+        
+        /* Sessions Table */
+        .sessions-table-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-header h3 {
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .sessions-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .sessions-table th {
+            background: #f8fafc;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--admin-primary);
+            border-bottom: 2px solid var(--border-light);
+            font-size: 0.9rem;
+        }
+        
+        .sessions-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-primary);
+        }
+        
+        .status-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .status-active { background: #dcfce7; color: #166534; }
+        .status-waiting { background: #fef3c7; color: #92400e; }
+        .status-ended { background: #fee2e2; color: #991b1b; }
+        .status-pending { background: #e0f2fe; color: #075985; }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            max-width: 350px;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-left: 4px solid var(--admin-success);
+        }
+        
+        .toast.error {
+            border-left: 4px solid var(--admin-danger);
+        }
+        
+        .toast.warning {
+            border-left: 4px solid var(--admin-warning);
+        }
+        
+        /* Logout Button */
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+            
+            .content {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .admin-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+            }
+            
+            .nav-item {
+                padding: 0.75rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-right {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1 style="display: flex; align-items: center; gap: 0.75rem; margin: 0;">
+                    <i class="fas fa-shield-alt"></i>
+                    Sankofa Circle Admin
+                </h1>
+                <div class="admin-badge">
+                    <i class="fas fa-user-shield"></i>
+                    Platform Administrator
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="admin-user">
+                    <div class="user-avatar" id="adminInitials">A</div>
+                    <div>
+                        <div style="font-weight: 600;" id="adminName">Administrator</div>
+                        <div style="font-size: 0.85rem; opacity: 0.9;">Last login: <span id="lastLogin">Just now</span></div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="adminLogout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <div class="nav-section-label">Dashboard</div>
+                <button class="nav-item active" onclick="navigateTo('overview')">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Overview</span>
+                </button>
+                <button class="nav-item" onclick="navigateTo('analytics')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-label">User Management</div>
+                <button class="nav-item" onclick="navigateTo('users')">
+                    <i class="fas fa-users"></i>
+                    <span>All Users</span>
+                </button>
+                <a href="admin-approvals.html" class="nav-item badge" id="approvalsNavItem">
+                    <i class="fas fa-user-check"></i>
+                    <span>Listener Approvals</span>
+                    <span class="badge-count" id="pendingCount">0</span>
+                </a>
+                <button class="nav-item" onclick="navigateTo('listeners')">
+                    <i class="fas fa-headphones"></i>
+                    <span>Active Listeners</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-label">Content & Sessions</div>
+                <button class="nav-item" onclick="navigateTo('sessions')">
+                    <i class="fas fa-comments"></i>
+                    <span>Active Sessions</span>
+                </button>
+                <button class="nav-item" onclick="navigateTo('reports')">
+                    <i class="fas fa-flag"></i>
+                    <span>Reports & Issues</span>
+                </button>
+                <button class="nav-item" onclick="navigateTo('resources')">
+                    <i class="fas fa-book"></i>
+                    <span>Resources</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-label">System</div>
+                <button class="nav-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+                <button class="nav-item" onclick="navigateTo('logs')">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Activity Logs</span>
+                </button>
+            </div>
+            
+            <!-- System Status -->
+            <div style="margin-top: 2rem; padding: 1rem; background: #f0f9ff; border-radius: 10px; border-left: 4px solid var(--admin-info);">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                    <i class="fas fa-server" style="color: var(--admin-info);"></i>
+                    <strong style="font-size: 0.9rem;">System Status</strong>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                        <span>Last updated:</span>
+                        <span id="lastUpdated">Just now</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Uptime:</span>
+                        <span style="color: var(--admin-success); font-weight: 600;">99.8%</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Welcome Section -->
+            <div style="margin-bottom: 2rem;">
+                <h2 style="color: var(--admin-primary); margin-bottom: 0.5rem;">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard Overview
+                </h2>
+                <p style="color: var(--text-secondary);">
+                    Welcome back! Here's what's happening on Sankofa Circle today.
+                </p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 style="margin: 0; font-size: 1rem; color: var(--text-secondary);">Total Users</h3>
+                        <div class="card-icon users">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalUsers">1,247</div>
+                    <div class="card-label">Registered users on platform</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 style="margin: 0; font-size: 1rem; color: var(--text-secondary);">Active Listeners</h3>
+                        <div class="card-icon listeners">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="activeListeners">42</div>
+                    <div class="card-label">Available now for support</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 style="margin: 0; font-size: 1rem; color: var(--text-secondary);">Live Sessions</h3>
+                        <div class="card-icon sessions">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="liveSessions">68</div>
+                    <div class="card-label">Active conversations</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 style="margin: 0; font-size: 1rem; color: var(--text-secondary);">Pending Approvals</h3>
+                        <div class="card-icon waiting">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="pendingApprovals">12</div>
+                    <div class="card-label">Listener applications</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3 style="color: var(--text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-bolt"></i> Quick Actions
+                </h3>
+                <div class="actions-grid">
+                    <a href="admin-approvals.html" class="action-btn">
+                        <div class="action-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div style="font-weight: 600; font-size: 0.95rem;">Review Applications</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); text-align: center;">
+                            Approve or reject listener applications
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="action-btn" onclick="sendBroadcast()">
+                        <div class="action-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div style="font-weight: 600; font-size: 0.95rem;">Send Announcement</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); text-align: center;">
+                            Notify all listeners
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="action-btn" onclick="viewReports()">
+                        <div class="action-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div style="font-weight: 600; font-size: 0.95rem;">View Reports</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); text-align: center;">
+                            Review user reports
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="action-btn" onclick="downloadData()">
+                        <div class="action-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div style="font-weight: 600; font-size: 0.95rem;">Export Data</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); text-align: center;">
+                            Download platform statistics
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Sessions Table -->
+            <div class="sessions-table-container">
+                <div class="table-header">
+                    <h3><i class="fas fa-history"></i> Recent Sessions</h3>
+                    <button class="nav-item" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="refreshSessions()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                <table class="sessions-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>User</th>
+                            <th>Listener</th>
+                            <th>Category</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sessionsTable">
+                        <!-- Filled by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Footer Actions -->
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button onclick="refreshStats()" class="nav-item" style="background: var(--admin-primary); color: white; border: none;">
+                    <i class="fas fa-sync-alt"></i> Refresh All Data
+                </button>
+                <button onclick="exportData()" class="nav-item" style="background: var(--admin-success); color: white; border: none;">
+                    <i class="fas fa-download"></i> Export CSV
+                </button>
+                <button onclick="showHelp()" class="nav-item" style="background: var(--admin-info); color: white; border: none;">
+                    <i class="fas fa-question-circle"></i> Help & Support
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Admin Session Check
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAdminSession();
+            loadDashboardData();
+            setupEventListeners();
+            
+            // Auto-refresh every 30 seconds
+            setInterval(loadDashboardData, 30000);
+        });
+        
+        // Check if admin is logged in
+        function checkAdminSession() {
+            const adminSession = localStorage.getItem('adminSession');
+            
+            if (!adminSession) {
+                // Not logged in, redirect to login
+                showToast('Please login to access admin panel', 'error');
+                setTimeout(() => {
+                    window.location.href = 'admin-login.html';
+                }, 1000);
+                return;
+            }
+            
+            try {
+                const session = JSON.parse(adminSession);
+                
+                // Update admin info
+                document.getElementById('adminInitials').textContent = 
+                    session.username.charAt(0).toUpperCase();
+                document.getElementById('adminName').textContent = 
+                    session.username.split('@')[0].charAt(0).toUpperCase() + 
+                    session.username.split('@')[0].slice(1);
+                
+                // Format last login time
+                const loginTime = new Date(session.loggedInAt);
+                const now = new Date();
+                const diffMinutes = Math.floor((now - loginTime) / (1000 * 60));
+                
+                if (diffMinutes < 1) {
+                    document.getElementById('lastLogin').textContent = 'Just now';
+                } else if (diffMinutes < 60) {
+                    document.getElementById('lastLogin').textContent = `${diffMinutes} minutes ago`;
+                } else {
+                    document.getElementById('lastLogin').textContent = loginTime.toLocaleTimeString();
+                }
+                
+            } catch (error) {
+                console.error('Error parsing admin session:', error);
+                localStorage.removeItem('adminSession');
+                window.location.href = 'admin-login.html';
+            }
+        }
+        
+        // Load dashboard data
+        function loadDashboardData() {
+            // Update timestamp
+            document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
+            
+            // Load stats
+            refreshStats();
+            
+            // Load sessions
+            updateSessionsTable();
+            
+            // Update pending count
+            updatePendingCount();
+        }
+        
+        // Refresh statistics
+        function refreshStats() {
+            // Get pending applications
+            const pendingApps = JSON.parse(localStorage.getItem('pendingListenerApplications') || '[]');
+            const pendingCount = pendingApps.length;
+            
+            // Update counts
+            document.getElementById('pendingApprovals').textContent = pendingCount;
+            document.getElementById('totalUsers').textContent = '1,' + (Math.floor(Math.random() * 900) + 100);
+            document.getElementById('activeListeners').textContent = Math.floor(Math.random() * 30) + 20;
+            document.getElementById('liveSessions').textContent = Math.floor(Math.random() * 40) + 30;
+            
+            // Update badge
+            document.getElementById('pendingCount').textContent = pendingCount;
+            
+            showToast('Data refreshed successfully', 'success');
+        }
+        
+        // Update pending applications count
+        function updatePendingCount() {
+            const pendingApps = JSON.parse(localStorage.getItem('pendingListenerApplications') || '[]');
+            const count = pendingApps.length;
+            document.getElementById('pendingCount').textContent = count;
+            document.getElementById('pendingApprovals').textContent = count;
+        }
+        
+        // Update sessions table
+        function updateSessionsTable() {
+            const table = document.getElementById('sessionsTable');
+            const sessions = [
+                { time: 'Just now', user: 'User_8492', listener: 'Listener_42', category: 'General Support', duration: '18 min', status: 'active' },
+                { time: '2 min ago', user: 'User_7321', listener: 'Listener_19', category: 'Relationships', duration: '25 min', status: 'ended' },
+                { time: '5 min ago', user: 'User_9564', listener: 'Listener_33', category: 'Work Stress', duration: '30 min', status: 'ended' },
+                { time: '8 min ago', user: 'User_1287', listener: 'Waiting...', category: 'Family Issues', duration: '0 min', status: 'waiting' },
+                { time: '12 min ago', user: 'User_6412', listener: 'Listener_28', category: 'General Support', duration: '22 min', status: 'ended' },
+                { time: '15 min ago', user: 'User_3579', listener: 'Listener_15', category: 'Spiritual', duration: '45 min', status: 'ended' }
+            ];
+            
+            table.innerHTML = sessions.map(session => `
+                <tr>
+                    <td style="font-weight: 500;">${session.time}</td>
+                    <td>${session.user}</td>
+                    <td>${session.listener}</td>
+                    <td>${session.category}</td>
+                    <td>${session.duration}</td>
+                    <td><span class="status-badge status-${session.status}">${session.status}</span></td>
+                </tr>
+            `).join('');
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                if (item.onclick) return; // Skip if already has onclick
+                
+                item.addEventListener('click', function() {
+                    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Quick action buttons
+            document.querySelectorAll('.action-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (this.href === '#') {
+                        e.preventDefault();
+                    }
+                });
+            });
+        }
+        
+        // Navigation function
+        function navigateTo(page) {
+            // For demo, just show a toast
+            const pageNames = {
+                'overview': 'Dashboard Overview',
+                'analytics': 'Analytics',
+                'users': 'User Management',
+                'listeners': 'Active Listeners',
+                'sessions': 'Active Sessions',
+                'reports': 'Reports & Issues',
+                'resources': 'Resources',
+                'settings': 'Settings',
+                'logs': 'Activity Logs'
+            };
+            
+            showToast(`Navigating to ${pageNames[page] || page}`, 'info');
+        }
+        
+        // Quick action functions
+        function sendBroadcast() {
+            showToast('Announcement feature coming soon!', 'warning');
+        }
+        
+        function viewReports() {
+            showToast('Reports dashboard coming soon!', 'warning');
+        }
+        
+        function downloadData() {
+            showToast('Data export started. CSV will download shortly.', 'success');
+        }
+        
+        function refreshSessions() {
+            updateSessionsTable();
+            showToast('Sessions refreshed', 'success');
+        }
+        
+        function exportData() {
+            showToast('Exporting all platform data...', 'success');
+            // In production, this would trigger a CSV download
+        }
+        
+        function showHelp() {
+            const helpContent = `
+                <div style="padding: 1rem;">
+                    <h3 style="color: var(--admin-primary); margin-bottom: 1rem;">
+                        <i class="fas fa-life-ring"></i> Admin Help
+                    </h3>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Common Tasks:</h4>
+                        <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+                            <li>Click "Listener Approvals" to review applications</li>
+                            <li>Use "Refresh All Data" to update statistics</li>
+                            <li>Export data using the CSV button</li>
+                            <li>Check system status in sidebar</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #f0f9ff; padding: 1rem; border-radius: 8px;">
+                        <h4 style="color: var(--admin-info); margin-bottom: 0.5rem;">
+                            <i class="fas fa-phone"></i> Contact Support
+                        </h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">
+                            Technical issues? Contact platform developers.
+                        </p>
+                        <p style="color: var(--text-secondary);">
+                            Email: dev@sankofacircle.gh
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            showModal('Admin Help', helpContent);
+        }
+        
+        // Logout function
+        function adminLogout() {
+            localStorage.removeItem('adminSession');
+            showToast('Logged out successfully', 'success');
+            setTimeout(() => {
+                window.location.href = 'admin-login.html';
+            }, 1000);
+        }
+        
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            
+            // Set icon based on type
+            let icon = 'ℹ️';
+            if (type === 'success') icon = '✅';
+            if (type === 'error') icon = '❌';
+            if (type === 'warning') icon = '⚠️';
+            
+            toast.innerHTML = `${icon} ${message}`;
+            toast.className = `toast ${type}`;
+            
+            // Show
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Auto hide
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Modal function (simplified)
+        function showModal(title, content) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.7);
+                backdrop-filter: blur(5px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2000;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background: white; border-radius: 16px; padding: 2rem; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--admin-primary); margin: 0;">${title}</h3>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" 
+                                style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-secondary);">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    ${content}
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+        
+        // Make functions globally available
+        window.adminLogout = adminLogout;
+        window.navigateTo = navigateTo;
+        window.sendBroadcast = sendBroadcast;
+        window.viewReports = viewReports;
+        window.downloadData = downloadData;
+        window.refreshSessions = refreshSessions;
+        window.exportData = exportData;
+        window.showHelp = showHelp;
+    </script>
+</body>
+</html>

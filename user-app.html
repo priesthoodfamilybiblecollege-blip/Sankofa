@@ -1,0 +1,2545 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Support | Sankofa Circle</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <style>
+        /* MODERN REDESIGN - CLEAN & COLORFUL */
+        :root {
+            --user-message-bg: linear-gradient(135deg, #2E86DE, #00D8A0);
+            --listener-message-bg: linear-gradient(135deg, #4A5568, #2D3748);
+            --accent-gradient: linear-gradient(135deg, #FF9F43, #FF4757);
+            --vibrant-gradient: linear-gradient(135deg, #9C58FF, #2E86DE);
+            --text-light: #FFFFFF;
+            --text-dark: #1A202C;
+            --success-green: #00D8A0;
+            --warning-orange: #FF9F43;
+            --danger-red: #FF4757;
+            --chat-border-radius: 20px;
+        }
+        
+        /* ========== FIX 1: TEXT VISIBILITY ========== */
+        .user-app {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0A0F1C 0%, #121828 100%);
+            padding-top: 80px;
+            color: var(--text-light) !important;
+            overflow-x: hidden;
+        }
+        
+        /* Ensure all text has proper contrast */
+        .h1, .h2, .h3, .h4, .h5, .h6 {
+            color: var(--text-light) !important;
+        }
+        
+        .text-secondary {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+        
+        .text-tertiary {
+            color: rgba(255, 255, 255, 0.6) !important;
+        }
+        
+        .form-label {
+            color: var(--text-light) !important;
+        }
+        
+        /* ========== FIX 2: BACK BUTTONS ========== */
+        .back-button {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .screen-header {
+            position: relative;
+            text-align: center;
+            padding: 0 3rem;
+        }
+        
+        /* ========== FIX 3 & 4: SOCIAL MEDIA & LEGAL PAGES ========== */
+        .legal-footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .legal-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .legal-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+        
+        .legal-link:hover {
+            opacity: 1;
+            color: var(--success-green);
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--success-green);
+            transform: translateY(-3px);
+        }
+        
+        /* ========== FIX 5: LISTENER ACCEPTANCE FLOW ========== */
+        .listener-pending-screen {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .listener-request-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .listener-status {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .status-pending {
+            background: rgba(255, 159, 67, 0.2);
+            color: var(--warning-orange);
+        }
+        
+        .status-accepted {
+            background: rgba(0, 216, 160, 0.2);
+            color: var(--success-green);
+        }
+        
+        .status-declined {
+            background: rgba(255, 71, 87, 0.2);
+            color: var(--danger-red);
+        }
+        
+        /* ========== FIX 6: USER FEEDBACK ========== */
+        .feedback-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .feedback-btn {
+            background: var(--success-green);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 216, 160, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .feedback-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 216, 160, 0.4);
+        }
+        
+        /* ========== FIX 7: SESSION CONFIRMATION ========== */
+        .confirmation-modal {
+            background: rgba(30, 39, 62, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 400px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .confirmation-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        /* ========== FIX 8: PRIVACY INDICATORS ========== */
+        .privacy-banner {
+            background: rgba(46, 134, 222, 0.1);
+            border: 1px solid rgba(46, 134, 222, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .privacy-icon {
+            color: #2E86DE;
+            font-size: 1.2rem;
+        }
+        
+        /* ========== FIX 9: EMERGENCY PROTOCOLS - FIXED ========== */
+        .emergency-toggle {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            z-index: 10000;
+            background: linear-gradient(135deg, var(--danger-red), var(--warning-orange));
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .emergency-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.6);
+        }
+        
+        .emergency-bar {
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.95), rgba(255, 159, 67, 0.95));
+            color: white;
+            padding: 0.8rem 1rem;
+            text-align: center;
+            position: relative;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .emergency-bar.collapsed {
+            display: none;
+        }
+        
+        .emergency-link {
+            color: white;
+            text-decoration: underline;
+            font-weight: 700;
+            transition: opacity 0.3s ease;
+        }
+        
+        .emergency-link:hover {
+            opacity: 0.8;
+        }
+        
+        .emergency-close {
+            background: none;
+            border: none;
+            color: white;
+            margin-left: 1rem;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        /* Adjust for emergency bar */
+        .user-app {
+            padding-top: 80px; /* Reset to original */
+        }
+        
+        /* ========== FIX 10: OFFLINE STATES ========== */
+        .offline-indicator {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            margin: 1rem 0;
+            color: var(--danger-red);
+        }
+        
+        /* ========== FIX 11: PROGRESS INDICATORS ========== */
+        .global-progress {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+        
+        .progress-step {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-step.active {
+            background: var(--success-green);
+        }
+        
+        /* ========== FIX 12: USER HISTORY ========== */
+        .history-btn {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 0.9rem;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .history-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* ========== FIX 13: QUALITY ASSURANCE ========== */
+        .qa-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(0, 216, 160, 0.1);
+            color: var(--success-green);
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        /* ========== FIX 14: ACCESSIBILITY ========== */
+        .skip-to-content {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--success-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            z-index: 10000;
+        }
+        
+        .skip-to-content:focus {
+            top: 0;
+        }
+        
+        /* ========== FIX 15: MULTI-LANGUAGE SUPPORT ========== */
+        .language-selector {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            z-index: 100;
+        }
+        
+        .language-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* ========== EXISTING STYLES (with fixes) ========== */
+        .hidden {
+            display: none !important;
+        }
+        
+        .modern-card {
+            background: rgba(30, 39, 62, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            color: var(--text-light) !important;
+        }
+        
+        .session-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+        
+        .session-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            color: var(--text-light) !important;
+        }
+        
+        .session-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--success-green);
+            background: rgba(0, 216, 160, 0.1);
+            box-shadow: 0 15px 30px rgba(0, 216, 160, 0.2);
+        }
+        
+        .session-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--success-green), #2E86DE);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .session-card.spiritual .session-icon {
+            background: linear-gradient(135deg, #9C58FF, #C084FC);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .category-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-light) !important;
+        }
+        
+        .category-chip:hover {
+            border-color: #2E86DE;
+            transform: translateY(-2px);
+        }
+        
+        .category-chip.selected {
+            background: rgba(0, 216, 160, 0.15);
+            border-color: var(--success-green);
+            color: var(--success-green) !important;
+            font-weight: 600;
+        }
+        
+        .category-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .waiting-screen {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .searching-animation {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 2rem auto;
+        }
+        
+        .searching-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--success-green);
+            border-radius: 50%;
+            animation: searching 2s infinite ease-in-out;
+        }
+        
+        @keyframes searching {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* ========== ENHANCED CHAT STYLES ========== */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 80px);
+            background: linear-gradient(135deg, #0A0F1C 0%, #121828 100%);
+            position: relative;
+        }
+        
+        .chat-header {
+            background: rgba(30, 39, 62, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            min-height: 70px;
+            flex-shrink: 0;
+        }
+        
+        .listener-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .listener-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--success-green), #2E86DE);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            scroll-behavior: smooth;
+        }
+        
+        .message {
+            max-width: 85%;
+            display: flex;
+            flex-direction: column;
+            animation: messageSlide 0.3s ease;
+        }
+        
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message.user {
+            align-self: flex-end;
+        }
+        
+        .message.listener {
+            align-self: flex-start;
+        }
+        
+        .message-bubble {
+            padding: 1rem 1.2rem;
+            border-radius: var(--chat-border-radius);
+            word-break: break-word;
+            line-height: 1.5;
+            position: relative;
+            color: white !important;
+            font-size: 0.95rem;
+        }
+        
+        .message.user .message-bubble {
+            background: var(--user-message-bg);
+            color: white;
+            border-bottom-right-radius: 8px;
+            box-shadow: 0 4px 15px rgba(46, 134, 222, 0.3);
+        }
+        
+        .message.listener .message-bubble {
+            background: var(--listener-message-bg);
+            color: white;
+            border-bottom-left-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            margin-top: 0.3rem;
+            padding: 0 0.5rem;
+        }
+        
+        .chat-input-container {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(30, 39, 62, 0.95);
+            backdrop-filter: blur(20px);
+            flex-shrink: 0;
+        }
+        
+        .chat-input-wrapper {
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-end;
+        }
+        
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 0.9rem 1.2rem;
+            color: var(--text-light) !important;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: none;
+            min-height: 48px;
+            max-height: 120px;
+            transition: all 0.2s ease;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--success-green);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 3px rgba(0, 216, 160, 0.1);
+        }
+        
+        .send-btn {
+            background: linear-gradient(135deg, var(--success-green), #2E86DE);
+            border: none;
+            border-radius: 12px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 216, 160, 0.3);
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            flex-wrap: wrap;
+            padding: 0 0.5rem;
+        }
+        
+        .quick-action-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+            color: var(--text-light) !important;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+        
+        .quick-action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light) !important;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            margin: 0 1.5rem;
+        }
+        
+        .typing-dots {
+            display: flex;
+            gap: 0.3rem;
+        }
+        
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: var(--success-green);
+            border-radius: 50%;
+            animation: typingPulse 1.4s infinite ease-in-out;
+        }
+        
+        @keyframes typingPulse {
+            0%, 100% { transform: scale(0.9); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        .chat-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .end-session-btn {
+            background: rgba(255, 71, 87, 0.1);
+            color: var(--danger-red);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+        
+        .end-session-btn:hover {
+            background: rgba(255, 71, 87, 0.2);
+            transform: translateY(-1px);
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .session-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.8rem;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+            
+            .chat-messages {
+                padding: 1rem;
+            }
+            
+            .chat-header, .chat-input-container {
+                padding: 1rem;
+            }
+            
+            .chat-header {
+                min-height: 60px;
+            }
+            
+            .listener-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .chat-controls {
+                gap: 0.3rem;
+            }
+            
+            .end-session-btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .quick-actions {
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+                margin-bottom: -0.5rem;
+            }
+            
+            .quick-action-btn {
+                font-size: 0.8rem;
+                padding: 0.5rem 0.8rem;
+            }
+            
+            .legal-links {
+                gap: 1rem;
+            }
+            
+            .history-btn, .language-selector {
+                position: static;
+                margin: 1rem auto;
+                justify-content: center;
+            }
+            
+            .emergency-toggle {
+                top: 80px;
+                right: 15px;
+            }
+            
+            .chat-input {
+                font-size: 16px; /* Prevents zoom on mobile */
+            }
+            
+            .user-app {
+                padding-top: 70px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modern-card {
+                padding: 1.5rem;
+                margin: 0 1rem;
+            }
+            
+            .message {
+                max-width: 95%;
+            }
+            
+            .emergency-bar {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.8rem;
+            }
+            
+            .chat-container {
+                height: calc(100vh - 70px);
+            }
+            
+            .message-bubble {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .send-btn {
+                width: 44px;
+                height: 44px;
+            }
+            
+            .chat-input {
+                padding: 0.8rem 1rem;
+                min-height: 44px;
+            }
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--success-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .step-indicator {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .progress-step.active .step-indicator {
+            background: linear-gradient(135deg, var(--success-green), #2E86DE);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--success-green), #2E86DE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+        
+        /* Scrollbar styling */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+        
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--success-green);
+            border-radius: 3px;
+        }
+        
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #00b386;
+        }
+    </style>
+</head>
+<body class="user-app">
+    <!-- ========== FIX 14: ACCESSIBILITY ========== -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+    
+    <!-- ========== FIX 9: EMERGENCY PROTOCOLS - FIXED ========== -->
+    <!-- Emergency toggle button (visible when bar is hidden) -->
+    <button class="emergency-toggle" id="emergencyToggle" title="Show emergency resources">
+        <i class="fas fa-exclamation-triangle"></i>
+    </button>
+    
+    <!-- Emergency bar (hidden by default) -->
+    <div class="emergency-bar collapsed" id="emergencyBar">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>
+            If you're in crisis, please call <a href="tel:988" class="emergency-link">988</a> 
+            or text "HOME" to <a href="sms:741741" class="emergency-link">741741</a>
+        </span>
+        <button class="emergency-close" id="emergencyClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <!-- ========== FIX 12: USER HISTORY ========== -->
+    <button class="history-btn hidden" id="historyBtn">
+        <i class="fas fa-history"></i> My Sessions
+    </button>
+    
+    <!-- ========== FIX 15: MULTI-LANGUAGE SUPPORT ========== -->
+    <div class="language-selector">
+        <button class="language-btn" id="languageBtn">
+            <i class="fas fa-globe"></i> EN
+        </button>
+    </div>
+    
+    <!-- ========== FIX 6: USER FEEDBACK ========== -->
+    <div class="feedback-float">
+        <button class="feedback-btn" id="feedbackBtn" title="Give feedback">
+            <i class="fas fa-comment-alt"></i>
+        </button>
+    </div>
+    
+    <!-- Navigation will be injected by app.js -->
+    
+    <main id="main-content">
+        <!-- ========== FIX 11: PROGRESS INDICATORS ========== -->
+        <div class="global-progress" id="globalProgress">
+            <div class="progress-step" data-step="1"></div>
+            <div class="progress-step" data-step="2"></div>
+            <div class="progress-step" data-step="3"></div>
+            <div class="progress-step" data-step="4"></div>
+            <div class="progress-step" data-step="5"></div>
+        </div>
+
+        <!-- Home Screen -->
+        <section id="homeScreen" class="home-screen container">
+            <div class="modern-card">
+                <!-- ========== FIX 2: BACK BUTTONS ========== -->
+                <div class="screen-header">
+                    <h1 class="h2 mb-3" style="background: linear-gradient(135deg, #00D8A0, #2E86DE); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        How can we support you today?
+                    </h1>
+                    <p class="text-secondary mb-5" style="font-size: 1.1rem;">
+                        Connect with trained listeners for emotional support
+                    </p>
+                </div>
+                
+                <!-- ========== FIX 13: QUALITY ASSURANCE ========== -->
+                <div class="privacy-banner">
+                    <i class="fas fa-shield-alt privacy-icon"></i>
+                    <div>
+                        <strong>Quality Assured</strong> - All listeners are trained and verified
+                        <span class="qa-badge">
+                            <i class="fas fa-check-circle"></i> Verified
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="session-grid">
+                    <div class="session-card" id="privateSessionBtn">
+                        <div class="session-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3 class="h4 mb-3">Private Session</h3>
+                        <p class="text-secondary mb-4" style="font-size: 0.95rem;">
+                            One-on-one confidential conversation
+                        </p>
+                        <div class="btn btn-primary" style="border-radius: 12px; padding: 0.8rem 1.5rem;">
+                            <i class="fas fa-user-circle"></i> I Need to Talk
+                        </div>
+                    </div>
+                    
+                    <div class="session-card spiritual" id="faithSessionBtn">
+                        <div class="session-icon">
+                            <i class="fas fa-hands-praying"></i>
+                        </div>
+                        <h3 class="h4 mb-3">Spiritual Support</h3>
+                        <p class="text-secondary mb-4" style="font-size: 0.95rem;">
+                            Faith-based guidance and comfort
+                        </p>
+                        <div class="btn" style="background: linear-gradient(135deg, #9C58FF, #C084FC); color: white; border-radius: 12px; padding: 0.8rem 1.5rem;">
+                            <i class="fas fa-hands-praying"></i> Spiritual Care
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ========== FIX 8: PRIVACY INDICATORS ========== -->
+                <div class="privacy-banner mt-4">
+                    <i class="fas fa-lock privacy-icon"></i>
+                    <div>
+                        <strong>Your privacy matters</strong> - Conversations are confidential and encrypted
+                    </div>
+                </div>
+                
+                <!-- Live Stats -->
+                <div class="mt-8">
+                    <h3 class="h4 mb-5 text-center">
+                        <i class="fas fa-chart-line mr-2"></i> Live Community Stats
+                    </h3>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-number" id="activeSessions">24</div>
+                            <div class="stat-label">Active Conversations</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="availableListeners">12</div>
+                            <div class="stat-label">Available Listeners</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="waitingSessions">5</div>
+                            <div class="stat-label">People Waiting</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ========== FIX 3 & 4: SOCIAL MEDIA & LEGAL PAGES ========== -->
+                <div class="legal-footer">
+                    <div class="legal-links">
+                        <a href="/about.html" class="legal-link">About Us</a>
+                        <a href="/contact.html" class="legal-link">Contact</a>
+                        <a href="/terms.html" class="legal-link">Terms of Service</a>
+                        <a href="/privacy.html" class="legal-link">Privacy Policy</a>
+                        <a href="/safety.html" class="legal-link">Safety Guidelines</a>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://facebook.com/sankofacircle" class="social-link" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com/sankofacircle" class="social-link" target="_blank" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com/sankofacircle" class="social-link" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/sankofacircle" class="social-link" target="_blank" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    
+                    <p class="text-tertiary mt-4" style="font-size: 0.8rem;">
+                        © 2024 Sankofa Circle. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Selection Screen -->
+        <section id="categoryScreen" class="category-screen container hidden">
+            <div class="modern-card">
+                <!-- ========== FIX 2: BACK BUTTONS ========== -->
+                <div class="screen-header">
+                    <button class="back-button" id="categoryBackBtn">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2 class="h3 mb-3">
+                        <i class="fas fa-comment-dots mr-2"></i> What's on your mind today?
+                    </h2>
+                    <p class="text-secondary mb-4" style="font-size: 1rem;">
+                        Choose a category to help us match you with the right listener
+                    </p>
+                </div>
+                
+                <!-- Categories -->
+                <div class="categories-grid" id="categoriesContainer">
+                    <!-- Categories will be loaded here -->
+                </div>
+
+                <!-- Message Input -->
+                <div class="mt-6">
+                    <label class="form-label mb-3" style="font-weight: 600;">
+                        <i class="fas fa-pen mr-2"></i> Anything specific you'd like to share? (Optional)
+                    </label>
+                    <textarea 
+                        id="userMessage"
+                        class="form-textarea"
+                        placeholder="Share what you're comfortable with..."
+                        maxlength="500"
+                        rows="3"
+                        style="background: rgba(255, 255, 255, 0.05); border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem;"></textarea>
+                    <div class="flex justify-between items-center mt-2">
+                        <div class="text-sm text-tertiary">
+                            <span id="charCount">0</span>/500 characters
+                        </div>
+                        <button class="btn btn-ghost btn-small" id="comfortMessageBtn" style="border-radius: 20px;">
+                            <i class="fas fa-lightbulb"></i> Need ideas?
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- ========== FIX 7: SESSION CONFIRMATION ========== -->
+                <div class="confirmation-modal mt-6 hidden" id="sessionConfirmation">
+                    <h3 class="h4 mb-3">
+                        <i class="fas fa-check-circle text-success mr-2"></i> Ready to connect?
+                    </h3>
+                    <p class="text-secondary mb-4">
+                        You'll be connected with a trained listener for a 30-minute session.
+                    </p>
+                    <div class="privacy-banner mb-4">
+                        <i class="fas fa-user-shield privacy-icon"></i>
+                        <div>
+                            <strong>Remember:</strong> This is peer support, not professional therapy
+                        </div>
+                    </div>
+                    <div class="confirmation-buttons">
+                        <button class="btn btn-ghost flex-1" id="cancelConfirmBtn">
+                            Cancel
+                        </button>
+                        <button class="btn btn-primary flex-1" id="confirmSessionBtn">
+                            <i class="fas fa-comments"></i> Yes, Connect Me
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-3 mt-8 flex-wrap">
+                    <button class="btn btn-primary flex-1" id="requestSessionBtn" style="border-radius: 12px; padding: 1rem;">
+                        <i class="fas fa-search"></i> Find a Compassionate Listener
+                    </button>
+                    <button class="btn btn-ghost" id="backToHomeBtn" style="border-radius: 12px; padding: 1rem;">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== FIX 5: LISTENER ACCEPTANCE FLOW ========== -->
+        <!-- Waiting for Listener Acceptance Screen -->
+        <section id="listenerPendingScreen" class="listener-pending-screen container hidden">
+            <div class="modern-card">
+                <div class="screen-header">
+                    <button class="back-button" id="pendingBackBtn">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2 class="h3 mb-3">Waiting for listener response...</h2>
+                </div>
+                
+                <div class="text-center">
+                    <div class="searching-animation">
+                        <div class="searching-dot" style="left: 0;"></div>
+                        <div class="searching-dot" style="left: 40px;"></div>
+                        <div class="searching-dot" style="left: 80px;"></div>
+                    </div>
+                    
+                    <div class="listener-request-card">
+                        <div class="listener-status status-pending" id="listenerStatus">
+                            Waiting for acceptance
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="listener-avatar" style="width: 60px; height: 60px; margin: 0 auto 1rem;">
+                                <span id="matchedListenerInitial">?</span>
+                            </div>
+                            <h3 class="h4 mb-1" id="matchedListenerName">Finding listener...</h3>
+                            <p class="text-secondary" id="matchedListenerCategory">Reviewing your request</p>
+                        </div>
+                        
+                        <p class="text-sm text-tertiary">
+                            <i class="fas fa-clock mr-2"></i>
+                            Your request has been sent to available listeners
+                        </p>
+                    </div>
+                    
+                    <!-- ========== FIX 10: OFFLINE STATES ========== -->
+                    <div class="offline-indicator hidden" id="offlineIndicator">
+                        <i class="fas fa-wifi-slash mr-2"></i>
+                        All listeners are currently busy. Average wait time: 5-10 minutes
+                    </div>
+                    
+                    <div class="mt-6">
+                        <button class="btn" id="cancelPendingBtn" style="background: rgba(255, 71, 87, 0.1); color: var(--danger-red); border-radius: 12px; padding: 0.8rem 2rem;">
+                            <i class="fas fa-times"></i> Cancel Request
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Waiting for Listener Screen (After Acceptance) -->
+        <section id="waitingScreen" class="waiting-screen container hidden">
+            <div class="modern-card">
+                <div class="screen-header">
+                    <button class="back-button" id="waitingBackBtn">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2 class="h3 mb-3">Listener accepted! Preparing session...</h2>
+                </div>
+                
+                <div class="text-center">
+                    <div class="searching-animation">
+                        <div class="searching-dot" style="left: 0; background: var(--success-green);"></div>
+                        <div class="searching-dot" style="left: 40px; background: var(--success-green);"></div>
+                        <div class="searching-dot" style="left: 80px; background: var(--success-green);"></div>
+                    </div>
+                    
+                    <div class="listener-request-card">
+                        <div class="listener-status status-accepted" id="acceptedStatus">
+                            <i class="fas fa-check-circle mr-2"></i> Accepted
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="listener-avatar" style="width: 70px; height: 70px; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--success-green), #2E86DE);">
+                                <span id="acceptedListenerInitial">L</span>
+                            </div>
+                            <h3 class="h4 mb-1" id="acceptedListenerName">Compassionate Listener</h3>
+                            <p class="text-secondary" id="acceptedListenerCategory">Ready to connect</p>
+                            <div class="qa-badge mt-2">
+                                <i class="fas fa-star"></i> 4.8 Rating
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-tertiary mb-4">
+                            <i class="fas fa-user-check mr-2"></i>
+                            Your listener has accepted and is preparing for the session
+                        </p>
+                    </div>
+                    
+                    <!-- Progress Steps -->
+                    <div class="progress-steps">
+                        <div class="progress-step active" id="step1">
+                            <div class="step-indicator">1</div>
+                            <div class="text-sm">Request Sent</div>
+                        </div>
+                        <div class="progress-step active" id="step2">
+                            <div class="step-indicator">2</div>
+                            <div class="text-sm">Listener Accepted</div>
+                        </div>
+                        <div class="progress-step" id="step3">
+                            <div class="step-indicator">3</div>
+                            <div class="text-sm">Connecting</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cancel Button -->
+                    <div class="mt-8">
+                        <button class="btn" id="cancelAcceptedBtn" style="background: rgba(255, 71, 87, 0.1); color: var(--danger-red); border-radius: 12px; padding: 0.8rem 2rem;">
+                            <i class="fas fa-times"></i> Cancel Session
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Listener Found Screen -->
+        <section id="listenerFoundScreen" class="listener-found-screen container hidden">
+            <div class="modern-card">
+                <div class="text-center">
+                    <div class="spinner" style="border-top-color: var(--success-green);"></div>
+                    
+                    <h2 class="h3 mb-3" style="color: var(--success-green);">
+                        <i class="fas fa-check-circle mr-2"></i> Ready to Connect!
+                    </h2>
+                    
+                    <div class="mb-6">
+                        <div class="listener-avatar" style="width: 80px; height: 80px; font-size: 1.8rem; margin: 0 auto 1rem;">
+                            <span id="listenerInitial">L</span>
+                        </div>
+                        <h3 class="h4 mb-1" id="listenerName">Compassionate Listener</h3>
+                        <p class="text-secondary" id="listenerCategory">General Support Specialist</p>
+                        <div class="qa-badge mt-2">
+                            <i class="fas fa-clock"></i> 150+ sessions
+                        </div>
+                    </div>
+                    
+                    <!-- ========== FIX 8: PRIVACY INDICATORS ========== -->
+                    <div class="privacy-banner mb-6">
+                        <i class="fas fa-lock privacy-icon"></i>
+                        <div>
+                            <strong>Secure Connection</strong> - Your conversation is encrypted and confidential
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="startChatBtn" style="border-radius: 12px; padding: 1rem 2rem;">
+                        <i class="fas fa-comments"></i> Start Secure Conversation
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Screen -->
+        <section id="chatScreen" class="chat-screen hidden">
+            <div class="chat-container">
+                <!-- Chat Header with Back Button -->
+                <div class="chat-header">
+                    <button class="back-button" id="chatBackBtn">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    
+                    <div class="listener-info">
+                        <div class="listener-avatar" id="chatListenerAvatar">
+                            <span>L</span>
+                        </div>
+                        <div>
+                            <h3 class="h4" id="chatListenerName">Listener</h3>
+                            <div class="text-sm text-secondary">
+                                <span id="chatSessionCategory">General Support</span> • 
+                                <span id="chatTimer">30:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-controls">
+                        <button class="end-session-btn" id="endSessionBtn">
+                            <i class="fas fa-sign-out-alt"></i> End
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- ========== FIX 9: EMERGENCY PROTOCOLS ========== -->
+                <div class="privacy-banner" style="margin: 0; border-radius: 0; border-left: 0; border-right: 0;">
+                    <i class="fas fa-exclamation-circle privacy-icon"></i>
+                    <div>
+                        <strong>Important:</strong> If you're in crisis, call <a href="tel:988" style="color: var(--danger-red); text-decoration: underline;">988</a>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Welcome Message -->
+                    <div class="message listener">
+                        <div class="message-bubble">
+                            Hello, I'm here to listen. This is a safe, confidential space.
+                            <br><br>
+                            <small><i class="fas fa-shield-alt"></i> Your messages are encrypted</small>
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div id="typingIndicator" class="typing-indicator hidden">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span id="typingName">Listener</span> is typing...
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="quick-action-btn" data-response="I hear you. Thank you for sharing.">
+                        <i class="fas fa-ear-listen"></i> I hear you
+                    </button>
+                    <button class="quick-action-btn" data-response="That sounds really difficult.">
+                        <i class="fas fa-hands-helping"></i> Sounds difficult
+                    </button>
+                    <button class="quick-action-btn" data-response="Would you like to tell me more about that?">
+                        <i class="fas fa-comment-dots"></i> Tell me more
+                    </button>
+                    <button class="quick-action-btn" id="comfortBtn">
+                        <i class="fas fa-heart"></i> Comfort response
+                    </button>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <textarea 
+                            id="messageInput"
+                            class="chat-input"
+                            placeholder="Type your message... (Press Enter to send)"
+                            rows="1"></textarea>
+                        <button class="send-btn" id="sendMessageBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+    
+    <!-- User App JavaScript -->
+    <script>
+        // Enhanced modern user app with all fixes
+        const UserApp = {
+            state: {
+                currentScreen: 'home',
+                selectedCategory: 'general',
+                userMessage: '',
+                sessionId: null,
+                listener: null,
+                isConnected: false,
+                socket: null,
+                waitingTimer: null,
+                sessionTimer: null,
+                timeLeft: 1800, // 30 minutes in seconds
+                listenerAccepted: false,
+                offlineMode: false,
+                sessionHistory: [],
+                emergencyBarVisible: false
+            },
+
+            categories: [
+                { id: 'general', name: 'General Support' },
+                { id: 'relationship', name: 'Relationships' },
+                { id: 'stress', name: 'Stress & Anxiety' },
+                { id: 'depression', name: 'Depression' },
+                { id: 'work', name: 'Work Stress' },
+                { id: 'family', name: 'Family Issues' },
+                { id: 'grief', name: 'Grief & Loss' },
+                { id: 'faith', name: 'Spiritual Support' }
+            ],
+
+            init() {
+                console.log('🚀 Enhanced Sankofa App Initialized');
+                this.setupEventListeners();
+                this.loadCategories();
+                this.setupCharacterCounter();
+                this.setupChatInput();
+                this.connectWebSocket();
+                this.showScreen('homeScreen');
+                this.updateStats();
+                this.updateGlobalProgress(1);
+                this.setupHistory();
+                this.setupEmergencyBar();
+                
+                // Make UserApp globally available
+                window.UserApp = this;
+            },
+
+            // ========== WEB SOCKET FUNCTIONS ==========
+            connectWebSocket() {
+                // Connect to WebSocket server
+                try {
+                    const serverUrl = window.location.origin;
+                    console.log('🔌 Connecting to WebSocket:', serverUrl);
+                    
+                    this.state.socket = io(serverUrl, {
+                        transports: ['websocket', 'polling'],
+                        reconnection: true,
+                        reconnectionAttempts: 5,
+                        reconnectionDelay: 1000
+                    });
+
+                    // Connection events
+                    this.state.socket.on('connect', () => {
+                        console.log('✅ User connected to WebSocket:', this.state.socket.id);
+                        this.state.isConnected = true;
+                        this.showToast('Connected to support network', 'success');
+                    });
+
+                    this.state.socket.on('connected', (data) => {
+                        console.log('👋 Server welcome:', data);
+                    });
+
+                    this.state.socket.on('disconnect', () => {
+                        console.log('❌ User disconnected from server');
+                        this.state.isConnected = false;
+                        this.showToast('Connection lost. Reconnecting...', 'error');
+                    });
+
+                    // User receives request confirmation
+                    this.state.socket.on('request-received', (data) => {
+                        console.log('📨 Request received by server:', data);
+                        
+                        if (data.sessionId === this.state.sessionId) {
+                            this.state.sessionId = data.sessionId;
+                            this.showToast('Looking for available listeners...', 'info');
+                        }
+                    });
+
+                    // User receives session started
+                    this.state.socket.on('session-started', (data) => {
+                        console.log('🚀 Session started:', data);
+                        
+                        // Store the sessionId from server
+                        this.state.sessionId = data.sessionId;
+                        this.state.listener = {
+                            id: data.listenerId,
+                            name: data.listenerName,
+                            pronouns: data.listenerPronouns
+                        };
+                        this.state.listenerAccepted = true;
+                        
+                        // Update UI
+                        document.getElementById('acceptedListenerName').textContent = data.listenerName;
+                        document.getElementById('acceptedListenerInitial').textContent = data.listenerName.charAt(0);
+                        document.getElementById('acceptedListenerCategory').textContent = data.category;
+                        
+                        // Show waiting screen
+                        this.showScreen('waitingScreen');
+                        
+                        // Progress to listener found after 2 seconds
+                        setTimeout(() => {
+                            this.showListenerFoundScreen();
+                        }, 2000);
+                    });
+
+                    // Receive chat message from listener
+                    this.state.socket.on('chat-message', (data) => {
+                        console.log('💬 Received message:', data);
+                        
+                        if (this.state.sessionId === data.sessionId) {
+                            this.addMessage('listener', data.message);
+                        }
+                    });
+
+                    // Session ended
+                    this.state.socket.on('session-ended', (data) => {
+                        console.log('🛑 Session ended:', data);
+                        
+                        if (this.state.sessionId === data.sessionId) {
+                            this.endSession(data.reason || 'Session ended');
+                        }
+                    });
+
+                    // No listeners available
+                    this.state.socket.on('no-listeners', (data) => {
+                        console.log('⚠️ No listeners available:', data);
+                        this.showOfflineIndicator();
+                    });
+
+                } catch (error) {
+                    console.error('WebSocket connection error:', error);
+                    this.showToast('Could not connect to server. Using demo mode.', 'warning');
+                    this.state.offlineMode = true;
+                }
+            },
+
+            // ========== FIXED EVENT LISTENERS ==========
+            setupEventListeners() {
+                // Home screen
+                document.getElementById('privateSessionBtn')?.addEventListener('click', () => this.startSession('private'));
+                document.getElementById('faithSessionBtn')?.addEventListener('click', () => this.startSession('faith'));
+                
+                // Category screen
+                document.getElementById('comfortMessageBtn')?.addEventListener('click', () => this.suggestMessage());
+                document.getElementById('requestSessionBtn')?.addEventListener('click', () => this.showConfirmation());
+                document.getElementById('categoryBackBtn')?.addEventListener('click', () => this.showScreen('homeScreen'));
+                document.getElementById('backToHomeBtn')?.addEventListener('click', () => this.showScreen('homeScreen'));
+                document.getElementById('confirmSessionBtn')?.addEventListener('click', () => this.requestListener());
+                document.getElementById('cancelConfirmBtn')?.addEventListener('click', () => this.hideConfirmation());
+                
+                // Listener pending screen
+                document.getElementById('cancelPendingBtn')?.addEventListener('click', () => this.cancelRequest());
+                document.getElementById('pendingBackBtn')?.addEventListener('click', () => this.showScreen('categoryScreen'));
+                
+                // Waiting screen
+                document.getElementById('cancelAcceptedBtn')?.addEventListener('click', () => this.cancelRequest());
+                document.getElementById('waitingBackBtn')?.addEventListener('click', () => this.showScreen('listenerPendingScreen'));
+                
+                // Listener found screen
+                document.getElementById('startChatBtn')?.addEventListener('click', () => this.startChat());
+                
+                // Chat screen - FIXED EVENT LISTENERS
+                document.getElementById('sendMessageBtn')?.addEventListener('click', () => this.sendMessage());
+                document.getElementById('endSessionBtn')?.addEventListener('click', () => this.endSession());
+                document.getElementById('comfortBtn')?.addEventListener('click', () => this.suggestComfort());
+                document.getElementById('chatBackBtn')?.addEventListener('click', () => this.leaveChat());
+                
+                // Quick actions
+                document.querySelectorAll('.quick-action-btn[data-response]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const response = e.target.closest('.quick-action-btn').dataset.response;
+                        this.insertResponse(response);
+                    });
+                });
+                
+                // Enter key for sending messages - FIXED
+                document.getElementById('messageInput')?.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        this.sendMessage();
+                    }
+                });
+                
+                // Emergency controls
+                document.getElementById('emergencyToggle')?.addEventListener('click', () => this.toggleEmergencyBar());
+                document.getElementById('emergencyClose')?.addEventListener('click', () => this.hideEmergencyBar());
+                
+                // Feedback button
+                document.getElementById('feedbackBtn')?.addEventListener('click', () => this.showFeedbackModal());
+                
+                // History button
+                document.getElementById('historyBtn')?.addEventListener('click', () => this.showHistory());
+                
+                // Language button
+                document.getElementById('languageBtn')?.addEventListener('click', () => this.toggleLanguage());
+            },
+
+            // ========== MESSAGE FUNCTIONS ==========
+            sendMessage() {
+                const input = document.getElementById('messageInput');
+                const message = input?.value.trim();
+                
+                if (!message || !this.state.sessionId || !this.state.socket) {
+                    console.log('❌ Cannot send message:', { 
+                        hasMessage: !!message, 
+                        hasSessionId: !!this.state.sessionId, 
+                        hasSocket: !!this.state.socket 
+                    });
+                    
+                    if (!message) {
+                        this.showToast('Please enter a message', 'warning');
+                    } else if (!this.state.sessionId) {
+                        this.showToast('No active session', 'error');
+                    } else if (!this.state.socket) {
+                        this.showToast('Connection lost', 'error');
+                    }
+                    return;
+                }
+                
+                console.log('📤 Sending message to session:', this.state.sessionId);
+                
+                // Send via WebSocket
+                this.state.socket.emit('send-message', {
+                    sessionId: this.state.sessionId,
+                    message: message
+                });
+                
+                // Add message to UI
+                this.addMessage('user', message);
+                
+                // Clear input
+                if (input) {
+                    input.value = '';
+                    input.style.height = 'auto';
+                    input.focus();
+                }
+            },
+
+            addMessage(sender, text) {
+                const chatContainer = document.getElementById('chatMessages');
+                if (!chatContainer) return;
+                
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}`;
+                
+                const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                
+                messageDiv.innerHTML = `
+                    <div class="message-bubble">${this.escapeHtml(text)}</div>
+                    <div class="message-time">${time}</div>
+                `;
+                
+                chatContainer.appendChild(messageDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                
+                // Hide typing indicator
+                document.getElementById('typingIndicator')?.classList.add('hidden');
+            },
+
+            // ========== SESSION FUNCTIONS ==========
+            endSession(reason = 'User ended session') {
+                if (confirm('Are you sure you want to end this session?')) {
+                    console.log('🛑 Ending session:', reason);
+                    
+                    if (this.state.socket && this.state.sessionId) {
+                        this.state.socket.emit('end-session', {
+                            sessionId: this.state.sessionId,
+                            reason: reason
+                        });
+                    }
+                    
+                    // Clear timers
+                    clearInterval(this.state.sessionTimer);
+                    clearInterval(this.state.waitingTimer);
+                    
+                    // Save to history
+                    this.saveSessionToHistory();
+                    
+                    // Reset state
+                    this.state.sessionId = null;
+                    this.state.listener = null;
+                    this.state.listenerAccepted = false;
+                    this.state.timeLeft = 1800;
+                    
+                    // Show home screen
+                    this.showScreen('homeScreen');
+                    this.showToast('Session ended. Thank you for connecting.', 'info');
+                }
+            },
+
+            requestListener() {
+                const userMessage = document.getElementById('userMessage')?.value.trim() || '';
+                this.state.userMessage = userMessage;
+                
+                // Hide confirmation
+                this.hideConfirmation();
+                
+                // Show loading
+                const btn = document.getElementById('requestSessionBtn');
+                btn.disabled = true;
+                btn.innerHTML = '<div class="spinner spinner-sm"></div> Searching...';
+                
+                // Show listener pending screen
+                this.showScreen('listenerPendingScreen');
+                this.startPendingAnimation();
+                
+                if (!this.state.isConnected || this.state.offlineMode) {
+                    // Fallback to simulated mode
+                    setTimeout(() => {
+                        this.simulateListenerMatch();
+                    }, 3000);
+                    return;
+                }
+                
+                // Generate session ID
+                this.state.sessionId = 'sess_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                
+                const requestData = {
+                    sessionId: this.state.sessionId,
+                    category: this.state.selectedCategory,
+                    message: userMessage || "I need someone to talk to",
+                    timestamp: Date.now()
+                };
+                
+                console.log('📤 Sending session request:', requestData);
+                
+                // Send request via WebSocket
+                this.state.socket.emit('request-listener', {
+                    category: this.state.selectedCategory,
+                    message: userMessage || "I need someone to talk to",
+                    timestamp: Date.now()
+                });
+                
+                // Show offline indicator if no response in 10 seconds
+                setTimeout(() => {
+                    if (this.state.currentScreen === 'listenerPendingScreen' && !this.state.listenerAccepted) {
+                        this.showOfflineIndicator();
+                    }
+                }, 10000);
+            },
+
+            // ========== UI FUNCTIONS ==========
+            showScreen(screenId) {
+                // Update global progress
+                const progressMap = {
+                    'homeScreen': 1,
+                    'categoryScreen': 2,
+                    'listenerPendingScreen': 3,
+                    'waitingScreen': 4,
+                    'listenerFoundScreen': 4,
+                    'chatScreen': 5
+                };
+                
+                if (progressMap[screenId]) {
+                    this.updateGlobalProgress(progressMap[screenId]);
+                }
+                
+                // Hide all screens
+                document.querySelectorAll('[id$="Screen"]').forEach(screen => {
+                    screen.classList.add('hidden');
+                });
+                
+                // Show selected screen
+                const screen = document.getElementById(screenId);
+                if (screen) {
+                    screen.classList.remove('hidden');
+                    this.state.currentScreen = screenId;
+                    
+                    // Show/hide history button
+                    const historyBtn = document.getElementById('historyBtn');
+                    if (historyBtn) {
+                        if (screenId === 'homeScreen' && this.state.sessionHistory.length > 0) {
+                            historyBtn.classList.remove('hidden');
+                        } else {
+                            historyBtn.classList.add('hidden');
+                        }
+                    }
+                    
+                    // Auto-show emergency bar in chat
+                    if (screenId === 'chatScreen') {
+                        this.showEmergencyBar();
+                    } else {
+                        this.hideEmergencyBar();
+                    }
+                    
+                    // Focus on input if chat screen
+                    if (screenId === 'chatScreen') {
+                        setTimeout(() => {
+                            document.getElementById('messageInput')?.focus();
+                        }, 300);
+                    }
+                }
+            },
+
+            updateGlobalProgress(step) {
+                const progressSteps = document.querySelectorAll('.progress-step');
+                progressSteps.forEach((stepEl, index) => {
+                    if (index < step) {
+                        stepEl.classList.add('active');
+                    } else {
+                        stepEl.classList.remove('active');
+                    }
+                });
+            },
+
+            loadCategories() {
+                const container = document.getElementById('categoriesContainer');
+                if (!container) return;
+                
+                container.innerHTML = this.categories.map(category => `
+                    <div class="category-chip ${this.state.selectedCategory === category.id ? 'selected' : ''}" 
+                         data-category="${category.id}">
+                        <div class="category-name">${category.name}</div>
+                    </div>
+                `).join('');
+                
+                // Add click listeners
+                document.querySelectorAll('.category-chip').forEach(chip => {
+                    chip.addEventListener('click', (e) => {
+                        const categoryId = e.currentTarget.dataset.category;
+                        this.selectCategory(categoryId);
+                    });
+                });
+            },
+
+            selectCategory(categoryId) {
+                this.state.selectedCategory = categoryId;
+                
+                // Update UI
+                document.querySelectorAll('.category-chip').forEach(chip => {
+                    chip.classList.remove('selected');
+                });
+                
+                const selected = document.querySelector(`[data-category="${categoryId}"]`);
+                if (selected) selected.classList.add('selected');
+            },
+
+            startSession(type) {
+                if (type === 'faith') {
+                    this.state.selectedCategory = 'faith';
+                    this.loadCategories();
+                }
+                this.showScreen('categoryScreen');
+            },
+
+            showConfirmation() {
+                const userMessage = document.getElementById('userMessage')?.value.trim() || '';
+                this.state.userMessage = userMessage;
+                
+                if (!userMessage && !confirm("You haven't shared anything specific. Continue anyway?")) {
+                    return;
+                }
+                
+                document.getElementById('sessionConfirmation')?.classList.remove('hidden');
+            },
+
+            hideConfirmation() {
+                document.getElementById('sessionConfirmation')?.classList.add('hidden');
+            },
+
+            startPendingAnimation() {
+                // Update status message
+                const statusEl = document.getElementById('listenerStatus');
+                const messages = [
+                    "Finding available listeners...",
+                    "Reviewing your request...",
+                    "Checking listener availability..."
+                ];
+                
+                let index = 0;
+                this.state.waitingTimer = setInterval(() => {
+                    if (statusEl) {
+                        statusEl.textContent = messages[index];
+                        index = (index + 1) % messages.length;
+                    }
+                }, 3000);
+            },
+
+            showOfflineIndicator() {
+                const indicator = document.getElementById('offlineIndicator');
+                if (indicator) {
+                    indicator.classList.remove('hidden');
+                }
+            },
+
+            simulateListenerMatch() {
+                clearInterval(this.state.waitingTimer);
+                
+                // Mock listener data
+                const listenerNames = ['Kwame', 'Ama', 'Kofi', 'Esi', 'Yaw'];
+                const listenerSpecialties = {
+                    general: 'General Support Specialist',
+                    stress: 'Anxiety & Stress Support',
+                    depression: 'Depression Support',
+                    relationship: 'Relationship Counselor',
+                    faith: 'Spiritual Support Guide'
+                };
+                
+                const matchedListener = {
+                    id: 'listener_' + Date.now(),
+                    name: listenerNames[Math.floor(Math.random() * listenerNames.length)],
+                    specialty: listenerSpecialties[this.state.selectedCategory] || 'Compassionate Listener',
+                    sessions: Math.floor(Math.random() * 100) + 50,
+                    rating: (4.5 + Math.random() * 0.5).toFixed(1),
+                    status: 'pending'
+                };
+                
+                // Update UI with matched listener
+                document.getElementById('matchedListenerName').textContent = matchedListener.name;
+                document.getElementById('matchedListenerCategory').textContent = matchedListener.specialty;
+                document.getElementById('matchedListenerInitial').textContent = matchedListener.name.charAt(0);
+                
+                // Simulate listener acceptance (70% chance for demo)
+                const willAccept = Math.random() < 0.7;
+                
+                if (willAccept) {
+                    setTimeout(() => {
+                        this.simulateListenerAcceptance(matchedListener);
+                    }, 2000 + Math.random() * 3000);
+                } else {
+                    setTimeout(() => {
+                        this.simulateListenerDecline();
+                    }, 3000);
+                }
+            },
+
+            simulateListenerAcceptance(listener) {
+                this.state.listener = listener;
+                this.state.listenerAccepted = true;
+                
+                // Update UI
+                document.getElementById('acceptedListenerName').textContent = listener.name;
+                document.getElementById('acceptedListenerCategory').textContent = listener.specialty;
+                document.getElementById('acceptedListenerInitial').textContent = listener.name.charAt(0);
+                
+                // Show waiting screen (after acceptance)
+                this.showScreen('waitingScreen');
+                
+                // Progress to chat after 2-4 seconds
+                setTimeout(() => {
+                    this.showListenerFoundScreen();
+                }, 2000 + Math.random() * 2000);
+            },
+
+            simulateListenerDecline() {
+                const statusEl = document.getElementById('listenerStatus');
+                if (statusEl) {
+                    statusEl.textContent = "Listener unavailable";
+                    statusEl.className = "listener-status status-declined";
+                }
+                
+                // Try to find another listener after 3 seconds
+                setTimeout(() => {
+                    if (this.state.currentScreen === 'listenerPendingScreen') {
+                        statusEl.textContent = "Trying another listener...";
+                        statusEl.className = "listener-status status-pending";
+                        this.simulateListenerMatch();
+                    }
+                }, 3000);
+            },
+
+            showListenerFoundScreen() {
+                if (!this.state.listener) return;
+                
+                // Update listener found screen
+                document.getElementById('listenerName').textContent = this.state.listener.name;
+                document.getElementById('listenerCategory').textContent = this.state.listener.specialty;
+                document.getElementById('listenerInitial').textContent = this.state.listener.name.charAt(0);
+                
+                this.showScreen('listenerFoundScreen');
+            },
+
+            startChat() {
+                if (!this.state.listener) return;
+                
+                // Update chat screen with listener info
+                document.getElementById('chatListenerName').textContent = this.state.listener.name;
+                document.getElementById('chatListenerAvatar').innerHTML = `<span>${this.state.listener.name.charAt(0)}</span>`;
+                document.getElementById('chatSessionCategory').textContent = this.state.listener.specialty;
+                
+                // Clear chat messages (keep welcome message)
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML = `
+                    <div class="message listener">
+                        <div class="message-bubble">
+                            Hello, I'm here to listen. This is a safe, confidential space.
+                            <br><br>
+                            <small><i class="fas fa-shield-alt"></i> Your messages are encrypted</small>
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                `;
+                
+                // Show chat screen
+                this.showScreen('chatScreen');
+                
+                // Start session timer
+                this.startSessionTimer();
+            },
+
+            startSessionTimer() {
+                clearInterval(this.state.sessionTimer);
+                this.state.timeLeft = 1800;
+                
+                this.state.sessionTimer = setInterval(() => {
+                    this.state.timeLeft--;
+                    
+                    const minutes = Math.floor(this.state.timeLeft / 60);
+                    const seconds = this.state.timeLeft % 60;
+                    
+                    const timerElement = document.getElementById('chatTimer');
+                    if (timerElement) {
+                        timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                        
+                        if (this.state.timeLeft <= 300) { // 5 minutes left
+                            timerElement.style.color = 'var(--danger-red)';
+                            this.showToast('Session ending in 5 minutes', 'warning');
+                        }
+                    }
+                    
+                    if (this.state.timeLeft <= 0) {
+                        clearInterval(this.state.sessionTimer);
+                        this.endSession('Time expired');
+                    }
+                }, 1000);
+            },
+
+            leaveChat() {
+                if (confirm('Leave chat and return home? Your conversation will be saved.')) {
+                    this.saveSessionToHistory();
+                    this.showScreen('homeScreen');
+                    this.showToast('Chat saved to history', 'info');
+                }
+            },
+
+            getContextualResponses(message) {
+                const lowerMsg = message.toLowerCase();
+                
+                if (lowerMsg.includes('sad') || lowerMsg.includes('depressed')) {
+                    return [
+                        "It's okay to feel sad. I'm here with you.",
+                        "Would you like to talk about what's making you feel this way?",
+                        "I hear your pain. You're not alone."
+                    ];
+                }
+                
+                if (lowerMsg.includes('anxious') || lowerMsg.includes('worried')) {
+                    return [
+                        "Anxiety can feel overwhelming. Let's breathe together.",
+                        "What's on your mind right now?",
+                        "Take your time. This is a safe space."
+                    ];
+                }
+                
+                return [
+                    "I hear you. Thank you for sharing.",
+                    "That sounds really difficult.",
+                    "Would you like to tell me more about that?",
+                    "Your feelings are completely valid.",
+                    "I'm here to listen."
+                ];
+            },
+
+            showTypingIndicator() {
+                const typingIndicator = document.getElementById('typingIndicator');
+                if (typingIndicator) {
+                    typingIndicator.classList.remove('hidden');
+                    
+                    // Auto-hide after 5 seconds
+                    setTimeout(() => {
+                        typingIndicator.classList.add('hidden');
+                    }, 5000);
+                }
+            },
+
+            insertResponse(text) {
+                const input = document.getElementById('messageInput');
+                if (input) {
+                    input.value = text;
+                    input.focus();
+                    input.style.height = 'auto';
+                    input.style.height = input.scrollHeight + 'px';
+                }
+            },
+
+            suggestComfort() {
+                const messages = [
+                    "I really appreciate you listening to me.",
+                    "It helps to talk about this.",
+                    "Thank you for being here with me."
+                ];
+                
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                this.insertResponse(randomMessage);
+            },
+
+            cancelRequest() {
+                if (confirm('Cancel your request for a listener?')) {
+                    clearInterval(this.state.waitingTimer);
+                    this.showScreen('homeScreen');
+                    this.showToast('Request cancelled', 'info');
+                }
+            },
+
+            setupHistory() {
+                // Load from localStorage
+                const savedHistory = localStorage.getItem('sankofa_session_history');
+                if (savedHistory) {
+                    this.state.sessionHistory = JSON.parse(savedHistory);
+                }
+            },
+
+            saveSessionToHistory() {
+                if (!this.state.listener) return;
+                
+                const session = {
+                    id: Date.now(),
+                    date: new Date().toISOString(),
+                    listener: this.state.listener.name,
+                    category: this.state.selectedCategory,
+                    duration: 1800 - this.state.timeLeft,
+                    message: this.state.userMessage
+                };
+                
+                this.state.sessionHistory.unshift(session);
+                
+                // Keep only last 10 sessions
+                if (this.state.sessionHistory.length > 10) {
+                    this.state.sessionHistory = this.state.sessionHistory.slice(0, 10);
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('sankofa_session_history', JSON.stringify(this.state.sessionHistory));
+            },
+
+            showHistory() {
+                if (this.state.sessionHistory.length === 0) {
+                    this.showToast('No previous sessions found', 'info');
+                    return;
+                }
+                
+                const historyHTML = this.state.sessionHistory.map(session => `
+                    <div class="listener-request-card" style="margin: 1rem 0;">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="h5">${session.listener}</h4>
+                                <p class="text-sm text-tertiary">${new Date(session.date).toLocaleDateString()}</p>
+                                <div class="qa-badge mt-1">${this.categories.find(c => c.id === session.category)?.name || 'General'}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm">${Math.floor(session.duration / 60)}m ${session.duration % 60}s</div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Simple modal implementation
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0, 0, 0, 0.8);
+                    backdrop-filter: blur(10px);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 10000;
+                    padding: 1rem;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="background: rgba(30, 39, 62, 0.95); border-radius: 20px; padding: 2rem; max-width: 500px; width: 100%; max-height: 80vh; overflow-y: auto;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3 class="h4">Session History</h3>
+                            <button onclick="this.closest('div[style]').remove()" style="background: none; border: none; color: var(--text-light); font-size: 1.5rem; cursor: pointer;">×</button>
+                        </div>
+                        <div style="space-y: 4px;">
+                            ${historyHTML}
+                        </div>
+                        <button onclick="this.closest('div[style]').remove()" style="margin-top: 2rem; width: 100%; padding: 1rem; background: var(--success-green); color: white; border: none; border-radius: 12px; cursor: pointer;">Close</button>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+            },
+
+            showFeedbackModal() {
+                // Simple modal implementation
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0, 0, 0, 0.8);
+                    backdrop-filter: blur(10px);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 10000;
+                    padding: 1rem;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="background: rgba(30, 39, 62, 0.95); border-radius: 20px; padding: 2rem; max-width: 400px; width: 100%;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3 class="h4">How was your experience?</h3>
+                            <button onclick="this.closest('div[style]').remove()" style="background: none; border: none; color: var(--text-light); font-size: 1.5rem; cursor: pointer;">×</button>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                                ${[1,2,3,4,5].map(star => `
+                                    <button class="star-rating" data-rating="${star}" style="font-size: 2rem; color: #ccc; background: none; border: none; cursor: pointer; transition: color 0.2s;">
+                                        ★
+                                    </button>
+                                `).join('')}
+                            </div>
+                            
+                            <textarea 
+                                id="feedbackText"
+                                style="width: 100%; background: rgba(255, 255, 255, 0.05); border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem; color: var(--text-light); font-family: inherit; margin-bottom: 1.5rem;"
+                                placeholder="Any suggestions or issues? (Optional)"
+                                rows="3"></textarea>
+                            
+                            <button onclick="UserApp.submitFeedback()" style="width: 100%; padding: 1rem; background: var(--success-green); color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: 600;">
+                                Submit Feedback
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Add star rating functionality
+                modal.querySelectorAll('.star-rating').forEach(star => {
+                    star.addEventListener('click', function() {
+                        const rating = parseInt(this.dataset.rating);
+                        modal.querySelectorAll('.star-rating').forEach((s, index) => {
+                            s.style.color = index < rating ? '#FFD700' : '#ccc';
+                        });
+                        UserApp.state.feedbackRating = rating;
+                    });
+                });
+            },
+
+            submitFeedback() {
+                const feedbackText = document.getElementById('feedbackText')?.value || '';
+                const rating = this.state.feedbackRating || 0;
+                
+                console.log('Feedback submitted:', { rating, feedbackText });
+                
+                this.showToast('Thank you for your feedback! 💙', 'success');
+                
+                // Close modal
+                const modal = document.querySelector('div[style*="position: fixed; top: 0;"]');
+                if (modal) modal.remove();
+            },
+
+            toggleLanguage() {
+                const languages = ['EN', 'ES', 'FR'];
+                const currentBtn = document.getElementById('languageBtn');
+                const currentLang = currentBtn.textContent.trim();
+                const currentIndex = languages.indexOf(currentLang);
+                const nextLang = languages[(currentIndex + 1) % languages.length];
+                
+                currentBtn.innerHTML = `<i class="fas fa-globe"></i> ${nextLang}`;
+                this.showToast(`Language switched to ${nextLang}`, 'info');
+            },
+
+            setupEmergencyBar() {
+                // Hide emergency bar by default
+                this.hideEmergencyBar();
+                
+                // Auto-hide emergency bar after 10 seconds
+                setTimeout(() => {
+                    this.hideEmergencyBar();
+                }, 10000);
+            },
+
+            toggleEmergencyBar() {
+                if (this.state.emergencyBarVisible) {
+                    this.hideEmergencyBar();
+                } else {
+                    this.showEmergencyBar();
+                }
+            },
+
+            showEmergencyBar() {
+                const emergencyBar = document.getElementById('emergencyBar');
+                const emergencyToggle = document.getElementById('emergencyToggle');
+                
+                if (emergencyBar) {
+                    emergencyBar.classList.remove('collapsed');
+                    this.state.emergencyBarVisible = true;
+                }
+                
+                if (emergencyToggle) {
+                    emergencyToggle.style.display = 'none';
+                }
+            },
+
+            hideEmergencyBar() {
+                const emergencyBar = document.getElementById('emergencyBar');
+                const emergencyToggle = document.getElementById('emergencyToggle');
+                
+                if (emergencyBar) {
+                    emergencyBar.classList.add('collapsed');
+                    this.state.emergencyBarVisible = false;
+                }
+                
+                if (emergencyToggle) {
+                    emergencyToggle.style.display = 'flex';
+                }
+            },
+
+            suggestMessage() {
+                const messages = [
+                    "I'm feeling really overwhelmed right now",
+                    "I just need someone to listen to me",
+                    "I'm going through a tough time and need to talk",
+                    "I feel alone in this situation",
+                    "I'm struggling to cope with everything"
+                ];
+                
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                const textarea = document.getElementById('userMessage');
+                if (textarea) {
+                    textarea.value = randomMessage;
+                    textarea.dispatchEvent(new Event('input'));
+                }
+            },
+
+            setupCharacterCounter() {
+                const textarea = document.getElementById('userMessage');
+                const counter = document.getElementById('charCount');
+                
+                if (textarea && counter) {
+                    textarea.addEventListener('input', function() {
+                        counter.textContent = this.value.length;
+                    });
+                }
+            },
+
+            setupChatInput() {
+                const chatInput = document.getElementById('messageInput');
+                if (!chatInput) return;
+                
+                chatInput.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = this.scrollHeight + 'px';
+                });
+            },
+
+            updateStats() {
+                // Simulate live stats updates
+                setInterval(() => {
+                    const active = document.getElementById('activeSessions');
+                    const listeners = document.getElementById('availableListeners');
+                    const waiting = document.getElementById('waitingSessions');
+                    
+                    if (active) active.textContent = Math.floor(20 + Math.random() * 15);
+                    if (listeners) listeners.textContent = Math.floor(8 + Math.random() * 10);
+                    if (waiting) waiting.textContent = Math.floor(3 + Math.random() * 8);
+                }, 10000);
+            },
+
+            showToast(message, type = 'info') {
+                // Simple toast implementation
+                const toast = document.createElement('div');
+                toast.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: ${type === 'success' ? 'var(--success-green)' : type === 'warning' ? 'var(--warning-orange)' : type === 'error' ? 'var(--danger-red)' : '#2E86DE'};
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: 12px;
+                    z-index: 10000;
+                    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                    animation: slideIn 0.3s ease;
+                    max-width: 300px;
+                    word-break: break-word;
+                `;
+                toast.textContent = message;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 300);
+                }, 3000);
+            },
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        };
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => UserApp.init());
+        
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
